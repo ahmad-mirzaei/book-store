@@ -5,16 +5,18 @@ from .models import Order, OrderItem
 class OrderItemInline(admin.TabularInline):
     model = OrderItem
     extra = 0
+    verbose_name = "سفارش"
+    verbose_name_plural ="سفارش ها"
 
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
     list_display = (
-    "id",
-    "tracking_code",
+    "display_id",
     "full_name",
     "phone",
     "status",
+    "tracking_code",
     "created_at_jalali",
     )
     
@@ -38,3 +40,8 @@ class OrderAdmin(admin.ModelAdmin):
     @admin.display(description="تاریخ ایجاد")
     def created_at_jalali(self, obj):
         return obj.created_at_jalali
+    
+    
+    @admin.display(description="شناسه کاربر")
+    def display_id(self, obj):
+        return obj.id

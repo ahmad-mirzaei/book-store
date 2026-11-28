@@ -5,7 +5,6 @@ from django import forms
 from django.contrib.admin import ActionLocation
 
 
-
 class PersianActionForm(ActionForm):
     action = forms.ChoiceField(
         label="",
@@ -32,6 +31,7 @@ class BookAdmin(admin.ModelAdmin):
         "category",
         "price",
         "weight",
+        "pages",
         "stock",
         "is_active",
         "created_at",

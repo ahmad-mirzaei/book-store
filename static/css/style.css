@@ -362,3 +362,36 @@ main,
     font-size: 20px;
     font-weight: 800;
 }
+
+.book-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.book-gallery-image {
+    width: 85px;
+    height: 110px;
+    object-fit: contain;
+    padding: 5px;
+    background-color: var(--background);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.book-gallery-image:hover {
+    transform: scale(1.05);
+}
+
+.book-weight {
+    color: var(--text);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.book-weight strong {
+    color: var(--navy);
+    font-weight: 700;
+}

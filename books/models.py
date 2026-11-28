@@ -34,7 +34,7 @@ class Book(models.Model):
 
     price = models.PositiveBigIntegerField(
         help_text="قیمت به تومان",
-        verbose_name = "قیمت"
+        verbose_name = "قیمت(تومان)"
     )
     
     weight = models.PositiveIntegerField(
@@ -42,6 +42,11 @@ class Book(models.Model):
     verbose_name="وزن کتاب (گرم)",
     )
 
+    pages = models.PositiveIntegerField(
+    default=0,
+    verbose_name="تعداد صفحات"
+    )
+    
     stock = models.PositiveIntegerField(default=0, verbose_name = "تعداد")
 
     cover = models.ImageField(

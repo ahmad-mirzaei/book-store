@@ -96,16 +96,18 @@ class OrderItem(models.Model):
     order = models.ForeignKey(
         Order,
         on_delete=models.CASCADE,
-        related_name="items"
+        related_name="items",
+        verbose_name = "سفارش",
     )
 
     book = models.ForeignKey(
         Book,
-        on_delete=models.PROTECT
+        on_delete=models.PROTECT,
+        verbose_name = "کتاب",
     )
 
-    price = models.PositiveBigIntegerField()
-    quantity = models.PositiveIntegerField()
+    price = models.PositiveBigIntegerField(verbose_name = "قیمت(تومان)")
+    quantity = models.PositiveIntegerField(verbose_name = "تعداد")
 
     def __str__(self):
         return self.book.title
