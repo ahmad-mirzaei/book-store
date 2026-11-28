@@ -47,13 +47,14 @@ class Book(models.Model):
     cover = models.ImageField(
         upload_to="books/covers/",
         blank=True,
-        null=True
+        null=True,
+        verbose_name="تصویر"
     )
 
     is_active = models.BooleanField(default=True, verbose_name = "فعال / غیرفعال")
 
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="تاریخ به روزرسانی")
 
     class Meta:
         verbose_name = "کتاب"

@@ -1,6 +1,17 @@
 from django.contrib import admin
 from .models import Category, Book, BookImage
+from django.contrib.admin.helpers import ActionForm
+from django import forms
+from django.contrib.admin import ActionLocation
 
+
+
+class PersianActionForm(ActionForm):
+    action = forms.ChoiceField(
+        label="",
+        choices=[],
+        required=False,
+    )
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
@@ -23,6 +34,8 @@ class BookAdmin(admin.ModelAdmin):
         "weight",
         "stock",
         "is_active",
+        "created_at",
+        "updated_at",
     )
 
     list_filter = ("category", "is_active")
@@ -30,3 +43,21 @@ class BookAdmin(admin.ModelAdmin):
     list_editable = ("price", "weight", "stock", "is_active")
 
     inlines = [BookImageInline]
+    
+
+    def get_action_choices(
+        self,
+        request,
+        default_choices=None,
+        action_location=ActionLocation.CHANGE_LIST
+    ):
+        return super().get_action_choices(
+            request,
+            default_choices=default_choices,
+            action_location=action_location
+        )
+
+
+admin.site.site_header = "خوش آمدید"
+admin.site.site_title = "پنل مدیریت"
+admin.site.index_title = "به پنل مدیریت خوش آمدید"

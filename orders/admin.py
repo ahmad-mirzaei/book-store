@@ -15,8 +15,9 @@ class OrderAdmin(admin.ModelAdmin):
     "full_name",
     "phone",
     "status",
-    "created_at",
+    "created_at_jalali",
     )
+    
     readonly_fields = (
     "full_name",
     "phone",
@@ -33,3 +34,7 @@ class OrderAdmin(admin.ModelAdmin):
     list_filter = ("status", "created_at")
     inlines = [OrderItemInline]
     search_fields = ("full_name", "phone")
+    
+    @admin.display(description="تاریخ ایجاد")
+    def created_at_jalali(self, obj):
+        return obj.created_at_jalali

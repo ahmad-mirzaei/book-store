@@ -3,6 +3,10 @@ from books.models import Book
 import uuid
 import secrets
 import string
+import jdatetime
+from django.utils import timezone
+
+
 
 
 def generate_tracking_code():
@@ -20,6 +24,18 @@ def generate_tracking_code():
 
 class Order(models.Model):
 
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name = "تاریخ ایجاد")
+
+    @property
+    def created_at_jalali(self):
+        if self.created_at:
+            local_time = timezone.localtime(self.created_at)
+            return jdatetime.datetime.fromgregorian(
+                datetime=local_time.replace(tzinfo=None)
+            ).strftime('%Y/%m/%d - %H:%M')
+
+        return '-'
+    
     STATUS_CHOICES = [
         ("pending", "در انتظار پرداخت"),
         ("paid", "پرداخت شده"),
@@ -51,12 +67,14 @@ class Order(models.Model):
         editable=False,
         verbose_name="کد پیگیری"
     )
-    created_at = models.DateTimeField(auto_now_add=True)
+    
+    # created_at = models.DateTimeField(auto_now_add=True, verbose_name = "تاریخ ایجاد")
 
     status = models.CharField(
         max_length=20,
         choices=STATUS_CHOICES,
-        default="pending"
+        default="pending",
+        verbose_name = "وضعیت"
     )
 
     class Meta:
