@@ -97,7 +97,9 @@
                     <button
                         type="submit"
                         class="btn btn-book-detail w-100"
-                        {% if book.stock == 0 %}disabled{% endif %}>
+                        {% if book.stock == 0 %}
+                            disabled
+                        {% endif %}>
                         {% if book.stock == 0 %}
                             ناموجود
                         {% else %}

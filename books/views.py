@@ -13,7 +13,7 @@ from .models import BookReview
 def home(request):
     books = Book.objects.filter(is_active=True, stock__gt=0).select_related("category").order_by("-created_at") 
     categories = Category.objects.all()
-    context = {"books": books, "categories": categories,}
+    context = {"books": books, "categories": categories}
     return render(request, "books/home.html", context)
 
 

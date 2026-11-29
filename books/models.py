@@ -16,8 +16,10 @@ class Category(models.Model):
 
 
 class Book(models.Model):
-    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="books", verbose_name = "دسته بندی",)
-
+    category = models.ForeignKey(
+        Category, on_delete=models.PROTECT, 
+        related_name="books", verbose_name = "دسته بندی"
+        )
     title = models.CharField(max_length=200, verbose_name = "عنوان")
     author = models.CharField(max_length=150, verbose_name = "نویسنده")
     description = models.TextField(verbose_name="توضیحات")
@@ -48,9 +50,18 @@ class BookImage(models.Model):
         return f"تصویر {self.book.title}"
 
 class BookReview(models.Model):
-    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="reviews", verbose_name = "کتاب")
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="book_reviews", verbose_name = "کاربر") 
-    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], verbose_name = "امتیاز")
+    book = models.ForeignKey(Book, 
+                            on_delete=models.CASCADE, 
+                            related_name="reviews", verbose_name = "کتاب"
+                            )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, 
+                            on_delete=models.CASCADE, 
+                            related_name="book_reviews", verbose_name = "کاربر"
+                            ) 
+    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), 
+                                                        MaxValueValidator(5)], 
+                                                        verbose_name = "امتیاز"
+                                                        )
     comment = models.TextField(verbose_name = "متن نظر")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name = "تاریخ ثبت")
     is_approved = models.BooleanField(default=False, verbose_name="تأیید شده")
