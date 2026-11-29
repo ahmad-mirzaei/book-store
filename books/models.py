@@ -1,15 +1,11 @@
 from django.db import models
-
+from django.conf import settings
+from django.core.validators import MinValueValidator, MaxValueValidator
 # Create your models here.
-
-
-
-from django.db import models
-
 
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True, verbose_name = "نام دسته بندی")
-    description = models.TextField(blank=True)
+    description = models.TextField(blank=True, verbose_name="توضیحات")
     
     class Meta:
         verbose_name = "دسته‌بندی"
@@ -20,52 +16,20 @@ class Category(models.Model):
 
 
 class Book(models.Model):
-    category = models.ForeignKey(
-        Category,
-        on_delete=models.PROTECT,
-        related_name="books",
-        verbose_name = "دسته بندی",
-    )
+    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="books", verbose_name = "دسته بندی",)
 
     title = models.CharField(max_length=200, verbose_name = "عنوان")
     author = models.CharField(max_length=150, verbose_name = "نویسنده")
-
-    description = models.TextField()
-
-    price = models.PositiveBigIntegerField(
-        help_text="قیمت به تومان",
-        verbose_name = "قیمت(تومان)"
-    )
-    
-    weight = models.PositiveIntegerField(
-    default=500,
-    verbose_name="وزن کتاب (گرم)",
-    )
-
-    pages = models.PositiveIntegerField(
-    default=0,
-    verbose_name="تعداد صفحات"
-    )
-    
-    edition = models.PositiveIntegerField(
-    default=1,
-    verbose_name="نوبت چاپ"
-    )
-    
+    description = models.TextField(verbose_name="توضیحات")
+    price = models.PositiveBigIntegerField(help_text="قیمت به تومان",verbose_name = "قیمت(تومان)")
+    weight = models.PositiveIntegerField(default=500,verbose_name = "وزن کتاب (گرم)",)
+    pages = models.PositiveIntegerField(default=0,verbose_name = "تعداد صفحات")
+    edition = models.PositiveIntegerField(default=1,verbose_name = "نوبت چاپ")
     stock = models.PositiveIntegerField(default=0, verbose_name = "تعداد")
-
-    cover = models.ImageField(
-        upload_to="books/covers/",
-        blank=True,
-        null=True,
-        verbose_name="تصویر"
-    )
-
+    cover = models.ImageField(upload_to="books/covers/", blank=True, null=True, verbose_name = "تصویر")
     is_active = models.BooleanField(default=True, verbose_name = "فعال / غیرفعال")
-
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="تاریخ به روزرسانی")
-
     class Meta:
         verbose_name = "کتاب"
         verbose_name_plural = "کتاب‌ها"
@@ -75,14 +39,27 @@ class Book(models.Model):
 
 
 class BookImage(models.Model):
-    book = models.ForeignKey(
-        Book,
-        on_delete=models.CASCADE,
-        related_name="images"
-    )
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(upload_to="books/gallery/")
     alt_text = models.CharField(max_length=200, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"تصویر {self.book.title}"
+
+class BookReview(models.Model):
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="reviews", verbose_name = "کتاب")
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="book_reviews", verbose_name = "کاربر") 
+    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)], verbose_name = "امتیاز")
+    comment = models.TextField(verbose_name = "متن نظر")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name = "تاریخ ثبت")
+    is_approved = models.BooleanField(default=False, verbose_name="تأیید شده")
+
+    class Meta:
+        verbose_name = "نظر کتاب"
+        verbose_name_plural = "نظرات کتاب"
+        ordering = ["-created_at"]
+        constraints = [models.UniqueConstraint(fields=["book", "user"], name="unique_user_book_review")]
+
+    def __str__(self):
+        return f"{self.user} - {self.book.title}"

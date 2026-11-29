@@ -386,6 +386,21 @@ main,
 }
 
 .book-weight,
+.book-pages,
+.book-edition {
+    color: var(--text);
+    font-size: 14px;
+    margin: 0;
+}
+
+.book-weight strong,
+.book-pages strong,
+.book-edition strong {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* .book-weight,
 .book-pages {
     color: var(--text);
     font-size: 14px;
@@ -397,7 +412,7 @@ main,
 .book-pages strong {
     color: var(--navy);
     font-weight: 700;
-}
+} */
 
 .book-meta {
     display: flex;

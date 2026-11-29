@@ -5,11 +5,8 @@
 {% block content %}
 
 <div class="container my-5">
-
     <div class="card book-detail-card p-4 p-md-5">
-
         <div class="row g-5 align-items-start">
-
             <!-- تصویر کتاب -->
             <div class="col-md-5">
                 <div class="book-detail-image">
@@ -17,8 +14,7 @@
                         <img
                             src="{{ book.cover.url }}"
                             class="img-fluid"
-                            alt="{{ book.title }}"
-                        >
+                            alt="{{ book.title }}">
                     {% else %}
                         <div class="no-book-image">
                             تصویری موجود نیست
@@ -96,14 +92,12 @@
                             min="1"
                             max="{{ book.stock }}"
                             class="form-control book-quantity"
-                            {% if book.stock == 0 %}disabled{% endif %}
-                        >
+                            {% if book.stock == 0 %}disabled{% endif %}>
                     </div>
                     <button
                         type="submit"
                         class="btn btn-book-detail w-100"
-                        {% if book.stock == 0 %}disabled{% endif %}
-                    >
+                        {% if book.stock == 0 %}disabled{% endif %}>
                         {% if book.stock == 0 %}
                             ناموجود
                         {% else %}
@@ -122,4 +116,3 @@
     </div>
 </div>
 {% endblock %}
-
