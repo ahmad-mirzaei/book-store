@@ -47,6 +47,11 @@ class Book(models.Model):
     verbose_name="تعداد صفحات"
     )
     
+    edition = models.PositiveIntegerField(
+    default=1,
+    verbose_name="نوبت چاپ"
+    )
+    
     stock = models.PositiveIntegerField(default=0, verbose_name = "تعداد")
 
     cover = models.ImageField(

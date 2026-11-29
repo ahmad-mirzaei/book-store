@@ -63,14 +63,20 @@
                         </span>
                     {% endif %}
                 </p>
-                <p class="book-weight">
-                    <strong>وزن کتاب:</strong>
-                    {{ book.weight }} گرم
-                </p>
-                <p class="book.pages">
-                    <strong>تعداد صفحات:</strong>
-                    {{ book.pages }} صفحه</p>
-                <p class="book-stock">
+                <div class="book-meta mt-3">
+                        <p class="book-edition">
+                            <strong>نوبت چاپ:</strong>
+                            {{ book.edition }}
+                        </p>
+                        <p class="book-pages">
+                            <strong>تعداد صفحات:</strong>
+                            {{ book.pages }} صفحه
+                        </p>
+                        <p class="book-weight">
+                            <strong>وزن کتاب:</strong>
+                            {{ book.weight }} گرم
+                        </p>
+                </div>
                 <h5 class="book-section-title mt-4">
                     معرفی کتاب
                 </h5>

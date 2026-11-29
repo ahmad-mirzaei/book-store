@@ -29,6 +29,7 @@ class BookAdmin(admin.ModelAdmin):
         "title",
         "author",
         "category",
+        "edition",
         "price",
         "weight",
         "pages",

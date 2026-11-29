@@ -385,13 +385,35 @@ main,
     transform: scale(1.05);
 }
 
-.book-weight {
+.book-weight,
+.book-pages {
     color: var(--text);
     font-size: 14px;
     margin-top: 10px;
+    margin-bottom: 10px;
 }
 
-.book-weight strong {
+.book-weight strong,
+.book-pages strong {
     color: var(--navy);
     font-weight: 700;
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;   /* وسط‌چین */
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background-color: var(--white);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+}
+
+.book-meta p {
+    margin: 0;
+    padding: 8px 12px;
+    background-color: var(--background);
+    border-radius: 7px;
 }
