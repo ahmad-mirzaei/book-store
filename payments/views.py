@@ -14,10 +14,8 @@ def payment_page(request, order_id):
         id=order_id,
         status="pending"
     )
-
     if request.session.get("pending_order_id") != order.id:
         return redirect("cart_detail")
-
     return render(
         request,
         "payments/payment.html",
@@ -29,7 +27,6 @@ def payment_success(request, order_id):
     order = get_object_or_404(Order, id=order_id)
     if request.session.get("pending_order_id") != order.id:
         return redirect("cart_detail")
-
     if request.method == "POST":
         try:
             with transaction.atomic():
@@ -38,13 +35,11 @@ def payment_success(request, order_id):
                     id=order.id,
                     status="pending"
                 ).update(status="paid")
-
                 if not changed:
                     order.refresh_from_db()
                     if order.status == "paid":
                         return redirect("payment_success", order_id=order.id)
                     return redirect("cart_detail")
-
                 # کاهش موجودی هر کتاب
                 for item in order.items.all():
                     updated = Book.objects.filter(
@@ -53,31 +48,25 @@ def payment_success(request, order_id):
                     ).update(
                         stock=F("stock") - item.quantity
                     )
-
                     if not updated:
                         raise ValueError(
                             "موجودی یکی از کتاب‌ها کافی نیست."
                         )
-
         except ValueError:
             messages.error(
                 request,
                 "موجودی کافی نیست. سفارش پرداخت نشد."
             )
             return redirect("cart_detail")
-
         # خالی کردن سبد خرید پس از پرداخت موفق
         request.session.pop("cart", None)
-
         return redirect("payment_success", order_id=order.id)
-
     if order.status == "paid":
         return render(
             request,
             "payments/success.html",
             {"order": order}
         )
-
     return redirect("payment_page", order_id=order.id)
 
 
@@ -86,18 +75,13 @@ def payment_success(request, order_id):
 def cancel_order(request, order_id):
     if request.session.get("pending_order_id") != order_id:
         return redirect("cart_detail")
-
     order = get_object_or_404(
         Order,
         id=order_id,
         status="pending"
     )
-
     order.status = "cancelled"
     order.save(update_fields=["status"])
-
     request.session.pop("pending_order_id", None)
-
     messages.success(request, "سفارش شما با موفقیت لغو شد.")
-
     return redirect("cart_detail")
