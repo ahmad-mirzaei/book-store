@@ -74,3 +74,46 @@ class BookReview(models.Model):
 
     def __str__(self):
         return f"{self.user} - {self.book.title}"
+
+
+
+class BookRating(models.Model):
+    book = models.ForeignKey(
+        Book,
+        on_delete=models.CASCADE,
+        related_name="ratings",
+        verbose_name="کتاب"
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="book_ratings",
+        verbose_name="کاربر"
+    )
+
+    rating = models.PositiveSmallIntegerField(
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(5)
+        ],
+        verbose_name="امتیاز"
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "امتیاز کتاب"
+        verbose_name_plural = "امتیازهای کتاب"
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["book", "user"],
+                name="unique_user_book_rating"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user} - {self.book.title}: {self.rating}"

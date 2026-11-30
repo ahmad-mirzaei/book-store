@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Book, BookImage, BookReview
+from .models import Category, Book, BookImage, BookReview, BookRating
 from django.contrib.admin.helpers import ActionForm
 from django import forms
 from django.contrib.admin import ActionLocation
@@ -68,3 +68,10 @@ class BookReviewAdmin(admin.ModelAdmin):
     search_fields = ("book__title", "user__username", "comment")
     list_editable = ("is_approved",)
     readonly_fields = ("created_at",)
+
+
+@admin.register(BookRating)
+class BookRatingAdmin(admin.ModelAdmin):
+    list_display = ("book", "user", "rating", "created_at", "updated_at")
+    list_filter = ("rating", "created_at")
+    search_fields = ("book__title", "user__username")

@@ -583,48 +583,130 @@ main,
 }
 
 
-
 /* امتیازدهی ستاره‌ای */
 .star-rating-input {
     display: flex;
     flex-direction: row-reverse;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 7px;
     list-style: none;
     padding: 0;
-    margin: 10px 0 20px;
+    margin: 10px 0;
 }
 
 .star-rating-input li {
-    padding: 0;
     margin: 0;
+    padding: 0;
 }
 
-.star-rating-input input[type="radio"] {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
+.star-rating-input input {
+    display: none;
 }
 
 .star-rating-input label {
-    font-size: 34px;
+    display: inline-block;
+    font-size: 35px;
     color: #ccc;
     cursor: pointer;
-    transition: color 0.2s ease, transform 0.2s ease;
-}
-
-/* ستاره انتخاب‌شده و ستاره‌های با امتیاز کمتر */
-.star-rating-input li:has(input:checked) label,
-.star-rating-input li:has(input:checked) ~ li label {
-    color: var(--gold);
-}
-
-/* پیش‌نمایش هنگام رفتن ماوس روی ستاره */
-.star-rating-input li:hover label,
-.star-rating-input li:hover ~ li label {
-    color: var(--gold);
+    transition: color 0.2s, transform 0.2s;
 }
 
 .star-rating-input label:hover {
     transform: scale(1.2);
+}
+
+#rating-value {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+
+
+/* امتیازدهی کتاب */
+.book-rating {
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    background: var(--white);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+}
+
+.book-rating p {
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    direction: ltr;
+}
+
+.rating-star {
+    font-size: 32px;
+    color: #ccc;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.rating-star:hover {
+    transform: scale(1.15);
+}
+
+#rating-value {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+.python-logo {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transform: scale(1.8);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    white-space: nowrap;
+    padding: 0;
+    margin: 0;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+
+.enamad-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.enamad-logo {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
 }

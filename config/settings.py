@@ -40,8 +40,11 @@ INSTALLED_APPS = [
     'books.apps.BooksConfig',
     'orders.apps.OrdersConfig',
     'payments',
+    'accounts',
 
 ]
+
+AUTH_USER_MODEL = 'accounts.User'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
