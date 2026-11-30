@@ -51,3 +51,42 @@ class User(AbstractBaseUser, PermissionsMixin):
     class Meta:
         verbose_name = "کاربر"
         verbose_name_plural = "کاربران"
+
+
+class OTPCode(models.Model):
+    phone = models.CharField(
+        max_length=11,
+        verbose_name="شماره موبایل"
+    )
+
+    code = models.CharField(
+    max_length=128,
+    verbose_name="کد تأیید"
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="زمان ایجاد"
+    )
+
+    expires_at = models.DateTimeField(
+        verbose_name="زمان انقضا"
+    )
+
+    attempts = models.PositiveSmallIntegerField(
+        default=0,
+        verbose_name="تعداد تلاش"
+    )
+
+    is_used = models.BooleanField(
+        default=False,
+        verbose_name="استفاده شده"
+    )
+
+    class Meta:
+        verbose_name = "کد تأیید"
+        verbose_name_plural = "کدهای تأیید"
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.phone} - {self.created_at}"

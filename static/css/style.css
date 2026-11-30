@@ -710,3 +710,82 @@ main,
     height: auto;
     object-fit: contain;
 }
+
+
+/* Authentication */
+.logout-btn {
+    background: none;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    color: #dc3545;
+}
+
+.auth-container {
+    max-width: 460px;
+    margin: 60px auto;
+    padding: 32px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.auth-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    direction: ltr;
+    text-align: center;
+    font-size: 18px;
+}
+
+.auth-container input:focus {
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+.auth-container button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+
+/* Authentication form improvements */
+
+.auth-container form p {
+    margin-bottom: 20px;
+}
+
+.auth-container form input {
+    min-height: 48px;
+}
+
+.auth-container .errorlist {
+    color: #dc3545;
+    padding-right: 20px;
+    font-size: 14px;
+}
+
+.auth-container button:hover {
+    opacity: 0.9;
+}
