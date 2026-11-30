@@ -432,3 +432,199 @@ main,
     background-color: var(--background);
     border-radius: 7px;
 }
+
+
+/* =========================
+بخش نظرات کاربران
+========================= */
+
+.book-reviews {
+    margin-top: 50px;
+    padding: 30px;
+    background-color: var(--white);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+}
+
+/* عنوان بخش */
+.book-reviews h4 {
+    color: var(--navy);
+    font-weight: 800;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.book-reviews h5 {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+/* میانگین امتیاز */
+.book-reviews > p {
+    color: var(--text);
+    background-color: var(--background);
+    padding: 14px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* فرم ثبت نظر */
+.book-reviews form {
+    margin-top: 20px;
+}
+
+.book-reviews form label {
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.book-reviews .form-control,
+.book-reviews .form-select {
+    border: 1px solid #d8cba9;
+    border-radius: 8px;
+    padding: 11px;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.book-reviews .form-control:focus,
+.book-reviews .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(198, 160, 82, 0.18);
+}
+
+/* دکمه ثبت نظر */
+.book-reviews .btn-book-detail {
+    background-color: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 10px 25px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.book-reviews .btn-book-detail:hover {
+    background-color: var(--gold);
+    color: var(--navy);
+}
+
+/* جداکننده */
+.book-reviews hr {
+    border-color: var(--gold);
+    opacity: 0.5;
+}
+
+/* کارت هر نظر */
+.review-item {
+    padding: 20px;
+    background-color: var(--background);
+    border: 1px solid #e4d8bd;
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+}
+
+.review-item:hover {
+    transform: translateY(-2px);
+}
+
+/* نام کاربر */
+.review-item strong {
+    color: var(--navy);
+    font-size: 15px;
+}
+
+/* امتیاز */
+.review-item span {
+    color: #b58a35;
+    font-weight: 700;
+}
+
+/* متن نظر */
+.review-item p {
+    color: var(--text);
+    line-height: 1.9;
+    margin-bottom: 10px;
+}
+
+/* تاریخ نظر */
+.review-item small {
+    color: #777;
+    font-size: 12px;
+}
+
+/* لینک ورود */
+.book-reviews a {
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.book-reviews a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+/* نمایش در موبایل */
+@media (max-width: 576px) {
+    .book-reviews {
+        padding: 18px;
+        margin-top: 30px;
+    }
+
+    .review-item {
+        padding: 15px;
+    }
+
+    .book-reviews .btn-book-detail {
+        width: 100%;
+    }
+}
+
+
+
+/* امتیازدهی ستاره‌ای */
+.star-rating-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 20px;
+}
+
+.star-rating-input li {
+    padding: 0;
+    margin: 0;
+}
+
+.star-rating-input input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.star-rating-input label {
+    font-size: 34px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* ستاره انتخاب‌شده و ستاره‌های با امتیاز کمتر */
+.star-rating-input li:has(input:checked) label,
+.star-rating-input li:has(input:checked) ~ li label {
+    color: var(--gold);
+}
+
+/* پیش‌نمایش هنگام رفتن ماوس روی ستاره */
+.star-rating-input li:hover label,
+.star-rating-input li:hover ~ li label {
+    color: var(--gold);
+}
+
+.star-rating-input label:hover {
+    transform: scale(1.2);
+}

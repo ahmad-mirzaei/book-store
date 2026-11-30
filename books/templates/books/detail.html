@@ -139,7 +139,19 @@
 
         <form method="POST" action="{% url 'add_book_review' book.pk %}">
             {% csrf_token %}
-            {{ review_form.as_p }}
+            <div class="mb-3">
+                <label class="form-label">امتیاز شما</label>
+
+                <div class="star-rating-wrapper">
+                    {{ review_form.rating }}
+                    <span id="rating-value">امتیازی انتخاب نشده</span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ review_form.comment.label_tag }}
+                {{ review_form.comment }}
+            </div>
 
             <button type="submit" class="btn btn-book-detail">
                 ثبت نظر
