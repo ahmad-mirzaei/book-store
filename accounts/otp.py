@@ -3,6 +3,7 @@ from datetime import timedelta
 from django.contrib.auth.hashers import make_password, check_password
 from django.utils import timezone
 from .models import OTPCode
+from django.core.cache import cache
 
 
 OTP_EXPIRY_MINUTES = 2
@@ -10,6 +11,8 @@ MAX_ATTEMPTS = 5
 RESEND_COOLDOWN_SECONDS = 60
 MAX_REQUESTS = 3
 REQUEST_WINDOW_MINUTES = 10
+MAX_IP_REQUESTS = 10
+IP_REQUEST_WINDOW_SECONDS = 600
 
 
 def generate_otp(phone):
@@ -90,3 +93,29 @@ def verify_otp(phone, code):
 
     otp.save(update_fields=["attempts", "is_used"])
     return False
+
+
+def get_otp_expiry(phone):
+    otp = OTPCode.objects.filter(
+        phone=phone,
+        is_used=False
+    ).order_by("-created_at").first()
+
+    if not otp:
+        return None
+
+    return otp.expires_at
+
+def check_ip_rate_limit(ip):
+    cache_key = f"otp_ip:{ip}"
+
+    if cache.add(
+        cache_key,
+        1,
+        timeout=IP_REQUEST_WINDOW_SECONDS
+    ):
+        return False
+
+    requests = cache.incr(cache_key)
+
+    return requests > MAX_IP_REQUESTS

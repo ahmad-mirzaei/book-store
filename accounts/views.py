@@ -3,7 +3,7 @@ from django.contrib.auth import login, logout
 from django.contrib import messages
 from .forms import PhoneForm
 from .models import User
-from .otp import generate_otp, verify_otp
+from .otp import generate_otp, verify_otp, check_ip_rate_limit,get_otp_expiry
 from django.views.decorators.http import require_POST
 # Create your views here.
 
@@ -16,6 +16,18 @@ def request_otp(request):
 
         if form.is_valid():
             phone = form.cleaned_data["phone"]
+            ip = request.META.get("REMOTE_ADDR")
+
+            if check_ip_rate_limit(ip):
+                messages.error(
+                    request,
+                        "تعداد درخواست‌ها از این IP بیش از حد مجاز است. لطفاً بعداً تلاش کنید."
+                    )
+                return render(
+                    request,
+                    "accounts/request_otp.html",
+                    {"form": form}
+                )
             code, status = generate_otp(phone)
 
         if status == "limit":
@@ -81,11 +93,14 @@ def verify_otp_view(request):
             return redirect("home")
 
         messages.error(request, "کد تأیید نامعتبر یا منقضی شده است.")
-
+    expires_at = get_otp_expiry(phone)
     return render(
         request,
         "accounts/verify_otp.html",
-        {"phone": phone}
+        {
+            "phone": phone,
+            "expires_at": expires_at,
+        }
     )
 
 

@@ -6,10 +6,18 @@
 
     <p>کد تأیید برای شماره {{ phone }} ارسال شده است.</p>
 
+    <p>
+        زمان باقی‌مانده:
+        <strong id="otp-timer"
+                data-expiry="{{ expires_at|date:'c'|default:'' }}"
+            در حال محاسبه...
+        </strong>
+    </p>
+
     <form method="post">
         {% csrf_token %}
 
-        <label for="code">کد تأیید</label>
+        {% comment %} <label for="code">کد تأیید:</label> {% endcomment %}
 
         <input
             type="text"
@@ -21,6 +29,7 @@
             pattern="[0-9]{6}"
             required
             class="form-control mb-3"
+            placeholder="کد تأیید را وارد کنید"
         >
 
         <button type="submit" class="btn btn-primary">
@@ -28,4 +37,43 @@
         </button>
     </form>
 </div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const timer = document.getElementById("otp-timer");
+
+    if (!timer) return;
+
+    const expiry = new Date(timer.dataset.expiry).getTime();
+
+    if (isNaN(expiry)) {
+        timer.textContent = "دوباره روی ورود یا  ثبت نام کلیک کنید";
+        return;
+    }
+
+    let interval;
+
+    function updateTimer() {
+        const remaining = Math.max(
+            0,
+            Math.floor((expiry - Date.now()) / 1000)
+        );
+
+        const minutes = Math.floor(remaining / 60);
+        const seconds = remaining % 60;
+
+        timer.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (remaining <= 0) {
+            timer.textContent = "کد منقضی شده است";
+            clearInterval(interval);
+        }
+    }
+
+    updateTimer();
+    interval = setInterval(updateTimer, 1000);
+});
+</script>
+
 {% endblock %}
