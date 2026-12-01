@@ -325,5 +325,8 @@ def password_reset_confirm_view(request):
     )
 
 
+def lockout_view(request, credentials=None, *args, **kwargs):
+    return render(request, "accounts/lockout.html", status=429)
+
 
 

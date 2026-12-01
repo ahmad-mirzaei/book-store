@@ -90,3 +90,18 @@ class OTPCode(models.Model):
 
     def __str__(self):
         return f"{self.phone} - {self.created_at}"
+
+
+class OTPRequestLock(models.Model):
+    phone = models.CharField(
+        max_length=11,
+        unique=True,
+        verbose_name="شماره موبایل"
+    )
+
+    def __str__(self):
+        return self.phone
+
+    class Meta:
+        verbose_name = "قفل درخواست OTP"
+        verbose_name_plural = "قفل‌های درخواست OTP"

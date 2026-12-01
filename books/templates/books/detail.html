@@ -23,7 +23,7 @@
                         </div>
                     {% endif %}
                 </div>
-
+{% comment %} 
                 <!-- گالری تصاویر -->
                 {% if book.images.all %}
                     <div class="book-gallery mt-3">
@@ -34,7 +34,7 @@
                                 class="book-gallery-image">
                         {% endfor %}
                     </div>
-                {% endif %}
+                {% endif %} {% endcomment %}
 
                 <!-- امتیازدهی -->
                 <div class="book-rating mt-4"

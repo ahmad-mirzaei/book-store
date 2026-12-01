@@ -1,0 +1,33 @@
+
+{% extends "base.html" %}
+
+{% block title %}محدودیت ورود | کتاب‌فروشی{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0 text-center p-4">
+                <div class="mb-3">
+                    <span class="fs-1 text-danger">🔒</span>
+                </div>
+
+                <h3 class="mb-3">ورود موقتاً مسدود شد</h3>
+
+                <p class="text-muted">
+                    به دلیل چند تلاش ناموفق برای ورود،
+                    دسترسی شما موقتاً محدود شده است.
+                </p>
+
+                <p class="text-muted">
+                    لطفاً ۳۰ دقیقه صبر کنید و دوباره تلاش کنید.
+                </p>
+
+                <a href="{% url 'login' %}" class="btn btn-primary mt-3">
+                    بازگشت به صفحه ورود
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
