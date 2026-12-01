@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import login, logout
+from django.contrib.auth import login, logout, authenticate
 from django.contrib import messages
 from .forms import PhoneForm
 from .models import User
@@ -7,12 +7,15 @@ from .otp import generate_otp, verify_otp, check_ip_rate_limit,get_otp_expiry
 from django.views.decorators.http import require_POST
 from .forms import SetPasswordForm
 from .forms import LoginForm
+from django.utils import timezone
 # Create your views here.
+
 
 
 def request_otp(request):
     if request.user.is_authenticated:
         return redirect("home")
+
     if request.method == "POST":
         form = PhoneForm(request.POST)
 
@@ -23,42 +26,35 @@ def request_otp(request):
             if check_ip_rate_limit(ip):
                 messages.error(
                     request,
-                        "تعداد درخواست‌ها از این IP بیش از حد مجاز است. لطفاً بعداً تلاش کنید."
-                    )
+                    "تعداد درخواست‌ها از این IP بیش از حد مجاز است. لطفاً بعداً تلاش کنید."
+                )
                 return render(
                     request,
                     "accounts/request_otp.html",
                     {"form": form}
                 )
+
             code, status = generate_otp(phone)
 
-        if status == "limit":
-            messages.error(
-                request,
-                "حداکثر ۳ درخواست در ۱۰ دقیقه مجاز است. لطفاً بعداً تلاش کنید."
-            )
-            return render(
-                request,
-                "accounts/request_otp.html",
-                {"form": form}
-            )
+            if status == "limit":
+                messages.error(
+                    request,
+                    "حداکثر ۳ درخواست در ۱۰ دقیقه مجاز است."
+                )
 
-        if status == "cooldown":
-            messages.error(
-                request,
-                "لطفاً ۶۰ ثانیه برای درخواست کد جدید صبر کنید."
-            )
-            return render(
-                request,
-                "accounts/request_otp.html",
-                {"form": form}
-            )
+            elif status == "cooldown":
+                messages.error(
+                    request,
+                    "لطفاً ۶۰ ثانیه برای درخواست کد جدید صبر کنید."
+                )
 
-            # فقط برای محیط توسعه؛ ارسال پیامک بعداً اضافه می‌شود.
-        print(f"OTP for {phone}: {code}")
+            else:
+                print(f"OTP for {phone}: {code}")
 
-        request.session["otp_purpose"] = "registration"
-        return redirect("verify_otp")
+                request.session["otp_phone"] = phone
+                request.session["otp_purpose"] = "registration"
+
+                return redirect("verify_otp")
 
     else:
         form = PhoneForm()
@@ -84,18 +80,29 @@ def verify_otp_view(request):
         code = request.POST.get("code", "").strip()
 
         if verify_otp(phone, code):
-            purpose = request.session.pop("otp_purpose", "registration")
+            purpose = request.session.pop("otp_purpose", None)
             request.session.pop("otp_phone", None)
+
+            request.session.cycle_key()
 
             if purpose == "password_reset":
                 request.session["reset_verified_phone"] = phone
+                request.session["reset_verified_at"] = timezone.now().timestamp()
                 return redirect("password_reset_confirm")
 
+            if purpose != "registration":
+                return redirect("request_otp")
+
             if User.objects.filter(phone=phone).exists():
-                messages.error(request, "این شماره قبلاً ثبت‌نام کرده است.")
+                messages.error(
+                    request,
+                    "این شماره قبلاً ثبت‌نام کرده است."
+                )
                 return redirect("request_otp")
 
             request.session["verified_phone"] = phone
+            request.session["verified_at"] = timezone.now().timestamp()
+
             return redirect("set_password")
 
         messages.error(
@@ -123,13 +130,25 @@ def logout_view(request):
     return redirect("home")
 
 
+
 def set_password_view(request):
     if request.user.is_authenticated:
         return redirect("home")
 
     phone = request.session.get("verified_phone")
+    verified_at = request.session.get("verified_at")
 
-    if not phone:
+    if not phone or not verified_at:
+        return redirect("request_otp")
+
+    if timezone.now().timestamp() - verified_at > 300:
+        request.session.pop("verified_phone", None)
+        request.session.pop("verified_at", None)
+
+        messages.error(
+            request,
+            "مهلت تأیید شماره به پایان رسیده است. لطفاً دوباره اقدام کنید."
+        )
         return redirect("request_otp")
 
     if request.method == "POST":
@@ -142,8 +161,13 @@ def set_password_view(request):
             )
 
             request.session.pop("verified_phone", None)
+            request.session.pop("verified_at", None)
 
-            login(request, user)
+            login(
+                request,
+                user,
+                backend="django.contrib.auth.backends.ModelBackend"
+            )
 
             messages.success(request, "ثبت‌نام با موفقیت انجام شد.")
             return redirect("home")
@@ -158,6 +182,7 @@ def set_password_view(request):
     )
 
 
+
 def login_view(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -168,8 +193,6 @@ def login_view(request):
         if form.is_valid():
             phone = form.cleaned_data["phone"]
             password = form.cleaned_data["password"]
-
-            from django.contrib.auth import authenticate
 
             user = authenticate(
                 request,
@@ -253,13 +276,25 @@ def password_reset_view(request):
 
 
 
+
 def password_reset_confirm_view(request):
     if request.user.is_authenticated:
         return redirect("home")
 
     phone = request.session.get("reset_verified_phone")
+    verified_at = request.session.get("reset_verified_at")
 
-    if not phone:
+    if not phone or not verified_at:
+        return redirect("password_reset")
+
+    if timezone.now().timestamp() - verified_at > 300:
+        request.session.pop("reset_verified_phone", None)
+        request.session.pop("reset_verified_at", None)
+
+        messages.error(
+            request,
+            "مهلت تأیید شماره به پایان رسیده است. لطفاً دوباره اقدام کنید."
+        )
         return redirect("password_reset")
 
     if request.method == "POST":
@@ -272,6 +307,7 @@ def password_reset_confirm_view(request):
             user.save(update_fields=["password"])
 
             request.session.pop("reset_verified_phone", None)
+            request.session.pop("reset_verified_at", None)
 
             messages.success(
                 request,
@@ -287,5 +323,7 @@ def password_reset_confirm_view(request):
         "accounts/password_reset_confirm.html",
         {"form": form}
     )
+
+
 
 

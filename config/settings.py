@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -21,13 +22,20 @@ load_dotenv(BASE_DIR / ".env")
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-ottvd_s^=_*#!*44@s9^u6bwze)90effqms3c)buvbob&e6j*_'
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "").split(",")
 
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = True
+
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+
+SESSION_COOKIE_AGE = 7200
 
 # Application definition
 
@@ -43,6 +51,7 @@ INSTALLED_APPS = [
     'orders.apps.OrdersConfig',
     'payments',
     'accounts',
+    'axes',
 
 ]
 
@@ -56,6 +65,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'axes.middleware.AxesMiddleware',
+    
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -155,3 +166,30 @@ CACHES = {
         "LOCATION": "book-store-cache",
     }
 }
+
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+# Django Axes security settings
+
+AXES_FAILURE_LIMIT = 5
+
+AXES_COOLOFF_TIME = timedelta(minutes=30)
+
+AXES_USE_ATTEMPT_EXPIRATION = True
+
+AXES_LOCKOUT_PARAMETERS = [
+    ["username", "ip_address"],
+]
+
+AXES_RESET_ON_SUCCESS = True
+
+AXES_RESET_COOL_OFF_ON_FAILURE = False
+
+AXES_HTTP_RESPONSE_CODE = 429
+
+AXES_ENABLE_RETRY_AFTER_HEADER = True
+
+AXES_USERNAME_FORM_FIELD = "phone"

@@ -1,5 +1,6 @@
 from django import forms
 import re
+from django.contrib.auth.password_validation import validate_password
 
 
 class PhoneForm(forms.Form):
@@ -45,11 +46,21 @@ class SetPasswordForm(forms.Form):
 
     def clean(self):
         cleaned_data = super().clean()
+
         password1 = cleaned_data.get("password1")
         password2 = cleaned_data.get("password2")
 
         if password1 and password2 and password1 != password2:
-            raise forms.ValidationError("رمزهای عبور یکسان نیستند.")
+            self.add_error(
+                "password2",
+                "رمزهای عبور یکسان نیستند."
+            )
+
+        if password1:
+            try:
+                validate_password(password1)
+            except forms.ValidationError as error:
+                self.add_error("password1", error)
 
         return cleaned_data
 
