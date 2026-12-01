@@ -49,7 +49,11 @@
                         صفحه اصلی
                     </a>
                 </li>
-
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'track_order' %}">
+                        انجمن برنامه نویسی
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link d-flex align-items-center gap-2"
                     href="{% url 'cart_detail' %}">
@@ -61,12 +65,6 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'track_order' %}">
                         پیگیری سفارش
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'track_order' %}">
-                        انجمن برنامه نویسی
                     </a>
                 </li>
                 {% if user.is_authenticated %}
@@ -83,7 +81,7 @@
                     </li>
                 {% else %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'request_otp' %}">
+                        <a class="nav-link" href="{% url 'login' %}">
                             ورود / ثبت‌نام
                         </a>
                     </li>

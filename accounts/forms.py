@@ -23,3 +23,61 @@ class PhoneForm(forms.Form):
             )
 
         return phone
+
+
+class SetPasswordForm(forms.Form):
+    password1 = forms.CharField(
+        label="رمز عبور",
+        min_length=8,
+        widget=forms.PasswordInput(attrs={
+            "class": "form-control",
+            "placeholder": "رمز عبور را وارد کنید",
+        })
+    )
+
+    password2 = forms.CharField(
+        label="تکرار رمز عبور",
+        widget=forms.PasswordInput(attrs={
+            "class": "form-control",
+            "placeholder": "رمز عبور را دوباره وارد کنید",
+        })
+    )
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password1 = cleaned_data.get("password1")
+        password2 = cleaned_data.get("password2")
+
+        if password1 and password2 and password1 != password2:
+            raise forms.ValidationError("رمزهای عبور یکسان نیستند.")
+
+        return cleaned_data
+
+
+class LoginForm(forms.Form):
+    phone = forms.CharField(
+        max_length=11,
+        min_length=11,
+        label="شماره موبایل",
+        widget=forms.TextInput(attrs={
+            "placeholder": "09xxxxxxxxx",
+            "class": "form-control",
+            "dir": "ltr",
+        })
+    )
+
+    password = forms.CharField(
+        label="رمز عبور",
+        widget=forms.PasswordInput(attrs={
+            "placeholder": "رمز عبور",
+            "class": "form-control",
+        })
+    )
+
+    def clean_phone(self):
+        phone = self.cleaned_data["phone"].strip()
+
+        if not re.fullmatch(r"09\d{9}", phone):
+            raise forms.ValidationError("شماره موبایل معتبر نیست.")
+
+        return phone

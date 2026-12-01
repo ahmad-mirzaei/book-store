@@ -5,6 +5,8 @@ from .forms import PhoneForm
 from .models import User
 from .otp import generate_otp, verify_otp, check_ip_rate_limit,get_otp_expiry
 from django.views.decorators.http import require_POST
+from .forms import SetPasswordForm
+from .forms import LoginForm
 # Create your views here.
 
 
@@ -55,7 +57,7 @@ def request_otp(request):
             # فقط برای محیط توسعه؛ ارسال پیامک بعداً اضافه می‌شود.
         print(f"OTP for {phone}: {code}")
 
-        request.session["otp_phone"] = phone
+        request.session["otp_purpose"] = "registration"
         return redirect("verify_otp")
 
     else:
@@ -68,9 +70,11 @@ def request_otp(request):
     )
 
 
+
 def verify_otp_view(request):
     if request.user.is_authenticated:
         return redirect("home")
+
     phone = request.session.get("otp_phone")
 
     if not phone:
@@ -80,20 +84,27 @@ def verify_otp_view(request):
         code = request.POST.get("code", "").strip()
 
         if verify_otp(phone, code):
-            try:
-                user = User.objects.get(phone=phone)
-            except User.DoesNotExist:
-                user = User.objects.create_user(phone=phone)
-
-            login(request, user)
-
+            purpose = request.session.pop("otp_purpose", "registration")
             request.session.pop("otp_phone", None)
 
-            messages.success(request, "با موفقیت وارد شدید.")
-            return redirect("home")
+            if purpose == "password_reset":
+                request.session["reset_verified_phone"] = phone
+                return redirect("password_reset_confirm")
 
-        messages.error(request, "کد تأیید نامعتبر یا منقضی شده است.")
+            if User.objects.filter(phone=phone).exists():
+                messages.error(request, "این شماره قبلاً ثبت‌نام کرده است.")
+                return redirect("request_otp")
+
+            request.session["verified_phone"] = phone
+            return redirect("set_password")
+
+        messages.error(
+            request,
+            "کد تأیید نامعتبر یا منقضی شده است."
+        )
+
     expires_at = get_otp_expiry(phone)
+
     return render(
         request,
         "accounts/verify_otp.html",
@@ -104,8 +115,177 @@ def verify_otp_view(request):
     )
 
 
+
 @require_POST
 def logout_view(request):
     logout(request)
     messages.success(request, "با موفقیت از حساب خارج شدید.")
     return redirect("home")
+
+
+def set_password_view(request):
+    if request.user.is_authenticated:
+        return redirect("home")
+
+    phone = request.session.get("verified_phone")
+
+    if not phone:
+        return redirect("request_otp")
+
+    if request.method == "POST":
+        form = SetPasswordForm(request.POST)
+
+        if form.is_valid():
+            user = User.objects.create_user(
+                phone=phone,
+                password=form.cleaned_data["password1"]
+            )
+
+            request.session.pop("verified_phone", None)
+
+            login(request, user)
+
+            messages.success(request, "ثبت‌نام با موفقیت انجام شد.")
+            return redirect("home")
+
+    else:
+        form = SetPasswordForm()
+
+    return render(
+        request,
+        "accounts/set_password.html",
+        {"form": form}
+    )
+
+
+def login_view(request):
+    if request.user.is_authenticated:
+        return redirect("home")
+
+    if request.method == "POST":
+        form = LoginForm(request.POST)
+
+        if form.is_valid():
+            phone = form.cleaned_data["phone"]
+            password = form.cleaned_data["password"]
+
+            from django.contrib.auth import authenticate
+
+            user = authenticate(
+                request,
+                phone=phone,
+                password=password
+            )
+
+            if user is not None:
+                login(request, user)
+                messages.success(request, "با موفقیت وارد شدید.")
+                return redirect("home")
+
+            messages.error(
+                request,
+                "شماره موبایل یا رمز عبور اشتباه است."
+            )
+    else:
+        form = LoginForm()
+
+    return render(
+        request,
+        "accounts/login.html",
+        {"form": form}
+    )
+
+
+
+def password_reset_view(request):
+    if request.user.is_authenticated:
+        return redirect("home")
+
+    form = PhoneForm()
+
+    if request.method == "POST":
+        form = PhoneForm(request.POST)
+
+        if form.is_valid():
+            phone = form.cleaned_data["phone"]
+
+            if not User.objects.filter(phone=phone).exists():
+                messages.error(
+                    request,
+                    "حسابی با این شماره موبایل وجود ندارد."
+                )
+            else:
+                ip = request.META.get("REMOTE_ADDR")
+
+                if check_ip_rate_limit(ip):
+                    messages.error(
+                        request,
+                        "تعداد درخواست‌ها از این IP بیش از حد مجاز است. لطفاً بعداً تلاش کنید."
+                    )
+                else:
+                    code, status = generate_otp(phone)
+
+                    if status == "limit":
+                        messages.error(
+                            request,
+                            "حداکثر ۳ درخواست در ۱۰ دقیقه مجاز است."
+                        )
+
+                    elif status == "cooldown":
+                        messages.error(
+                            request,
+                            "لطفاً ۶۰ ثانیه صبر کنید."
+                        )
+
+                    else:
+                        print(f"Password reset OTP for {phone}: {code}")
+
+                        request.session["otp_phone"] = phone
+                        request.session["otp_purpose"] = "password_reset"
+
+                        return redirect("verify_otp")
+
+    return render(
+        request,
+        "accounts/request_otp.html",
+        {"form": form}
+    )
+
+
+
+def password_reset_confirm_view(request):
+    if request.user.is_authenticated:
+        return redirect("home")
+
+    phone = request.session.get("reset_verified_phone")
+
+    if not phone:
+        return redirect("password_reset")
+
+    if request.method == "POST":
+        form = SetPasswordForm(request.POST)
+
+        if form.is_valid():
+            user = User.objects.get(phone=phone)
+
+            user.set_password(form.cleaned_data["password1"])
+            user.save(update_fields=["password"])
+
+            request.session.pop("reset_verified_phone", None)
+
+            messages.success(
+                request,
+                "رمز عبور با موفقیت تغییر کرد."
+            )
+            return redirect("login")
+
+    else:
+        form = SetPasswordForm()
+
+    return render(
+        request,
+        "accounts/password_reset_confirm.html",
+        {"form": form}
+    )
+
+

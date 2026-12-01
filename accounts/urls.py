@@ -2,8 +2,13 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("login/", views.request_otp, name="request_otp"),
+    path("register/", views.request_otp, name="request_otp"),
+    path("login/", views.login_view, name="login"),
     path("verify/", views.verify_otp_view, name="verify_otp"),
+    path("set-password/", views.set_password_view, name="set_password"),
     path("logout/", views.logout_view, name="logout"),
+    path("password-reset/", views.password_reset_view, name="password_reset"),
+    path("password-reset/confirm/", views.password_reset_confirm_view, name="password_reset_confirm"),
+    
     
 ]
