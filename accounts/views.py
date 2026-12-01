@@ -220,6 +220,7 @@ def login_view(request):
 
 
 
+
 def password_reset_view(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -231,36 +232,22 @@ def password_reset_view(request):
 
         if form.is_valid():
             phone = form.cleaned_data["phone"]
+            ip = request.META.get("REMOTE_ADDR")
 
-            if not User.objects.filter(phone=phone).exists():
+            if check_ip_rate_limit(ip):
                 messages.error(
                     request,
-                    "حسابی با این شماره موبایل وجود ندارد."
+                    "تعداد درخواست‌ها بیش از حد مجاز است. لطفاً بعداً تلاش کنید."
                 )
             else:
-                ip = request.META.get("REMOTE_ADDR")
+                user_exists = User.objects.filter(
+                    phone=phone
+                ).exists()
 
-                if check_ip_rate_limit(ip):
-                    messages.error(
-                        request,
-                        "تعداد درخواست‌ها از این IP بیش از حد مجاز است. لطفاً بعداً تلاش کنید."
-                    )
-                else:
+                if user_exists:
                     code, status = generate_otp(phone)
 
-                    if status == "limit":
-                        messages.error(
-                            request,
-                            "حداکثر ۳ درخواست در ۱۰ دقیقه مجاز است."
-                        )
-
-                    elif status == "cooldown":
-                        messages.error(
-                            request,
-                            "لطفاً ۶۰ ثانیه صبر کنید."
-                        )
-
-                    else:
+                    if status == "success":
                         print(f"Password reset OTP for {phone}: {code}")
 
                         request.session["otp_phone"] = phone
@@ -268,11 +255,17 @@ def password_reset_view(request):
 
                         return redirect("verify_otp")
 
+                messages.info(
+                    request,
+                    "اگر حساب کاربری با این شماره وجود داشته باشد، کد تأیید برای شما ارسال خواهد شد."
+                )
+
     return render(
         request,
         "accounts/request_otp.html",
         {"form": form}
     )
+
 
 
 
