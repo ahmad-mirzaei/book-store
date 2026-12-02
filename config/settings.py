@@ -49,9 +49,10 @@ INSTALLED_APPS = [
     # Local apps
     'books.apps.BooksConfig',
     'orders.apps.OrdersConfig',
+    'forum.apps.ForumConfig',
     'payments',
     'accounts',
-    'axes',
+    'config.project_apps.PersianAxesConfig',
 
 ]
 

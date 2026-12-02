@@ -1,0 +1,215 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <!-- اطلاعات موضوع -->
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <h3>{{ topic.title }}</h3>
+
+            <p class="text-muted">
+                دسته‌بندی: {{ topic.category.name }} |
+                نویسنده: {{ topic.author }} |
+                {{ topic.created_at|date:"Y/m/d H:i" }}
+            </p>
+
+            <div class="mt-3">
+                {{ topic.content|linebreaks }}
+            </div>
+
+            {% if topic.is_solved %}
+                <span class="badge bg-success">حل‌شده</span>
+            {% endif %}
+
+            {% if topic.is_closed %}
+                <span class="badge bg-secondary">بسته‌شده</span>
+            {% endif %}
+
+            <!-- گزارش موضوع -->
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'forum:create_report' %}" class="mt-3">
+                    {% csrf_token %}
+                    <input type="hidden" name="topic_id" value="{{ topic.id }}">
+
+                    <select name="reason" class="form-select mb-2" required>
+                        <option value="">دلیل گزارش را انتخاب کنید</option>
+                        <option value="spam">هرزنامه</option>
+                        <option value="abuse">توهین و آزار</option>
+                        <option value="irrelevant">محتوای نامرتبط</option>
+                        <option value="misinformation">اطلاعات نادرست</option>
+                        <option value="other">سایر</option>
+                    </select>
+
+                    <textarea name="description" class="form-control mb-2"
+                              placeholder="توضیحات گزارش" rows="2"></textarea>
+
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        گزارش موضوع
+                    </button>
+                </form>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <h4 class="mb-3">پاسخ‌ها</h4>
+
+    {% for post in posts %}
+        <div class="card mb-3">
+            <div class="card-body">
+
+                <p class="text-muted">
+                    {{ post.author }} |
+                    {{ post.created_at|date:"Y/m/d H:i" }}
+                </p>
+
+                {{ post.content|linebreaks }}
+
+                {% if post.is_accepted %}
+                    <span class="badge bg-success">پاسخ پذیرفته‌شده</span>
+                {% endif %}
+
+                <!-- پذیرفتن پاسخ توسط نویسنده موضوع -->
+                {% if user.is_authenticated and user.id == topic.author_id and not topic.is_solved and not topic.is_closed %}
+                    <form method="post"
+                          action="{% url 'forum:accept_post' post.id %}"
+                          class="mt-2">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-success">
+                            پذیرفتن این پاسخ
+                        </button>
+                    </form>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+
+                    <!-- رأی مثبت و منفی -->
+                    <form method="post"
+                          action="{% url 'forum:vote_post' post.id %}"
+                          class="d-inline">
+                        {% csrf_token %}
+
+                        <button type="submit" name="value" value="1"
+                                class="btn btn-sm btn-outline-success">
+                            رأی مثبت
+                        </button>
+
+                        <button type="submit" name="value" value="-1"
+                                class="btn btn-sm btn-outline-danger">
+                            رأی منفی
+                        </button>
+                    </form>
+
+                    <!-- پاسخ تو در تو -->
+                    <details class="mt-3">
+                        <summary>پاسخ به این پاسخ</summary>
+
+                        <form method="post"
+                              action="{% url 'forum:create_post' topic.slug %}"
+                              class="mt-2">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="parent_id" value="{{ post.id }}">
+
+                            <textarea name="content" class="form-control mb-2"
+                                      rows="3" required
+                                      placeholder="متن پاسخ"></textarea>
+
+                            <button type="submit" class="btn btn-sm btn-primary">
+                                ارسال پاسخ
+                            </button>
+                        </form>
+                    </details>
+
+                    <!-- گزارش پاسخ -->
+                    <details class="mt-2">
+                        <summary class="text-danger">گزارش پاسخ</summary>
+
+                        <form method="post"
+                              action="{% url 'forum:create_report' %}"
+                              class="mt-2">
+                            {% csrf_token %}
+
+                            <input type="hidden" name="post_id" value="{{ post.id }}">
+
+                            <select name="reason" class="form-select mb-2" required>
+                                <option value="">دلیل گزارش</option>
+                                <option value="spam">هرزنامه</option>
+                                <option value="abuse">توهین و آزار</option>
+                                <option value="irrelevant">محتوای نامرتبط</option>
+                                <option value="misinformation">اطلاعات نادرست</option>
+                                <option value="other">سایر</option>
+                            </select>
+
+                            <textarea name="description" class="form-control mb-2"
+                                      rows="2" placeholder="توضیحات"></textarea>
+
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                ثبت گزارش
+                            </button>
+                        </form>
+                    </details>
+
+                {% endif %}
+
+                <!-- پاسخ‌های مستقیم به این پاسخ -->
+                {% for reply in post.replies.all %}
+                    {% if reply.is_approved %}
+                        <div class="card mt-3 ms-4">
+                            <div class="card-body">
+
+                                <p class="text-muted">
+                                    {{ reply.author }} |
+                                    {{ reply.created_at|date:"Y/m/d H:i" }}
+                                </p>
+
+                                {{ reply.content|linebreaks }}
+
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">
+            هنوز پاسخی برای این موضوع ثبت نشده است.
+        </div>
+    {% endfor %}
+
+    <!-- فرم پاسخ اصلی -->
+    {% if user.is_authenticated and not topic.is_closed %}
+        <div class="card mt-4">
+            <div class="card-body">
+
+                <h5>ارسال پاسخ جدید</h5>
+
+                <form method="post"
+                      action="{% url 'forum:create_post' topic.slug %}">
+                    {% csrf_token %}
+
+                    {{ reply_form.content }}
+                    {{ reply_form.content.errors }}
+
+                    <button type="submit" class="btn btn-primary mt-3">
+                        ارسال پاسخ
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+    {% elif not user.is_authenticated %}
+        <p>
+            برای ارسال پاسخ،
+            <a href="{% url 'login' %}">وارد حساب کاربری</a>
+            شوید.
+        </p>
+    {% endif %}
+
+</div>
+{% endblock %}

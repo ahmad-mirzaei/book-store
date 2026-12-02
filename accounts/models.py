@@ -38,17 +38,12 @@ class User(AbstractBaseUser, PermissionsMixin):
         verbose_name="شماره موبایل"
     )
 
-    first_name = models.CharField(
+    full_name = models.CharField(
         max_length=150,
         blank=True,
-        verbose_name="نام"
+        verbose_name="نام و نام خانوادگی"
     )
 
-    last_name = models.CharField(
-        max_length=150,
-        blank=True,
-        verbose_name="نام خانوادگی"
-    )
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4">انجمن برنامه‌نویسی</h2>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <p>پرسش‌ها و گفتگوهای برنامه‌نویسی Python و Django</p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'forum:create_topic' %}" class="btn btn-primary">
+                ایجاد موضوع جدید
+            </a>
+        {% endif %}
+    </div>
+
+    <!-- فرم جست‌وجوی موضوعات -->
+    <form method="get" action="{% url 'forum:search_topics' %}" class="mb-4">
+        <div class="input-group">
+            {{ search_form.query }}
+            <button type="submit" class="btn btn-outline-primary">
+                جست‌وجو
+            </button>
+        </div>
+    </form>
+
+    {% for topic in page_obj %}
+        <div class="card mb-3">
+            <div class="card-body">
+
+                <h5>
+                    <a href="{% url 'forum:topic_detail' topic.slug %}">
+                        {{ topic.title }}
+                    </a>
+                </h5>
+
+                <p>{{ topic.content|truncatewords:30 }}</p>
+
+                <small class="text-muted">
+                    دسته‌بندی: {{ topic.category.name }} |
+                    نویسنده: {{ topic.author }} |
+                    {{ topic.created_at|date:"Y/m/d H:i" }}
+                </small>
+
+                {% if topic.is_solved %}
+                    <span class="badge bg-success">حل‌شده</span>
+                {% endif %}
+
+                {% if topic.is_closed %}
+                    <span class="badge bg-secondary">بسته‌شده</span>
+                {% endif %}
+
+            </div>
+        </div>
+    {% empty %}
+        <div class="alert alert-info">
+            هنوز موضوعی ثبت نشده است.
+        </div>
+    {% endfor %}
+
+    <!-- صفحه‌بندی -->
+    {% if page_obj.has_other_pages %}
+        <nav>
+            <ul class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link"
+                            href="?page={{ page_obj.previous_page_number }}">
+                            قبلی
+                        </a>
+                    </li>
+                {% endif %}
+
+                <li class="page-item active">
+                    <span class="page-link">
+                        {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link"
+                            href="?page={{ page_obj.next_page_number }}">
+                            بعدی
+                        </a>
+                    </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+    {% endif %}
+
+</div>
+{% endblock %}
