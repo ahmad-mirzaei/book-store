@@ -6,8 +6,9 @@ from .models import User
 from .otp import generate_otp, verify_otp, check_ip_rate_limit,get_otp_expiry
 from django.views.decorators.http import require_POST
 from .forms import SetPasswordForm
-from .forms import LoginForm
+from .forms import PhoneForm, SetPasswordForm, LoginForm, RegistrationForm
 from django.utils import timezone
+from django.db import IntegrityError
 # Create your views here.
 
 
@@ -131,6 +132,8 @@ def logout_view(request):
 
 
 
+
+
 def set_password_view(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -141,7 +144,9 @@ def set_password_view(request):
     if not phone or not verified_at:
         return redirect("request_otp")
 
-    if timezone.now().timestamp() - verified_at > 300:
+    now = timezone.now().timestamp()
+
+    if now < verified_at or now - verified_at > 300:
         request.session.pop("verified_phone", None)
         request.session.pop("verified_at", None)
 
@@ -152,13 +157,24 @@ def set_password_view(request):
         return redirect("request_otp")
 
     if request.method == "POST":
-        form = SetPasswordForm(request.POST)
+        form = RegistrationForm(request.POST)
 
         if form.is_valid():
-            user = User.objects.create_user(
-                phone=phone,
-                password=form.cleaned_data["password1"]
-            )
+            try:
+                user = User.objects.create_user(
+                    phone=phone,
+                    password=form.cleaned_data["password1"],
+                    first_name=form.cleaned_data["first_name"],
+                    last_name=form.cleaned_data["last_name"],
+                )
+            except IntegrityError:
+                messages.error(
+                    request,
+                    "این شماره موبایل قبلاً ثبت‌نام کرده است."
+                )
+                request.session.pop("verified_phone", None)
+                request.session.pop("verified_at", None)
+                return redirect("request_otp")
 
             request.session.pop("verified_phone", None)
             request.session.pop("verified_at", None)
@@ -169,17 +185,21 @@ def set_password_view(request):
                 backend="django.contrib.auth.backends.ModelBackend"
             )
 
-            messages.success(request, "ثبت‌نام با موفقیت انجام شد.")
+            messages.success(
+                request,
+                "ثبت‌نام با موفقیت انجام شد."
+            )
             return redirect("home")
 
     else:
-        form = SetPasswordForm()
+        form = RegistrationForm()
 
     return render(
         request,
         "accounts/set_password.html",
         {"form": form}
     )
+
 
 
 
@@ -269,7 +289,6 @@ def password_reset_view(request):
 
 
 
-
 def password_reset_confirm_view(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -280,7 +299,9 @@ def password_reset_confirm_view(request):
     if not phone or not verified_at:
         return redirect("password_reset")
 
-    if timezone.now().timestamp() - verified_at > 300:
+    now = timezone.now().timestamp()
+
+    if now < verified_at or now - verified_at > 300:
         request.session.pop("reset_verified_phone", None)
         request.session.pop("reset_verified_at", None)
 
@@ -294,7 +315,17 @@ def password_reset_confirm_view(request):
         form = SetPasswordForm(request.POST)
 
         if form.is_valid():
-            user = User.objects.get(phone=phone)
+            user = User.objects.filter(phone=phone).first()
+
+            if not user:
+                request.session.pop("reset_verified_phone", None)
+                request.session.pop("reset_verified_at", None)
+
+                messages.error(
+                    request,
+                    "حساب کاربری پیدا نشد. لطفاً دوباره اقدام کنید."
+                )
+                return redirect("password_reset")
 
             user.set_password(form.cleaned_data["password1"])
             user.save(update_fields=["password"])
@@ -316,6 +347,7 @@ def password_reset_confirm_view(request):
         "accounts/password_reset_confirm.html",
         {"form": form}
     )
+
 
 
 def lockout_view(request, credentials=None, *args, **kwargs):

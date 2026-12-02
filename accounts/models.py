@@ -30,11 +30,24 @@ class UserManager(BaseUserManager):
         return self.create_user(phone, password, **extra_fields)
 
 
+
 class User(AbstractBaseUser, PermissionsMixin):
     phone = models.CharField(
         max_length=11,
         unique=True,
         verbose_name="شماره موبایل"
+    )
+
+    first_name = models.CharField(
+        max_length=150,
+        blank=True,
+        verbose_name="نام"
+    )
+
+    last_name = models.CharField(
+        max_length=150,
+        blank=True,
+        verbose_name="نام خانوادگی"
     )
 
     is_active = models.BooleanField(default=True)
@@ -105,3 +118,4 @@ class OTPRequestLock(models.Model):
     class Meta:
         verbose_name = "قفل درخواست OTP"
         verbose_name_plural = "قفل‌های درخواست OTP"
+

@@ -3,6 +3,7 @@ import re
 from django.contrib.auth.password_validation import validate_password
 
 
+
 class PhoneForm(forms.Form):
     phone = forms.CharField(
         max_length=11,
@@ -63,6 +64,36 @@ class SetPasswordForm(forms.Form):
                 self.add_error("password1", error)
 
         return cleaned_data
+
+
+
+
+class RegistrationForm(SetPasswordForm):
+    first_name = forms.CharField(
+        max_length=150,
+        label="نام",
+        widget=forms.TextInput(attrs={
+            "class": "form-control",
+            "placeholder": "نام خود را وارد کنید",
+        })
+    )
+
+    last_name = forms.CharField(
+        max_length=150,
+        label="نام خانوادگی",
+        widget=forms.TextInput(attrs={
+            "class": "form-control",
+            "placeholder": "نام خانوادگی خود را وارد کنید",
+        })
+    )
+
+    field_order = [
+        "first_name",
+        "last_name",
+        "password1",
+        "password2",
+    ]
+
 
 
 class LoginForm(forms.Form):

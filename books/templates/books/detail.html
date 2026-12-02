@@ -1,14 +1,20 @@
+
 {% extends "base.html" %}
+
+{% load jalali_tags %}
 
 {% block title %}{{ book.title }}{% endblock %}
 
 {% block content %}
 
 <div class="container my-5">
+
+    <!-- جزئیات کتاب -->
     <div class="card book-detail-card p-4 p-md-5">
+
         <div class="row g-5 align-items-start">
 
-            <!-- ستون تصویر و امتیاز -->
+            <!-- ستون تصویر -->
             <div class="col-md-5">
 
                 <div class="book-detail-image">
@@ -23,64 +29,8 @@
                         </div>
                     {% endif %}
                 </div>
-{% comment %} 
-                <!-- گالری تصاویر -->
-                {% if book.images.all %}
-                    <div class="book-gallery mt-3">
-                        {% for image in book.images.all %}
-                            <img
-                                src="{{ image.image.url }}"
-                                alt="{{ image.alt_text|default:book.title }}"
-                                class="book-gallery-image">
-                        {% endfor %}
-                    </div>
-                {% endif %} {% endcomment %}
-
-                <!-- امتیازدهی -->
-                <div class="book-rating mt-4"
-                    data-url="{% url 'add_book_rating' book.pk %}"
-                    data-user-rating="{{ user_rating|default_if_none:'' }}">
-
-                    <p>امتیاز این کتاب</p>
-
-                    <div class="rating-stars">
-                        {% for i in "12345" %}
-                            <span
-                                class="rating-star"
-                                data-value="{{ i }}">★</span>
-                        {% endfor %}
-                    </div>
-
-                    <span id="rating-value">
-                        {% if user_rating %}
-                            امتیاز شما: {{ user_rating }} از 5
-                        {% else %}
-                            امتیازی انتخاب نشده
-                        {% endif %}
-                    </span>
-
-                    <hr>
-
-                    <p>
-                        میانگین امتیاز:
-                        {% if average_rating %}
-                            {{ average_rating|floatformat:1 }}
-                        {% else %}
-                            هنوز امتیازی ثبت نشده
-                        {% endif %}
-                    </p>
-
-                    <p>
-                        تعداد امتیازها: {{ rating_count }}
-                    </p>
-
-                    <form id="rating-csrf-form" hidden>
-                        {% csrf_token %}
-                    </form>
-                </div>
 
             </div>
-            <!-- پایان ستون تصویر -->
 
             <!-- ستون اطلاعات کتاب -->
             <div class="col-md-7">
@@ -117,6 +67,7 @@
                 </p>
 
                 <div class="book-meta mt-3">
+
                     <p class="book-edition">
                         <strong>نوبت چاپ:</strong>
                         {{ book.edition }}
@@ -131,6 +82,7 @@
                         <strong>وزن کتاب:</strong>
                         {{ book.weight }} گرم
                     </p>
+
                 </div>
 
                 <h5 class="book-section-title mt-4">
@@ -174,7 +126,9 @@
                         {% else %}
                             افزودن به سبد خرید
                         {% endif %}
+
                     </button>
+
                 </form>
 
                 <div class="d-flex justify-content-end">
@@ -186,85 +140,265 @@
                 </div>
 
             </div>
-            <!-- پایان ستون اطلاعات -->
 
         </div>
+
     </div>
+
+    <!-- بخش نظرات کتاب -->
+    <div class="card p-4 mt-4">
+
+        <h4 class="mb-3">نظرات کاربران</h4>
+
+        <!-- میانگین امتیاز -->
+        <div class="mb-4">
+
+            <h5>
+                میانگین امتیاز:
+
+                {% if average_rating %}
+                    <span class="text-warning">
+                        {{ average_rating|floatformat:1 }} از 5
+                    </span>
+                {% else %}
+                    هنوز امتیازی ثبت نشده
+                {% endif %}
+            </h5>
+
+            <p class="text-muted">
+                تعداد نظرات تأییدشده: {{ rating_count }}
+            </p>
+
+        </div>
+
+        <hr>
+
+        <!-- نمایش نظرات تأییدشده -->
+        {% for review in reviews %}
+
+            <div class="border-bottom pb-3 mb-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>
+                        {{ review.user.first_name }} {{ review.user.last_name }}
+                    </strong>
+
+                    <small class="text-muted">
+                        {{ review.created_at|jalali_datetime }}
+                    </small>
+
+                </div>
+
+                <div class="text-warning my-2">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= review.rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+                <p class="mb-0">
+                    {{ review.comment|linebreaksbr }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <p class="text-muted">
+                هنوز نظری برای این کتاب ثبت نشده است.
+            </p>
+
+        {% endfor %}
+
+        <hr>
+
+        <!-- فرم ثبت نظر -->
+        {% if user.is_authenticated %}
+
+            {% if user_review_exists %}
+
+                <p class="text-info">
+                    شما قبلاً برای این کتاب نظر ثبت کرده‌اید.
+                </p>
+
+            {% else %}
+
+                <h5 class="mb-3">
+                    نظر و امتیاز خود را ثبت کنید
+                </h5>
+
+                <form
+                    method="POST"
+                    action="{% url 'add_book_review' book.pk %}">
+
+                    {% csrf_token %}
+
+                    <!-- انتخاب امتیاز -->
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            امتیاز شما
+                        </label>
+
+                        <div id="rating-widget">
+
+                            {{ review_form.rating }}
+
+                            <span id="rating-number">
+                                امتیازی انتخاب نشده
+                            </span>
+
+                        </div>
+
+                        {{ review_form.rating.errors }}
+
+                    </div>
+
+                    <!-- متن نظر -->
+                    <div class="mb-3">
+
+                        {{ review_form.comment.label_tag }}
+
+                        {{ review_form.comment }}
+
+                        {{ review_form.comment.errors }}
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                        ارسال نظر و امتیاز
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        {% else %}
+
+            <p class="mt-2">
+                برای ثبت نظر و امتیاز ابتدا
+                <a href="{% url 'login' %}">
+                    وارد حساب کاربری
+                </a>
+                خود شوید.
+            </p>
+
+        {% endif %}
+
+    </div>
+
 </div>
 
+<!-- اسکریپت انتخاب ستاره -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    const ratingBox = document.querySelector(".book-rating");
-    const stars = document.querySelectorAll(".rating-star");
-    const ratingValue = document.getElementById("rating-value");
 
-    const csrfToken = document.querySelector(
-        '#rating-csrf-form [name="csrfmiddlewaretoken"]'
-    )?.value;
+    const ratingWidget = document.getElementById("rating-widget");
+    const ratingNumber = document.getElementById("rating-number");
 
-    if (!ratingBox || !stars.length || !csrfToken) return;
+    if (!ratingWidget || !ratingNumber) return;
 
-    const url = ratingBox.dataset.url;
-    let selectedRating =
-        Number(ratingBox.dataset.userRating) || 0;
+    const radios = ratingWidget.querySelectorAll(
+        'input[type="radio"]'
+    );
+
+    const labels = ratingWidget.querySelectorAll("label");
 
     function paintStars(rating) {
-        stars.forEach(star => {
-            const value = Number(star.dataset.value);
 
-            star.style.color =
-                value <= rating ? "#f5c518" : "#ccc";
+        labels.forEach(label => {
+
+            const radio = ratingWidget.querySelector(
+                'input[type="radio"][id="' +
+                label.htmlFor +
+                '"]'
+            );
+
+            if (!radio) return;
+
+            label.style.color =
+                Number(radio.value) <= rating
+                    ? "#f5c518"
+                    : "#ccc";
+
         });
+
     }
 
-    paintStars(selectedRating);
+    function showRating(value) {
+        ratingNumber.textContent = value + " از 5";
+    }
 
-    stars.forEach(star => {
-        star.addEventListener("mouseenter", function () {
-            paintStars(Number(this.dataset.value));
+    function getSelectedRating() {
+
+        const selected = ratingWidget.querySelector(
+            'input[type="radio"]:checked'
+        );
+
+        return selected ? Number(selected.value) : 0;
+
+    }
+
+    labels.forEach(label => {
+
+        const radio = ratingWidget.querySelector(
+            'input[type="radio"][id="' +
+            label.htmlFor +
+            '"]'
+        );
+
+        if (!radio) return;
+
+        label.addEventListener("mouseenter", function () {
+
+            const value = Number(radio.value);
+
+            paintStars(value);
+            showRating(value);
+
         });
 
-        star.addEventListener("click", async function () {
-            const rating = Number(this.dataset.value);
+        radio.addEventListener("change", function () {
 
-            selectedRating = rating;
-            paintStars(rating);
-            ratingValue.textContent = "در حال ثبت...";
+            const value = Number(this.value);
 
-            try {
-                const response = await fetch(url, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded",
-                        "X-CSRFToken": csrfToken
-                    },
-                    body: new URLSearchParams({
-                        rating: rating
-                    })
-                });
+            paintStars(value);
+            showRating(value);
 
-                const data = await response.json();
-
-                if (!response.ok || !data.success) {
-                    throw new Error(
-                        data.message || "ثبت امتیاز ناموفق بود."
-                    );
-                }
-
-                ratingValue.textContent =
-                    data.rating + " از 5 - ثبت شد";
-
-            } catch (error) {
-                ratingValue.textContent = error.message;
-                selectedRating = 0;
-                paintStars(0);
-            }
         });
+
     });
 
-    ratingBox.addEventListener("mouseleave", function () {
-        paintStars(selectedRating);
+    ratingWidget.addEventListener("mouseleave", function () {
+
+        const selected = getSelectedRating();
+
+        paintStars(selected);
+
+        if (selected) {
+            showRating(selected);
+        } else {
+            ratingNumber.textContent = "امتیازی انتخاب نشده";
+        }
+
     });
+
+    const selected = getSelectedRating();
+
+    paintStars(selected);
+
+    if (selected) {
+        showRating(selected);
+    }
+
 });
 </script>
 

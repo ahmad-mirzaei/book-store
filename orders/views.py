@@ -38,7 +38,12 @@ def cart_add(request, book_id):
         messages.error(request, "تعداد درخواستی بیشتر از موجودی کتاب است.")
         return redirect("book_detail", pk=book.id)
 
-    cart.add(book=book, quantity=quantity)
+    try:
+        cart.add(book=book, quantity=quantity)
+    except ValueError:
+        messages.error(request, "تعداد درخواستی بیشتر از موجودی کتاب است.")
+        return redirect("book_detail", pk=book.id)
+    
     messages.success(request, f"کتاب «{book.title}» با موفقیت به سبد خرید اضافه شد.")
 
     return redirect("book_detail", pk=book.id)
@@ -82,11 +87,18 @@ def cart_update(request, book_id):
     if str(book_id) not in cart.cart:
         return redirect("cart_detail")
 
-    cart.add(
-        book=book,
-        quantity=quantity,
-        override_quantity=True
-    )
+    try:
+        cart.add(
+            book=book,
+            quantity=quantity,
+            override_quantity=True
+        )
+    except ValueError:
+        messages.error(request, "تعداد درخواستی بیشتر از موجودی کتاب است.")
+        return redirect("cart_detail")
+
+    messages.success(request, "سبد خرید با موفقیت به‌روزرسانی شد.")
+
 
     return redirect("cart_detail")
 

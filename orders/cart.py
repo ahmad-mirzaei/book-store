@@ -5,35 +5,66 @@ from books.models import Book
 class Cart:
     def __init__(self, request):
         self.session = request.session
-        cart = self.session.get("cart")
-        if cart is None:
-            cart = self.session["cart"] = {}
-        self.cart = cart
+        self.cart = self.session.get("cart", {})
+
+        if not isinstance(self.cart, dict):
+            self.cart = {}
+
+        # حذف داده‌های نامعتبر از Session
+        cleaned_cart = {}
+
+        for book_id, item in self.cart.items():
+            if (
+                isinstance(book_id, str)
+                and isinstance(item, dict)
+                and isinstance(item.get("quantity"), int)
+                and not isinstance(item.get("quantity"), bool)
+                and item["quantity"] > 0
+            ):
+                cleaned_cart[book_id] = {
+                    "quantity": item["quantity"]
+                }
+
+        self.cart = cleaned_cart
+        self.session["cart"] = self.cart
+
     def add(self, book, quantity=1, override_quantity=False):
+        if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity < 1:
+            raise ValueError("Invalid quantity")
+
         book_id = str(book.id)
-        if book_id not in self.cart:
-            self.cart[book_id] = {"quantity": 0}
-        if override_quantity:
-            self.cart[book_id]["quantity"] = quantity
-        else:
-            self.cart[book_id]["quantity"] += quantity
+
+        current_quantity = self.cart.get(
+            book_id, {}
+        ).get("quantity", 0)
+
+        new_quantity = quantity if override_quantity else current_quantity + quantity
+
+        if new_quantity > book.stock:
+            raise ValueError("Insufficient stock")
+
+        self.cart[book_id] = {"quantity": new_quantity}
         self.save()
-        
+
     def remove(self, book):
         book_id = str(book.id)
+
         if book_id in self.cart:
             del self.cart[book_id]
             self.save()
 
     def save(self):
+        self.session["cart"] = self.cart
         self.session.modified = True
 
     def clear(self):
         self.session.pop("cart", None)
         self.cart = {}
+        self.session.modified = True
 
     def __iter__(self):
         book_ids = self.cart.keys()
+
         books = Book.objects.filter(
             id__in=book_ids,
             is_active=True
@@ -54,6 +85,6 @@ class Cart:
 
     def get_total_price(self):
         return sum(
-            item["book"].price * item["quantity"]
+            item["total_price"]
             for item in self
         )

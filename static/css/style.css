@@ -789,3 +789,30 @@ main,
 .auth-container button:hover {
     opacity: 0.9;
 }
+
+
+
+.star-rating-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.star-rating-input input[type="radio"] {
+    display: none;
+}
+
+.star-rating-input label {
+    font-size: 30px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#rating-number {
+    display: inline-block;
+    margin-right: 12px;
+    font-size: 14px;
+    color: #777;
+}
