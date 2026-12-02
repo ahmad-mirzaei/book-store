@@ -1,17 +1,20 @@
+
 from django import forms
-from .models import Topic, Post, Report
+from .models import Topic, Post
+
 
 class TopicForm(forms.ModelForm):
     """فرم ایجاد موضوع جدید در انجمن"""
 
     class Meta:
         model = Topic
-        fields = ["category", "title", "content"]
+        fields = ["category", "title", "content", "code"]
 
         labels = {
             "category": "دسته‌بندی",
             "title": "عنوان موضوع",
             "content": "متن موضوع",
+            "code": "کد پایتون (اختیاری)",
         }
 
         widgets = {
@@ -27,26 +30,44 @@ class TopicForm(forms.ModelForm):
                 "rows": 6,
                 "placeholder": "موضوع خود را با جزئیات توضیح دهید",
             }),
+            "code": forms.Textarea(attrs={
+                "class": "form-control code-input",
+                "rows": 8,
+                "dir": "ltr",
+                "placeholder": "کد پایتون خود را اینجا قرار دهید...",
+            }),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # فقط دسته‌بندی‌های فعال در فرم نمایش داده شوند
         self.fields["category"].queryset = (
             self.fields["category"].queryset.filter(is_active=True)
         )
 
+    def clean_code(self):
+        return self.cleaned_data.get("code", "").strip()
+
 
 class PostForm(forms.ModelForm):
-    """فرم ثبت پاسخ یا پاسخ به یک پاسخ دیگر"""
+    """فرم ثبت پاسخ متنی یا کد پایتون"""
+
+    reply_type = forms.ChoiceField(
+        choices=[
+            ("text", "پاسخ متنی"),
+            ("code", "ارسال کد"),
+        ],
+        widget=forms.HiddenInput(),
+        initial="text",
+    )
 
     class Meta:
         model = Post
-        fields = ["content"]
+        fields = ["content", "code"]
 
         labels = {
             "content": "متن پاسخ",
+            "code": "کد پایتون",
         }
 
         widgets = {
@@ -55,21 +76,48 @@ class PostForm(forms.ModelForm):
                 "rows": 4,
                 "placeholder": "پاسخ خود را بنویسید...",
             }),
+            "code": forms.Textarea(attrs={
+                "class": "form-control code-input",
+                "rows": 8,
+                "dir": "ltr",
+                "placeholder": "کد پایتون خود را وارد کنید...",
+            }),
         }
 
-    def clean_content(self):
-        # جلوگیری از ثبت پاسخ خالی یا دارای فقط فاصله
-        content = self.cleaned_data["content"].strip()
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
-        if not content:
-            raise forms.ValidationError("متن پاسخ نمی‌تواند خالی باشد.")
+        self.fields["content"].required = False
+        self.fields["code"].required = False
 
-        return content
+    def clean(self):
+        cleaned_data = super().clean()
 
+        reply_type = cleaned_data.get("reply_type")
+        content = (cleaned_data.get("content") or "").strip()
+        code = (cleaned_data.get("code") or "").strip()
+
+        if reply_type == "text":
+            if not content:
+                self.add_error(
+                    "content",
+                    "لطفاً متن پاسخ را وارد کنید."
+                )
+            cleaned_data["code"] = ""
+
+        elif reply_type == "code":
+            if not code:
+                self.add_error(
+                    "code",
+                    "لطفاً کد پایتون را وارد کنید."
+                )
+            cleaned_data["content"] = ""
+
+        return cleaned_data
 
 
 class VoteForm(forms.Form):
-    """فرم ثبت رأی مثبت یا منفی برای پاسخ"""
+    """فرم ثبت رأی مثبت یا منفی"""
 
     value = forms.TypedChoiceField(
         choices=[
@@ -88,50 +136,8 @@ class VoteForm(forms.Form):
     )
 
 
-
-class ReportForm(forms.ModelForm):
-    """فرم ارسال گزارش تخلف برای موضوع یا پاسخ"""
-
-    class Meta:
-        model = Report
-        fields = ["reason", "description"]
-
-        labels = {
-            "reason": "دلیل گزارش",
-            "description": "توضیحات تکمیلی",
-        }
-
-        widgets = {
-            "reason": forms.Select(attrs={
-                "class": "form-select",
-            }),
-            "description": forms.Textarea(attrs={
-                "class": "form-control",
-                "rows": 4,
-                "placeholder": "در صورت نیاز، جزئیات بیشتری بنویسید...",
-            }),
-        }
-
-def clean_description(self):
-    # حذف فاصله‌های ابتدا و انتهای توضیحات
-    description = self.cleaned_data.get("description", "").strip()
-
-    # جلوگیری از ثبت توضیحات خالی
-    if not description:
-        return ""
-
-    if len(description) > 2000:
-        raise forms.ValidationError(
-            "توضیحات نمی‌تواند بیشتر از ۲۰۰۰ کاراکتر باشد."
-        )
-
-    return description
-
-
-
-
 class TopicSearchForm(forms.Form):
-    """فرم جست‌وجو در عنوان و متن موضوعات انجمن"""
+    """فرم جست‌وجو در موضوعات انجمن"""
 
     query = forms.CharField(
         required=False,
@@ -144,8 +150,4 @@ class TopicSearchForm(forms.Form):
     )
 
     def clean_query(self):
-        # حذف فاصله‌های اضافی عبارت جست‌وجو
         return self.cleaned_data["query"].strip()
-
-
-

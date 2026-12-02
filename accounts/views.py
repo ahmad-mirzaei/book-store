@@ -132,8 +132,6 @@ def logout_view(request):
 
 
 
-
-
 def set_password_view(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -164,9 +162,12 @@ def set_password_view(request):
                 user = User.objects.create_user(
                     phone=phone,
                     password=form.cleaned_data["password1"],
-                    first_name=form.cleaned_data["first_name"],
-                    last_name=form.cleaned_data["last_name"],
+                    full_name=(
+                        form.cleaned_data["first_name"] + " " +
+                        form.cleaned_data["last_name"]
+                    ).strip(),
                 )
+
             except IntegrityError:
                 messages.error(
                     request,
@@ -199,7 +200,6 @@ def set_password_view(request):
         "accounts/set_password.html",
         {"form": form}
     )
-
 
 
 
