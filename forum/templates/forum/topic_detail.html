@@ -1,50 +1,70 @@
 
 {% extends "base.html" %}
-
 {% load jformat %}
 
 {% block content %}
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
 
-<div class="container mt-4 forum-detail">
+<div class="container py-5 forum-detail">
+
+    <!-- سربرگ سؤال -->
+    <div class="detail-page-heading mb-4">
+        <a href="{% url 'forum:topic_list' %}" class="detail-back-link">
+            ← بازگشت به انجمن
+        </a>
+        <span class="detail-eyebrow">PYTHON COMMUNITY</span>
+    </div>
 
     <!-- سؤال اصلی -->
-    <div class="forum-card topic-card mb-4">
+    <article class="forum-card topic-card detail-topic-card mb-5">
 
-        <div class="forum-card-header">
-            <span class="forum-label">سؤال</span>
-            <h3>{{ topic.title }}</h3>
+        <div class="detail-topic-header">
+            <div class="detail-topic-header-top">
+                <span class="forum-label">سؤال</span>
+
+                {% if topic.is_solved %}
+                    <span class="badge bg-success">حل‌شده</span>
+                {% elif topic.is_closed %}
+                    <span class="badge bg-secondary">بسته‌شده</span>
+                {% else %}
+                    <span class="badge bg-warning text-dark">در حال بررسی</span>
+                {% endif %}
+            </div>
+
+            <h1>{{ topic.title }}</h1>
+
+            <div class="detail-topic-author">
+                <span>
+                    نویسنده:
+                    {{ topic.author.full_name|default:topic.author.phone }}
+                </span>
+                <span>{{ topic.created_at|jformat:"%Y/%m/%d" }}</span>
+                <span>{{ topic.created_at|jformat:"%H:%M" }}</span>
+                <span>{{ topic.category.name }}</span>
+            </div>
         </div>
 
         <div class="forum-card-body">
             <div class="topic-layout">
 
                 <div class="topic-main">
-                    <div class="topic-content">
+                    <div class="topic-content detail-topic-content">
                         {{ topic.content|linebreaks }}
                     </div>
 
                     {% if topic.code %}
-                        <div class="python-code mt-3">
+                        <div class="python-code mt-4">
                             <pre class="line-numbers"><code class="language-python nohighlight">{{ topic.code }}</code></pre>
                             <button type="button" class="copy-code btn btn-sm btn-outline-secondary">
                                 کپی کد
                             </button>
                         </div>
                     {% endif %}
-
-                    {% if topic.is_solved %}
-                        <span class="badge bg-success mt-2">حل‌شده</span>
-                    {% endif %}
-
-                    {% if topic.is_closed %}
-                        <span class="badge bg-secondary mt-2">بسته‌شده</span>
-                    {% endif %}
                 </div>
 
                 <!-- رأی سؤال -->
-                <div class="vote-panel">
+                <div class="vote-panel detail-vote-panel">
                     <div class="vote-score" data-vote-score>
                         {{ topic.score|stringformat:"+d" }}
                     </div>
@@ -62,118 +82,129 @@
                                     class="vote-btn dislike-btn" title="رأی منفی">▼</button>
                         </form>
                     {% endif %}
+                    <small>امتیاز سؤال</small>
                 </div>
 
             </div>
         </div>
 
-        <div class="forum-card-footer">
-            <span>دسته‌بندی: {{ topic.category.name }}</span> |
-            <span>نویسنده: {{ topic.author.full_name|default:topic.author.phone }}</span> |
-            <span>تاریخ: {{ topic.created_at|jformat:"%Y/%m/%d" }}</span> |
-            <span>ساعت: {{ topic.created_at|jformat:"%H:%M" }}</span> |
-        
-        <span>
-                        وضعیت:
-                        {% if topic.is_solved %}
-                            <span class="badge bg-success">حل‌شده</span>
-                        {% elif topic.is_closed %}
-                            <span class="badge bg-secondary">بسته‌شده</span>
-                        {% else %}
-                            <span class="badge bg-warning text-dark">در حال بررسی</span> 
-                        {% endif %}
-        </span>
+    </article>
+
+    <!-- بخش پاسخ‌ها -->
+    <section class="detail-answers-section">
+
+        <div class="detail-section-heading">
+            <div>
+                <span class="detail-eyebrow">DISCUSSION</span>
+                <h2>پاسخ‌ها</h2>
+            </div>
+            <span class="detail-answer-count">
+                {{ posts|length }} پاسخ
+            </span>
         </div>
-    </div>
 
-    <!-- پاسخ‌ها -->
-    <h4 class="forum-section-title">پاسخ‌ها ({{ posts|length }})</h4>
+        {% for post in posts %}
+            <article class="forum-card post-card detail-post-card mb-4
+                {% if post.is_accepted %}accepted-post{% endif %}">
 
-    {% for post in posts %}
-        <div class="forum-card post-card mb-3">
-
-            <div class="forum-card-body">
-                <div class="post-layout">
-
-                    <div class="post-main">
-
-                        <!-- کد پاسخ -->
-                        {% if post.code %}
-                            <div class="python-code mt-3">
-                                <pre class="line-numbers"><code class="language-python nohighlight">{{ post.code }}</code></pre>
-                                <button type="button" class="copy-code btn btn-sm btn-outline-secondary">
-                                    کپی کد
-                                </button>
-                            </div>
-                        {% endif %}
-
-                        <!-- متن پاسخ -->
-                        {% if post.content %}
-                            <div class="post-content mt-3">
-                                {{ post.content|linebreaks }}
-                            </div>
-                        {% endif %}
-
-                        {% if post.is_accepted %}
-                            <span class="badge bg-success mt-2">پاسخ پذیرفته‌شده</span>
-                        {% endif %}
-
-                        {% if user.is_authenticated and user.id == topic.author_id and not topic.is_solved and not topic.is_closed %}
-                            <form method="post"
-                                    action="{% url 'forum:accept_post' post.id %}"
-                                    class="mt-3">
-                                {% csrf_token %}
-                                <button type="submit" class="btn btn-sm btn-outline-success">
-                                    پذیرفتن این پاسخ
-                                </button>
-                            </form>
-                        {% endif %}
-
+                {% if post.is_accepted %}
+                    <div class="accepted-post-banner">
+                        <span>✓</span>
+                        پاسخ پذیرفته‌شده
                     </div>
+                {% endif %}
 
-                    <!-- رأی پاسخ -->
-                    <div class="vote-panel">
-                        <div class="vote-score" data-vote-score>
-                            {{ post.score|stringformat:"+d" }}
+                <div class="forum-card-body">
+                    <div class="post-layout">
+
+                        <div class="post-main">
+
+                            {% if post.code %}
+                                <div class="python-code mt-2">
+                                    <pre class="line-numbers"><code class="language-python nohighlight">{{ post.code }}</code></pre>
+                                    <button type="button" class="copy-code btn btn-sm btn-outline-secondary">
+                                        کپی کد
+                                    </button>
+                                </div>
+                            {% endif %}
+
+                            {% if post.content %}
+                                <div class="post-content detail-post-content mt-3">
+                                    {{ post.content|linebreaks }}
+                                </div>
+                            {% endif %}
+
+                            {% if user.is_authenticated and user.id == topic.author_id and not topic.is_solved and not topic.is_closed and not post.is_accepted %}
+                                <form method="post"
+                                      action="{% url 'forum:accept_post' post.id %}"
+                                      class="mt-4">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn accept-answer-btn">
+                                        ✓ پذیرفتن این پاسخ
+                                    </button>
+                                </form>
+                            {% endif %}
+
                         </div>
 
-                        {% if user.is_authenticated and user.id != post.author_id and not topic.is_closed %}
-                            <form method="post"
-                                    action="{% url 'forum:vote_post' post.id %}"
-                                    class="ajax-vote-form">
-                                {% csrf_token %}
+                        <!-- رأی پاسخ -->
+                        <div class="vote-panel detail-vote-panel">
+                            <div class="vote-score" data-vote-score>
+                                {{ post.score|stringformat:"+d" }}
+                            </div>
 
-                                <button type="submit" name="value" value="1"
-                                        class="vote-btn like-btn" title="رأی مثبت">▲</button>
+                            {% if user.is_authenticated and user.id != post.author_id and not topic.is_closed %}
+                                <form method="post"
+                                      action="{% url 'forum:vote_post' post.id %}"
+                                      class="ajax-vote-form">
+                                    {% csrf_token %}
 
-                                <button type="submit" name="value" value="-1"
-                                        class="vote-btn dislike-btn" title="رأی منفی">▼</button>
-                            </form>
-                        {% endif %}
+                                    <button type="submit" name="value" value="1"
+                                            class="vote-btn like-btn" title="رأی مثبت">▲</button>
+
+                                    <button type="submit" name="value" value="-1"
+                                            class="vote-btn dislike-btn" title="رأی منفی">▼</button>
+                                </form>
+                            {% endif %}
+                            <small>امتیاز پاسخ</small>
+                        </div>
+
                     </div>
-
                 </div>
+
+                <div class="forum-card-footer detail-post-footer">
+                    <span>
+                        نویسنده:
+                        {{ post.author.full_name|default:post.author.phone }}
+                    </span>
+                    <span>
+                        {{ post.created_at|date:"Y/m/d H:i" }}
+                    </span>
+                </div>
+
+            </article>
+
+        {% empty %}
+            <div class="detail-empty-answers">
+                <div>💬</div>
+                <h5>هنوز پاسخی ثبت نشده است</h5>
+                <p>می‌توانی اولین نفری باشی که به این سؤال پاسخ می‌دهد.</p>
             </div>
+        {% endfor %}
 
-            <div class="forum-card-footer">
-                <span>نویسنده: {{ post.author.full_name|default:post.author.phone }}</span>
-                <span>{{ post.created_at|date:"Y/m/d H:i" }}</span>
-            </div>
+    </section>
 
-        </div>
-
-    {% empty %}
-        <div class="alert alert-info">
-            هنوز پاسخی برای این سؤال ثبت نشده است.
-        </div>
-    {% endfor %}
-
-    <!-- فرم پاسخ -->
+    <!-- فرم ارسال پاسخ -->
     {% if user.is_authenticated and not topic.is_closed %}
-        <div class="forum-card mt-4">
+
+        <section class="forum-card detail-reply-card mt-5">
             <div class="forum-card-body">
 
-                <h5>ارسال پاسخ جدید</h5>
+                <div class="detail-reply-heading">
+                    <span class="detail-eyebrow">YOUR CONTRIBUTION</span>
+                    <h2>ارسال پاسخ جدید</h2>
+                    <p>دانش و تجربه‌ات را با دیگر اعضای انجمن به اشتراک بگذار.</p>
+                </div>
 
                 <form method="post" action="{% url 'forum:create_post' topic.slug %}">
                     {% csrf_token %}
@@ -184,36 +215,53 @@
                         </div>
                     {% endif %}
 
-                    <div class="mb-3">
-                        <label for="{{ reply_form.code.id_for_label }}">کد پایتون</label>
+                    <div class="mb-4 detail-form-field">
+                        <label for="{{ reply_form.code.id_for_label }}">
+                            کد پایتون
+                        </label>
                         {{ reply_form.code }}
+
                         {% for error in reply_form.code.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                            <div class="text-danger small mt-1">{{ error }}</div>
                         {% endfor %}
                     </div>
 
-                    <div class="mb-3">
-                        <label for="{{ reply_form.content.id_for_label }}">توضیحات (اختیاری)</label>
+                    <div class="mb-4 detail-form-field">
+                        <label for="{{ reply_form.content.id_for_label }}">
+                            توضیحات پاسخ
+                            <small>(اختیاری)</small>
+                        </label>
                         {{ reply_form.content }}
+
                         {% for error in reply_form.content.errors %}
-                            <div class="text-danger small">{{ error }}</div>
+                            <div class="text-danger small mt-1">{{ error }}</div>
                         {% endfor %}
                     </div>
 
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn detail-submit-btn">
                         ارسال پاسخ
+                        <span>←</span>
                     </button>
                 </form>
 
             </div>
-        </div>
+        </section>
 
     {% elif not user.is_authenticated %}
-        <p>
-            برای ارسال پاسخ،
-            <a href="{% url 'login' %}">وارد حساب کاربری</a>
-            شوید.
-        </p>
+
+        <div class="detail-login-notice mt-5">
+            <p>برای مشارکت در این گفتگو ابتدا وارد حساب کاربری خود شو.</p>
+            <a href="{% url 'login' %}" class="btn topic-create-btn">
+                ورود به حساب کاربری
+            </a>
+        </div>
+
+    {% endif %}
+
+    {% if topic.is_closed %}
+        <div class="detail-closed-notice mt-4">
+            این موضوع بسته شده است و امکان ارسال پاسخ جدید وجود ندارد.
+        </div>
     {% endif %}
 
 </div>

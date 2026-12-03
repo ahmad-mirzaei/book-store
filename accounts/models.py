@@ -44,6 +44,28 @@ class User(AbstractBaseUser, PermissionsMixin):
         verbose_name="نام و نام خانوادگی"
     )
 
+    province = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name="استان"
+    )
+
+    city = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name="شهر"
+    )
+
+    address = models.TextField(
+        blank=True,
+        verbose_name="آدرس دقیق"
+    )
+
+    postal_code = models.CharField(
+        max_length=10,
+        blank=True,
+        verbose_name="کد پستی"
+    )
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)

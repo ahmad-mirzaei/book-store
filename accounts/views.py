@@ -9,7 +9,11 @@ from .forms import SetPasswordForm
 from .forms import PhoneForm, SetPasswordForm, LoginForm, RegistrationForm
 from django.utils import timezone
 from django.db import IntegrityError
+from django.contrib.auth.decorators import login_required
+from .forms import ProfileForm
+from django.utils.http import url_has_allowed_host_and_scheme
 # Create your views here.
+
 
 
 
@@ -52,6 +56,16 @@ def request_otp(request):
             else:
                 print(f"OTP for {phone}: {code}")
 
+                next_url = request.POST.get("next") or request.GET.get("next")
+
+                if next_url and url_has_allowed_host_and_scheme(
+                    next_url,
+                    allowed_hosts={request.get_host()}
+                ):
+                    request.session["registration_next"] = next_url
+                else:
+                    request.session.pop("registration_next", None)
+
                 request.session["otp_phone"] = phone
                 request.session["otp_purpose"] = "registration"
 
@@ -65,6 +79,7 @@ def request_otp(request):
         "accounts/request_otp.html",
         {"form": form}
     )
+
 
 
 
@@ -132,6 +147,7 @@ def logout_view(request):
 
 
 
+
 def set_password_view(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -190,6 +206,12 @@ def set_password_view(request):
                 request,
                 "ثبت‌نام با موفقیت انجام شد."
             )
+
+            next_url = request.session.get("registration_next")
+
+            if next_url:
+                return redirect("edit_profile")
+
             return redirect("home")
 
     else:
@@ -203,9 +225,12 @@ def set_password_view(request):
 
 
 
+
 def login_view(request):
     if request.user.is_authenticated:
         return redirect("home")
+
+    next_url = request.POST.get("next") or request.GET.get("next")
 
     if request.method == "POST":
         form = LoginForm(request.POST)
@@ -223,6 +248,13 @@ def login_view(request):
             if user is not None:
                 login(request, user)
                 messages.success(request, "با موفقیت وارد شدید.")
+
+                if next_url and url_has_allowed_host_and_scheme(
+                    next_url,
+                    allowed_hosts={request.get_host()}
+                ):
+                    return redirect(next_url)
+
                 return redirect("home")
 
             messages.error(
@@ -232,11 +264,9 @@ def login_view(request):
     else:
         form = LoginForm()
 
-    return render(
-        request,
-        "accounts/login.html",
-        {"form": form}
-    )
+    return render(request, "accounts/login.html", {
+        "form": form,
+    })
 
 
 
@@ -355,3 +385,29 @@ def lockout_view(request, credentials=None, *args, **kwargs):
 
 
 
+
+@login_required
+def edit_profile(request):
+    if request.method == "POST":
+        form = ProfileForm(request.POST, instance=request.user)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "اطلاعات پروفایل با موفقیت ذخیره شد.")
+
+            next_url = request.session.pop("registration_next", None)
+
+            if next_url and url_has_allowed_host_and_scheme(
+                next_url,
+                allowed_hosts={request.get_host()}
+            ):
+                return redirect(next_url)
+
+            return redirect("edit_profile")
+
+    else:
+        form = ProfileForm(instance=request.user)
+
+    return render(request, "accounts/edit_profile.html", {
+        "form": form,
+    })

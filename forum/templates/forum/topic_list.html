@@ -1,62 +1,64 @@
-{% extends "base.html" %}
 
+{% extends "base.html" %}
 {% load jformat %}
 
-
 {% block content %}
-<div class="container mt-4">
+<div class="container py-5 topic-list-page">
 
-    <h2 class="mb-4">انجمن برنامه‌نویسی پایتون</h2>
-
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <p>پرسش‌ها و گفتگوهای برنامه‌نویسی</p>
+    <!-- سربرگ انجمن -->
+    <section class="topic-list-hero mb-4">
+        <span class="topic-list-eyebrow">PYTHON COMMUNITY</span>
+        <h1>انجمن برنامه‌نویسی پایتون</h1>
+        <p>
+            سؤال بپرس، تجربه‌ات را به اشتراک بگذار و با کمک دیگران
+            مهارت برنامه‌نویسی‌ات را ارتقا بده.
+        </p>
 
         {% if user.is_authenticated %}
-            <a href="{% url 'forum:create_topic' %}" class="btn btn-primary">
+            <a href="{% url 'forum:create_topic' %}" class="btn topic-create-btn">
+                <span>＋</span>
                 ایجاد موضوع جدید
             </a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn topic-create-btn">
+                ورود برای ایجاد موضوع
+            </a>
         {% endif %}
+    </section>
+
+    <!-- جست‌وجو -->
+    <section class="topic-search-card mb-4">
+        <div>
+            <h5>دنبال موضوع خاصی هستی؟</h5>
+            <p>عنوان یا محتوای پرسش موردنظرت را جست‌وجو کن.</p>
+        </div>
+
+        <form method="get" action="{% url 'forum:search_topics' %}">
+            <div class="input-group">
+                {{ search_form.query }}
+                <button type="submit" class="btn topic-search-btn">
+                    جست‌وجو
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- فهرست موضوعات -->
+    <div class="topic-list-heading mb-3">
+        <h4>آخرین گفتگوها</h4>
+        <span>پرسش‌ها و تجربه‌های اعضای انجمن</span>
     </div>
 
-    <!-- فرم جست‌وجوی موضوعات -->
-    <form method="get" action="{% url 'forum:search_topics' %}" class="mb-4">
-        <div class="input-group">
-            {{ search_form.query }}
-            <button type="submit" class="btn btn-outline-primary">
-                جست‌وجو
-            </button>
-        </div>
-    </form>
+    <div class="topic-list-items">
+        {% for topic in page_obj %}
+            <article class="topic-list-card mb-3">
+                <div class="topic-list-card-body">
 
-    {% for topic in page_obj %}
-        <div class="card mb-3">
-            <div class="card-body">
+                    <div class="topic-list-card-top">
+                        <span class="topic-category">
+                            {{ topic.category.name }}
+                        </span>
 
-                <h5>
-                    <a href="{% url 'forum:topic_detail' topic.slug %}">
-                        {{ topic.title }}
-                    </a>
-                </h5>
-
-                <p>{{ topic.content|truncatewords:30 }}</p>
-
-                {% comment %} <small class="text-muted">
-                    دسته‌بندی: {{ topic.category.name }} |
-                    نویسنده: {{ topic.author.full_name|default:topic.author.phone }} |
-                    {{ topic.created_at|date:"Y/m/d H:i" }}
-                </small> {% endcomment %}
-
-                <div class="forum-card-footer">
-                    <span>دسته‌بندی: {{ topic.category.name }}</span> |
-
-                    <span>نویسنده: {{ topic.author.full_name|default:topic.author.phone }}</span> |
-
-                    <span>تاریخ: {{ topic.created_at|jformat:"%Y/%m/%d" }}</span> |
-
-                    <span>ساعت: {{ topic.created_at|jformat:"%H:%M" }}</span> |
-
-                    <span>
-                        وضعیت:
                         {% if topic.is_solved %}
                             <span class="badge bg-success">حل‌شده</span>
                         {% elif topic.is_closed %}
@@ -64,21 +66,60 @@
                         {% else %}
                             <span class="badge bg-warning text-dark">در حال بررسی</span>
                         {% endif %}
-                    </span>
-                </div>
+                    </div>
 
+                    <h5 class="topic-list-title">
+                        <a href="{% url 'forum:topic_detail' topic.slug %}">
+                            {{ topic.title }}
+                        </a>
+                    </h5>
+
+                    <p class="topic-list-excerpt">
+                        {{ topic.content|truncatewords:30 }}
+                    </p>
+
+                    <div class="topic-list-meta">
+                        <span>
+                            نویسنده:
+                            {{ topic.author.full_name|default:topic.author.phone }}
+                        </span>
+
+                        <span>
+                            {{ topic.created_at|jformat:"%Y/%m/%d" }}
+                        </span>
+
+                        <span>
+                            {{ topic.created_at|jformat:"%H:%M" }}
+                        </span>
+                    </div>
+
+                    <a href="{% url 'forum:topic_detail' topic.slug %}"
+                        class="topic-read-more">
+                        مشاهده گفتگو
+                        <span>←</span>
+                    </a>
+
+                </div>
+            </article>
+        {% empty %}
+            <div class="topic-empty-state">
+                <div class="topic-empty-icon">💬</div>
+                <h5>هنوز موضوعی ثبت نشده است</h5>
+                <p>اولین پرسش را مطرح کن و گفتگو را شروع کن.</p>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'forum:create_topic' %}" class="btn topic-create-btn">
+                        ایجاد اولین موضوع
+                    </a>
+                {% endif %}
             </div>
-        </div>
-    {% empty %}
-        <div class="alert alert-info">
-            هنوز موضوعی ثبت نشده است.
-        </div>
-    {% endfor %}
+        {% endfor %}
+    </div>
 
     <!-- صفحه‌بندی -->
     {% if page_obj.has_other_pages %}
-        <nav>
-            <ul class="pagination">
+        <nav class="topic-pagination-wrapper" aria-label="صفحه‌بندی موضوعات">
+            <ul class="pagination topic-pagination">
 
                 {% if page_obj.has_previous %}
                     <li class="page-item">

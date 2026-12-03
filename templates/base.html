@@ -68,17 +68,13 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'track_order' %}">
-                        پیگیری سفارش
-                    </a>
-                </li>
-
                 {% if user.is_authenticated %}
-                    <li class="nav-item">
-                        <span class="nav-link">
-                            کاربر {{ user.full_name|default:user.phone }} خوش آمدید
-                        </span>
+                    <li>
+                        <a class="nav-link"
+                        href="{% url 'edit_profile' %}">
+                            {{ user.full_name|default:user.phone }}
+                            <span class="ms-1">⚙</span>
+                        </a>
                     </li>
 
                     <li class="nav-item">

@@ -1,105 +1,142 @@
+
 {% extends "base.html" %}
 
-{% block content %}
+{% block title %}سبد خرید{% endblock %}
 
-<div class="container py-5">
-    <h2 class="mb-4">سبد خرید</h2>
-    {% if cart %}
-        <div class="table-responsive">
-            <table class="table table-bordered text-center">
-                <thead>
-                    <tr>
-                        <th>کتاب</th>
-                        <th>تعداد</th>
-                        <th>قیمت کل</th>
-                        <th>عملیات</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in cart %}
-                    <tr>
-                    <td>
-    <div class="d-flex align-items-center gap-3 text-start">
-        {% if item.book.cover %}
-            <img src="{{ item.book.cover.url }}"
-                alt="{{ item.book.title }}"
-                class="cart-book-image">
-        {% else %}
-            <div class="cart-book-no-image">
-                بدون تصویر
-            </div>
-        {% endif %}
-            <div>
-                <strong>{{ item.book.title }}</strong>
-            <div class="small text-muted">
-                {{ item.book.author }}
-            </div>
+{% block content %}
+<div class="container py-5 cart-page">
+
+    <div class="cart-header mb-4">
+        <div>
+            <h2>سبد خرید</h2>
+            <p>کتاب‌های انتخاب‌شده برای خرید</p>
         </div>
     </div>
-</td>
-<td>
-    <form method="POST"
-        action="{% url 'cart_update' item.book.id %}"
-        class="d-flex justify-content-center gap-2">
-            {% csrf_token %}
-            <input
-            type="number"
-            name="quantity"
-            value="{{ item.quantity }}"
-            min="1"
-            max="{{ item.book.stock }}"
-            class="form-control"
-            style="width: 80px;">
-        <button type="submit"
-            class="btn btn-primary btn-sm">
-            بروزرسانی تعداد
-        </button>
-    </form>
-</td>
-<td>{{ item.total_price }} تومان</td>
-    <td>
-        <form method="POST"
-            action="{% url 'cart_remove' item.book.id %}">
-            {% csrf_token %}
-            <button type="submit"
-                class="btn btn-danger btn-sm">
-                    حذف
-            </button>
-        </form>
-</td>
-</tr>
-    {% endfor %}
-    </tbody>
-    </table>
-    </div>
-    <!-- مجموع قیمت -->
-<div class="cart-summary mt-4 ms-auto">
-    <div class="d-flex justify-content-between align-items-center">
-        <span class="cart-summary-label">
-            مجموع قابل پرداخت
-        </span>
-        <strong class="cart-summary-price">
-            {{ cart.get_total_price }} تومان
-        </strong>
-</div>
-</div>
-</div>
-<!-- ثبت سفارش -->
-<div class="d-flex justify-content-end mt-3">
-    <a href="{% url 'create_order' %}"
-        class="btn btn-book-detail px-5">
-            ثبت سفارش
+
+    {% if cart %}
+
+        <div class="cart-main-card">
+
+            <div class="table-responsive">
+                <table class="table cart-table align-middle mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>کتاب</th>
+                            <th>تعداد</th>
+                            <th>قیمت کل</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in cart %}
+                        <tr>
+
+                            <td>
+                                <div class="cart-product">
+                                    {% if item.book.cover %}
+                                        <img src="{{ item.book.cover.url }}"
+                                             alt="{{ item.book.title }}"
+                                             class="cart-book-image">
+                                    {% else %}
+                                        <div class="cart-book-no-image">
+                                            بدون تصویر
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="cart-product-info">
+                                        <strong>{{ item.book.title }}</strong>
+                                        <span>{{ item.book.author }}</span>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                <form method="POST"
+                                      action="{% url 'cart_update' item.book.id %}"
+                                      class="cart-quantity-form">
+                                    {% csrf_token %}
+
+                                    <input type="number"
+                                           name="quantity"
+                                           value="{{ item.quantity }}"
+                                           min="1"
+                                           max="{{ item.book.stock }}"
+                                           class="cart-quantity-input">
+
+                                    <button type="submit"
+                                            class="cart-update-btn">
+                                        بروزرسانی
+                                    </button>
+                                </form>
+                            </td>
+
+                            <td>
+                                <strong class="cart-item-price">
+                                    {{ item.total_price }}
+                                    <small>تومان</small>
+                                </strong>
+                            </td>
+
+                            <td>
+                                <form method="POST"
+                                      action="{% url 'cart_remove' item.book.id %}">
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="cart-remove-btn">
+                                        حذف
+                                    </button>
+                                </form>
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+        <div class="cart-bottom">
+
+            <a href="{% url 'home' %}" class="cart-continue-link">
+                ادامه خرید
             </a>
-</div>
+
+            <div class="cart-summary">
+                <div class="cart-summary-info">
+                    <span>مجموع قابل پرداخت</span>
+                    <strong>
+                        {{ cart.get_total_price }}
+                        <small>تومان</small>
+                    </strong>
+                </div>
+
+                <a href="{% url 'create_order' %}"
+                   class="cart-checkout-btn">
+                    ثبت سفارش
+                    <span>←</span>
+                </a>
+            </div>
+
+        </div>
+
     {% else %}
-        <p>سبد خرید شما خالی است.</p>
+
+        <div class="cart-empty">
+            <div class="cart-empty-icon">🛒</div>
+            <h4>سبد خرید شما خالی است</h4>
+            <p>هنوز کتابی به سبد خرید خود اضافه نکرده‌اید.</p>
+
+            <a href="{% url 'home' %}" class="cart-checkout-btn">
+                مشاهده کتاب‌ها
+            </a>
+        </div>
+
     {% endif %}
-    <!-- بازگشت به صفحه اصلی -->
-<div class="d-flex justify-content-end">
-    <a href="{% url 'home' %}"
-        class="btn btn-back mt-3">
-        بازگشت به صفحه اصلی
-    </a>
-</div>
+
 </div>
 {% endblock %}

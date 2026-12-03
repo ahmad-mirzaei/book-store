@@ -347,3 +347,894 @@
 body:has(.forum-card) main {
     background-color: #ECEAE4;
 }
+
+
+.forum-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    margin-bottom: 12px;
+
+    background: linear-gradient(135deg, #6C63FF, #8B5CF6);
+    color: #FFFFFF;
+
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.22);
+    letter-spacing: 0;
+}
+
+
+/* Create Topic Page */
+
+body:has(.topic-create-page) main {
+    background-color: #ECEAE4;
+}
+
+.topic-create-page {
+    min-height: 70vh;
+}
+
+.topic-create-header h3 {
+    color: #292D32;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.topic-create-header p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.topic-create-card {
+    background: #fff;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.045);
+}
+
+.topic-create-card .form-label {
+    display: block;
+    color: #343A40;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.topic-create-card input,
+.topic-create-card select,
+.topic-create-card textarea {
+    width: 100%;
+    border: 1px solid #E1E2DE;
+    border-radius: 10px;
+    padding: 12px 14px;
+    background-color: #FAFAF8;
+    color: #333;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.topic-create-card textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.9;
+}
+
+.topic-create-card input:focus,
+.topic-create-card select:focus,
+.topic-create-card textarea:focus {
+    outline: none;
+    border-color: #718096;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(113, 128, 150, 0.12);
+}
+
+.form-help {
+    display: block;
+    color: #999;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.field-errors {
+    color: #C0392B;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.field-errors ul {
+    margin-bottom: 0;
+    padding-right: 20px;
+}
+
+.topic-create-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+.topic-submit-btn,
+.topic-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.topic-submit-btn {
+    border: none;
+    background: #343A40;
+    color: #fff;
+}
+
+.topic-submit-btn:hover {
+    background: #22272B;
+}
+
+.topic-cancel-btn {
+    border: 1px solid #D9DAD6;
+    color: #555;
+    background: #fff;
+}
+
+.topic-cancel-btn:hover {
+    background: #F5F5F2;
+    color: #222;
+}
+
+@media (max-width: 576px) {
+    .topic-create-card {
+        padding: 22px 18px;
+        border-radius: 13px;
+    }
+
+    .topic-create-header h3 {
+        font-size: 21px;
+    }
+
+    .topic-create-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .topic-submit-btn,
+    .topic-cancel-btn {
+        width: 100%;
+    }
+}
+
+
+
+/* ===== Modern Forum Topic List ===== */
+
+.topic-list-page {
+    direction: rtl;
+    color: #263445;
+}
+
+/* Hero */
+.topic-list-hero {
+    background: linear-gradient(135deg, #173653, #285b83);
+    color: #fff;
+    padding: 48px 40px;
+    border-radius: 22px;
+    border-bottom: 5px solid #FFD343;
+    box-shadow: 0 10px 28px rgba(23, 54, 83, 0.13);
+}
+
+.topic-list-eyebrow {
+    display: inline-block;
+    color: #FFD343;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.topic-list-hero h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.topic-list-hero p {
+    color: #e2eaf1;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 650px;
+    margin-bottom: 24px;
+}
+
+.topic-create-btn {
+    background: #FFD343;
+    color: #173653;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.topic-create-btn:hover {
+    background: #f0c32c;
+    color: #173653;
+    transform: translateY(-2px);
+}
+
+/* Search */
+.topic-search-card {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(35, 48, 62, 0.04);
+}
+
+.topic-search-card h5 {
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.topic-search-card p {
+    color: #7a8490;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.topic-search-card input {
+    min-height: 46px;
+    border-color: #dce1e6;
+    border-radius: 0 9px 9px 0 !important;
+}
+
+.topic-search-card input:focus {
+    border-color: #3776AB;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, 0.1);
+}
+
+.topic-search-btn {
+    background: #3776AB;
+    color: #fff;
+    border-radius: 9px 0 0 9px !important;
+    padding: 0 24px;
+    font-weight: 600;
+}
+
+.topic-search-btn:hover {
+    background: #285d8a;
+    color: #fff;
+}
+
+/* Section heading */
+.topic-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.topic-list-heading h4 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.topic-list-heading span {
+    color: #7a8490;
+    font-size: 13px;
+}
+
+/* Topic cards */
+.topic-list-card {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-list-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(35, 48, 62, 0.08);
+}
+
+.topic-list-card-body {
+    padding: 22px 24px;
+}
+
+.topic-list-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.topic-category {
+    background: #edf4fa;
+    color: #285d8a;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.topic-list-title {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.topic-list-title a {
+    color: #263f56;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.topic-list-title a:hover {
+    color: #3776AB;
+}
+
+.topic-list-excerpt {
+    color: #687582;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.topic-list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    color: #87919b;
+    font-size: 12px;
+    padding-top: 14px;
+    border-top: 1px solid #f0f0ed;
+}
+
+.topic-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 16px;
+    color: #3776AB;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.topic-read-more:hover {
+    color: #173653;
+}
+
+/* Empty state */
+.topic-empty-state {
+    background: #fff;
+    border: 1px dashed #cbd4dc;
+    border-radius: 16px;
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.topic-empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.topic-empty-state h5 {
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.topic-empty-state p {
+    color: #7a8490;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Pagination */
+.topic-pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.topic-pagination .page-link {
+    color: #285d8a;
+    border-color: #e0e5e9;
+    padding: 9px 18px;
+}
+
+.topic-pagination .page-item.active .page-link {
+    background: #3776AB;
+    border-color: #3776AB;
+    color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .topic-list-page {
+        padding-top: 24px !important;
+    }
+
+    .topic-list-hero {
+        padding: 32px 22px;
+        border-radius: 16px;
+    }
+
+    .topic-list-hero h1 {
+        font-size: 23px;
+    }
+
+    .topic-list-hero p {
+        font-size: 13px;
+    }
+
+    .topic-search-card {
+        padding: 18px;
+    }
+
+    .topic-list-card-body {
+        padding: 18px;
+    }
+
+    .topic-list-title {
+        font-size: 16px;
+    }
+
+    .topic-list-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+
+
+/* ===== Modern Forum Topic Detail ===== */
+
+.forum-detail {
+    direction: rtl;
+    color: #263445;
+}
+
+/* Page heading */
+.detail-page-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.detail-back-link {
+    color: #3776AB;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.detail-back-link:hover {
+    color: #173653;
+}
+
+.detail-eyebrow {
+    display: block;
+    color: #3776AB;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+/* Main question card */
+.detail-topic-card,
+.detail-post-card,
+.detail-reply-card {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(35, 48, 62, 0.045);
+}
+
+.detail-topic-header {
+    background: linear-gradient(135deg, #173653, #285b83);
+    color: #fff;
+    padding: 30px;
+    border-bottom: 4px solid #FFD343;
+}
+
+.detail-topic-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.detail-topic-header .forum-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.13);
+    color: #FFD343;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.detail-topic-header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.detail-topic-author {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    color: #dce8f1;
+    font-size: 12px;
+}
+
+.detail-topic-content,
+.detail-post-content {
+    color: #3d4c5a;
+    font-size: 15px;
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+.detail-topic-card .forum-card-body,
+.detail-post-card .forum-card-body {
+    padding: 28px;
+}
+
+/* Vote panel */
+.detail-vote-panel {
+    min-width: 75px;
+    align-self: flex-start;
+    background: #f5f8fa;
+    border: 1px solid #e7edf2;
+    border-radius: 13px;
+    padding: 12px 9px;
+    text-align: center;
+}
+
+.detail-vote-panel .vote-score {
+    color: #285d8a;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.detail-vote-panel .vote-btn {
+    display: block;
+    width: 36px;
+    height: 34px;
+    margin: 5px auto;
+    border: 1px solid #dce4eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #3776AB;
+    transition: 0.2s ease;
+}
+
+.detail-vote-panel .vote-btn:hover {
+    background: #3776AB;
+    color: #fff;
+}
+
+.detail-vote-panel small {
+    display: block;
+    color: #87919b;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* Answers section */
+.detail-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.detail-section-heading h2,
+.detail-reply-heading h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+    color: #263f56;
+}
+
+.detail-answer-count {
+    background: #eaf2f8;
+    color: #285d8a;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Individual answers */
+.detail-post-card {
+    transition: box-shadow 0.2s ease;
+}
+
+.detail-post-card:hover {
+    box-shadow: 0 8px 24px rgba(35, 48, 62, 0.07);
+}
+
+.accepted-post {
+    border: 1px solid #a9d8bd;
+}
+
+.accepted-post-banner {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 22px;
+    background: #eaf7ef;
+    color: #237344;
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 1px solid #cce8d7;
+}
+
+.accepted-post-banner span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #27864e;
+    color: #fff;
+}
+
+.detail-post-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding: 14px 25px;
+    background: #fafbfc;
+    color: #87919b;
+    font-size: 12px;
+    border-top: 1px solid #edf0f2;
+}
+
+.accept-answer-btn {
+    border: 1px solid #27864e;
+    color: #27864e;
+    border-radius: 9px;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.accept-answer-btn:hover {
+    background: #27864e;
+    color: #fff;
+}
+
+/* Empty answers */
+.detail-empty-answers {
+    background: #fff;
+    border: 1px dashed #cbd4dc;
+    border-radius: 15px;
+    padding: 38px 20px;
+    text-align: center;
+}
+
+.detail-empty-answers div {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.detail-empty-answers h5 {
+    font-weight: 800;
+    color: #263f56;
+}
+
+.detail-empty-answers p {
+    color: #7a8490;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+/* Reply form */
+.detail-reply-card .forum-card-body {
+    padding: 30px;
+}
+
+.detail-reply-heading {
+    margin-bottom: 25px;
+}
+
+.detail-reply-heading p {
+    color: #7a8490;
+    font-size: 13px;
+    margin: 10px 0 0;
+}
+
+.detail-form-field label {
+    display: block;
+    color: #34495e;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.detail-form-field label small {
+    color: #929ba4;
+    font-weight: 400;
+}
+
+.detail-form-field textarea,
+.detail-form-field input {
+    width: 100%;
+    border: 1px solid #dce2e7;
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fbfcfd;
+    color: #263445;
+    transition: 0.2s ease;
+}
+
+.detail-form-field textarea:focus,
+.detail-form-field input:focus {
+    outline: none;
+    border-color: #3776AB;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, 0.1);
+}
+
+.detail-submit-btn {
+    background: #3776AB;
+    color: #fff;
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.detail-submit-btn:hover {
+    background: #285d8a;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.detail-submit-btn span {
+    margin-right: 8px;
+}
+
+/* Login and closed notices */
+.detail-login-notice,
+.detail-closed-notice {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+
+.detail-login-notice p {
+    color: #536271;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.detail-closed-notice {
+    color: #737d87;
+    font-size: 14px;
+    background: #f4f5f6;
+}
+
+/* Code blocks */
+.forum-detail .python-code {
+    position: relative;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #202b38;
+}
+
+.forum-detail .python-code pre {
+    border-radius: 11px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    direction: ltr;
+    text-align: left;
+}
+
+.forum-detail .copy-code {
+    margin: 0 12px 12px;
+    border-color: #3776AB;
+    color: #3776AB;
+}
+
+.forum-detail .copy-code:hover {
+    background: #3776AB;
+    border-color: #3776AB;
+    color: #ffe15d;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .detail-topic-header {
+        padding: 23px 20px;
+    }
+
+    .detail-topic-header h1 {
+        font-size: 20px;
+    }
+
+    .detail-topic-author {
+        gap: 9px 14px;
+    }
+
+    .detail-topic-card .forum-card-body,
+    .detail-post-card .forum-card-body {
+        padding: 20px;
+    }
+
+    .detail-reply-card .forum-card-body {
+        padding: 22px 18px;
+    }
+
+    .detail-vote-panel {
+        min-width: 60px;
+        padding: 9px 5px;
+    }
+
+    .detail-vote-panel .vote-score {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .detail-topic-header h1 {
+        font-size: 18px;
+    }
+
+    .detail-topic-author {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .detail-topic-card .topic-layout,
+    .detail-post-card .post-layout {
+        gap: 14px;
+    }
+
+    .detail-topic-content,
+    .detail-post-content {
+        font-size: 14px;
+    }
+
+    .detail-section-heading h2,
+    .detail-reply-heading h2 {
+        font-size: 18px;
+    }
+
+    .detail-post-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

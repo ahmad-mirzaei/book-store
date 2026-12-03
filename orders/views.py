@@ -6,6 +6,8 @@ from .cart import Cart
 from django.db import transaction
 from .models import Order, OrderItem
 from .forms import OrderCreateForm
+from django.contrib.auth.decorators import login_required
+
 
 
 def cart_detail(request):
@@ -104,9 +106,13 @@ def cart_update(request, book_id):
 
 
 
+
+@login_required
 def create_order(request):
     cart = Cart(request)
+
     pending_order_id = request.session.get("pending_order_id")
+
     if pending_order_id:
         pending_order = Order.objects.filter(
             id=pending_order_id,
@@ -122,10 +128,23 @@ def create_order(request):
         messages.error(request, "سبد خرید شما خالی است.")
         return redirect("cart_detail")
 
-    form = OrderCreateForm(request.POST or None)
+    user = request.user
 
-    if request.method == "POST" and form.is_valid():
+    required_fields = [
+        user.full_name,
+        user.phone,
+        user.address,
+        user.postal_code,
+    ]
 
+    if not all(value and value.strip() for value in required_fields):
+        messages.warning(
+            request,
+            "لطفاً ابتدا اطلاعات و نشانی خود را در پروفایل کامل کنید."
+        )
+        return redirect("edit_profile")
+
+    if request.method == "POST":
         with transaction.atomic():
             cart_items = []
 
@@ -144,8 +163,14 @@ def create_order(request):
 
                 cart_items.append((book, item["quantity"]))
 
-            order = form.save(commit=False)
-            order.save()
+            order = Order.objects.create(
+                user=user,
+                full_name=user.full_name,
+                phone=user.phone,
+                address=user.address,
+                postal_code=user.postal_code,
+            )
+
             request.session["pending_order_id"] = order.id
 
             for book, quantity in cart_items:
@@ -161,8 +186,10 @@ def create_order(request):
     return render(
         request,
         "orders/checkout.html",
-        {"form": form, "cart": cart}
+        {"form": None, "cart": cart}
     )
+
+
 
 
 def track_order(request):
@@ -186,3 +213,14 @@ def track_order(request):
         "orders/track_order.html",
         {"order": order, "error": error}
     )
+
+
+@login_required
+def my_orders(request):
+    orders = Order.objects.filter(
+        user=request.user
+    ).order_by("-created_at")
+
+    return render(request, "orders/my_orders.html", {
+        "orders": orders
+    })

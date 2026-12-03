@@ -1,6 +1,7 @@
 from django import forms
 import re
 from django.contrib.auth.password_validation import validate_password
+from .models import User
 
 
 
@@ -143,3 +144,58 @@ class LoginForm(forms.Form):
             raise forms.ValidationError("شماره موبایل معتبر نیست.")
 
         return phone
+
+
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = [
+            "full_name",
+            "province",
+            "city",
+            "address",
+            "postal_code",
+        ]
+        labels = {
+            "full_name": "نام و نام خانوادگی",
+            "province": "استان",
+            "city": "شهر",
+            "address": "آدرس دقیق",
+            "postal_code": "کد پستی",
+        }
+        widgets = {
+            "full_name": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "نام و نام خانوادگی",
+            }),
+            "province": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "استان",
+            }),
+            "city": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "شهر",
+            }),
+            "address": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 3,
+                "placeholder": "آدرس دقیق محل سکونت",
+            }),
+            "postal_code": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "کد پستی ۱۰ رقمی",
+                "dir": "ltr",
+            }),
+        }
+
+    def clean_postal_code(self):
+        postal_code = self.cleaned_data.get("postal_code", "").strip()
+
+        if postal_code and (
+            len(postal_code) != 10 or not postal_code.isascii()
+            or not postal_code.isdigit()
+        ):
+            raise forms.ValidationError("کد پستی باید ۱۰ رقم انگلیسی باشد.")
+
+        return postal_code

@@ -1,40 +1,88 @@
 
 {% extends "base.html" %}
-{% block content %}
 
-<div class="container py-5">
+{% block title %}تأیید اطلاعات سفارش{% endblock %}
+
+{% block content %}
+<div class="container py-5 checkout-page">
+
     <div class="row justify-content-center">
-        <div class="col-md-7">
-            <div class="card p-4 shadow-sm">
-                <h3 class="mb-4 text-center">اطلاعات خریدار</h3>
-                <form method="POST" novalidate>
-                    {% csrf_token %}
-                    {% for field in form %}
-                        <div class="mb-3">
-                            <label class="form-label">
-                                {{ field.label }}
-                            </label>
-                            {{ field }}
-                            {% if field.errors %}
-                                <div class="text-danger small mt-1">
-                                    {{ field.errors }}
-                                </div>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
-                    <div class="border rounded p-3 mb-4">
-                        <strong>مبلغ قابل پرداخت:</strong>
-                        <span class="float-end">
-                            {{ cart.get_total_price }} تومان
-                        </span>
+        <div class="col-lg-8">
+
+            <div class="checkout-header mb-4">
+                <h3>تأیید اطلاعات سفارش</h3>
+                <p>قبل از پرداخت، اطلاعات گیرنده و نشانی تحویل را بررسی کنید.</p>
+            </div>
+
+            <div class="checkout-card">
+
+                <div class="checkout-section-title">
+                    <span class="checkout-section-icon">👤</span>
+                    <div>
+                        <h5>اطلاعات گیرنده</h5>
+                        <p>مشخصات ثبت‌شده در حساب کاربری شما</p>
                     </div>
-                    <button type="submit"
-                            class="btn btn-book-detail w-100">
+                </div>
+
+                <div class="checkout-info-grid">
+
+                    <div class="checkout-info-item">
+                        <span>نام و نام خانوادگی</span>
+                        <strong>{{ user.full_name }}</strong>
+                    </div>
+
+                    <div class="checkout-info-item">
+                        <span>شماره تماس</span>
+                        <strong dir="ltr">{{ user.phone }}</strong>
+                    </div>
+
+                    <div class="checkout-info-item checkout-address">
+                        <span>نشانی تحویل</span>
+                        <strong>{{ user.address }}</strong>
+                    </div>
+
+                    <div class="checkout-info-item">
+                        <span>کد پستی</span>
+                        <strong dir="ltr">{{ user.postal_code }}</strong>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'edit_profile' %}" class="checkout-edit-btn">
+                    ویرایش اطلاعات پروفایل
+                </a>
+
+                <div class="checkout-divider"></div>
+
+                <div class="checkout-payment">
+                    <div>
+                        <span>مبلغ قابل پرداخت</span>
+                        <small>مجموع مبلغ کتاب‌های سبد خرید</small>
+                    </div>
+
+                    <strong>
+                        {{ cart.get_total_price }}
+                        <small>تومان</small>
+                    </strong>
+                </div>
+
+                <form method="POST" class="checkout-form">
+                    {% csrf_token %}
+
+                    <button type="submit" class="checkout-pay-btn">
                         ادامه و پرداخت
+                        <span>←</span>
                     </button>
                 </form>
+
+                <p class="checkout-note">
+                    با انتخاب ادامه و پرداخت، سفارش شما ثبت و به مرحله پرداخت هدایت می‌شوید.
+                </p>
+
             </div>
+
         </div>
     </div>
+
 </div>
 {% endblock %}

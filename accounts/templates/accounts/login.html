@@ -6,6 +6,7 @@
 
     <form method="post">
         {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
         {{ form.as_p }}
 
         <button type="submit" class="btn btn-primary">
@@ -17,7 +18,9 @@
     </p>
     <p class="text-center mt-3">
         حساب کاربری نداری؟
-        <a href="{% url 'request_otp' %}">ثبت‌نام</a>
+        <a href="{% url 'request_otp' %}?next={{ request.GET.next|urlencode }}">
+            ثبت‌نام
+        </a>
     </p>
 </div>
 {% endblock %}

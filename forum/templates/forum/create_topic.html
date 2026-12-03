@@ -1,56 +1,75 @@
+
 {% extends "base.html" %}
 
+{% block title %}ایجاد موضوع جدید{% endblock %}
+
 {% block content %}
-<div class="container mt-4">
+<div class="container py-5 topic-create-page">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
 
-    <div class="card">
-        <div class="card-header">
-            <h4>ایجاد موضوع جدید</h4>
-        </div>
+            <div class="topic-create-header mb-4">
+                <h3>ایجاد موضوع جدید</h3>
+                <p>سؤال یا موضوع خود را با اعضای انجمن به اشتراک بگذارید.</p>
+            </div>
 
-        <div class="card-body">
+            <div class="topic-create-card">
+                <form method="post">
+                    {% csrf_token %}
 
-            <form method="post">
-                {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger rounded-3">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
 
-                <!-- نمایش خطاهای کلی فرم -->
-                {% if form.non_field_errors %}
-                    <div class="alert alert-danger">
-                        {{ form.non_field_errors }}
+                    <div class="mb-4">
+                        <label class="form-label">دسته‌بندی موضوع</label>
+                        {{ form.category }}
+                        {% if form.category.errors %}
+                            <div class="field-errors">{{ form.category.errors }}</div>
+                        {% endif %}
+                        <small class="form-help">
+                            دسته‌بندی مناسب را برای موضوع خود انتخاب کنید.
+                        </small>
                     </div>
-                {% endif %}
 
-                <div class="mb-3">
-                    <label class="form-label">دسته‌بندی</label>
-                    {{ form.category }}
-                    {{ form.category.errors }}
-                </div>
+                    <div class="mb-4">
+                        <label class="form-label">عنوان موضوع</label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <div class="field-errors">{{ form.title.errors }}</div>
+                        {% endif %}
+                        <small class="form-help">
+                            عنوانی کوتاه و دقیق برای موضوع انتخاب کنید.
+                        </small>
+                    </div>
 
-                <div class="mb-3">
-                    <label class="form-label">عنوان موضوع</label>
-                    {{ form.title }}
-                    {{ form.title.errors }}
-                </div>
+                    <div class="mb-4">
+                        <label class="form-label">متن پرسش یا موضوع</label>
+                        {{ form.content }}
+                        {% if form.content.errors %}
+                            <div class="field-errors">{{ form.content.errors }}</div>
+                        {% endif %}
+                        <small class="form-help">
+                            جزئیات موضوع یا سؤال خود را با توضیحات کافی بنویسید.
+                        </small>
+                    </div>
 
-                <div class="mb-3">
-                    <label class="form-label">متن پرسش یا موضوع</label>
-                    {{ form.content }}
-                    {{ form.content.errors }}
-                </div>
+                    <div class="topic-create-actions">
+                        <button type="submit" class="topic-submit-btn">
+                            ثبت موضوع
+                        </button>
 
-                <button type="submit" class="btn btn-primary">
-                    ثبت موضوع
-                </button>
+                        <a href="{% url 'forum:topic_list' %}" class="topic-cancel-btn">
+                            انصراف
+                        </a>
+                    </div>
 
-                <a href="{% url 'forum:topic_list' %}"
-                    class="btn btn-secondary">
-                    انصراف
-                </a>
-
-            </form>
+                </form>
+            </div>
 
         </div>
     </div>
-
 </div>
 {% endblock %}

@@ -26,6 +26,15 @@ class Order(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True, verbose_name = "تاریخ ایجاد")
 
+    user = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="orders",
+        verbose_name="کاربر"
+    )
+    
     @property
     def created_at_jalali(self):
         if self.created_at:
