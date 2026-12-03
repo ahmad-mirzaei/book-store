@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block title %}پروفایل کاربری{% endblock %}
+
+{% block content %}
+<div class="container py-5 profile-page">
+
+    <div class="profile-page-header mb-4">
+        <span class="profile-eyebrow">MY ACCOUNT</span>
+        <h1>پروفایل کاربری</h1>
+        <p>اطلاعات حساب و نشانی محل سکونت خود را مدیریت کنید.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- اطلاعات حساب -->
+        <div class="col-lg-4">
+            <div class="profile-side-card">
+
+                <div class="profile-avatar">
+                    {{ request.user.full_name|default:request.user.phone|slice:":1" }}
+                </div>
+
+                <h4>
+                    {{ request.user.full_name|default:"کاربر گرامی" }}
+                </h4>
+
+                <p class="profile-phone" dir="ltr">
+                    {{ request.user.phone }}
+                </p>
+
+                <div class="profile-side-divider"></div>
+
+                <div class="profile-side-links">
+                    <a href="{% url 'edit_profile' %}" class="profile-side-link active">
+                        <span>⚙</span>
+                        اطلاعات حساب
+                    </a>
+
+                    <a href="{% url 'my_orders' %}" class="profile-side-link">
+                        <span>▤</span>
+                        سفارش‌های من
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- فرم ویرایش -->
+        <div class="col-lg-8">
+            <div class="profile-form-card">
+
+                <div class="profile-form-header">
+                    <div>
+                        <h3>اطلاعات شخصی</h3>
+                        <p>مشخصات و نشانی خود را بررسی و ویرایش کنید.</p>
+                    </div>
+                    <span class="profile-header-icon">✎</span>
+                </div>
+
+                <div class="profile-phone-field mb-4">
+                    <label class="form-label">شماره موبایل</label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        value="{{ request.user.phone }}"
+                        dir="ltr"
+                        readonly
+                    >
+
+                    <small>شماره موبایل به عنوان شناسه ورود استفاده می‌شود و قابل تغییر نیست.</small>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="profile-fields-grid">
+                        {% for field in form %}
+                            <div class="profile-field
+                                {% if field.name == 'address' %}profile-field-full{% endif %}">
+
+                                <label for="{{ field.id_for_label }}" class="form-label">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.help_text %}
+                                    <small class="form-text text-muted">
+                                        {{ field.help_text }}
+                                    </small>
+                                {% endif %}
+
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="profile-form-actions">
+                        <button type="submit" class="btn profile-save-btn">
+                            ذخیره تغییرات
+                            <span>←</span>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="profile-bottom-link mt-4">
+        <a href="{% url 'home' %}">
+            ← بازگشت به صفحه اصلی
+        </a>
+    </div>
+
+</div>
+{% endblock %}

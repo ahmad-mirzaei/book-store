@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}سفارش‌های من{% endblock %}
+
+{% block content %}
+<div class="container py-5 orders-page">
+    <div class="row justify-content-center">
+        <div class="col-lg-11">
+
+            <div class="orders-header mb-4">
+                <div>
+                    <h3>سفارش‌های من</h3>
+                    <p>تاریخچه خرید و وضعیت سفارش‌های شما</p>
+                </div>
+                <span class="orders-count">
+                    {{ orders|length }} سفارش
+                </span>
+            </div>
+
+            <div class="orders-card">
+
+                {% if orders %}
+                    <div class="table-responsive">
+                        <table class="table orders-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>کد پیگیری</th>
+                                    <th>تاریخ ثبت</th>
+                                    <th>وضعیت سفارش</th>
+                                    <th>مبلغ کل</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for order in orders %}
+                                    <tr>
+                                        <td>
+                                            <span class="tracking-code" dir="ltr">
+                                                {{ order.tracking_code }}
+                                            </span>
+                                        </td>
+
+                                        <td>{{ order.created_at_jalali }}</td>
+
+                                        <td>
+                                            {% if order.status == "paid" %}
+                                                <span class="order-status status-paid">
+                                                    پرداخت شده
+                                                </span>
+                                            {% elif order.status == "pending" %}
+                                                <span class="order-status status-pending">
+                                                    در انتظار پرداخت
+                                                </span>
+                                            {% elif order.status == "cancelled" %}
+                                                <span class="order-status status-cancelled">
+                                                    لغو شده
+                                                </span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td class="order-price">
+                                            {{ order.get_total_price|floatformat:0 }}
+                                            <small>تومان</small>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else %}
+                    <div class="orders-empty">
+                        <div class="empty-icon">📦</div>
+                        <h5>هنوز سفارشی ثبت نکرده‌اید</h5>
+                        <p>بعد از خرید کتاب‌ها، سفارش‌های شما در این قسمت نمایش داده می‌شوند.</p>
+                        <a href="{% url 'home' %}" class="btn orders-shop-btn">
+                            مشاهده کتاب‌ها
+                        </a>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <div class="orders-footer">
+                <a href="{% url 'edit_profile' %}" class="orders-back-link">
+                    ← بازگشت به پروفایل
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
