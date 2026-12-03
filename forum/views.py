@@ -1,4 +1,3 @@
-
 import uuid
 
 from django.contrib import messages
@@ -10,7 +9,7 @@ from django.http import Http404
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.text import slugify
 from django.views.decorators.http import require_POST
-
+from django.http import JsonResponse
 from .forms import TopicForm, PostForm, VoteForm, TopicSearchForm
 from .models import Topic, Post, Vote, Notification
 
@@ -24,13 +23,14 @@ def topic_list(request):
         "category", "author"
     ).order_by("-created_at")
 
-    paginator = Paginator(topics, 15)
+    paginator = Paginator(topics, 10)
     page_obj = paginator.get_page(request.GET.get("page"))
 
     return render(request, "forum/topic_list.html", {
         "page_obj": page_obj,
         "search_form": TopicSearchForm(),
     })
+
 
 
 @login_required
@@ -44,11 +44,6 @@ def create_topic(request):
             topic = form.save(commit=False)
             topic.author = request.user
 
-            base_slug = slugify(topic.title, allow_unicode=True)
-            if not base_slug:
-                base_slug = "topic"
-
-            topic.slug = f"{base_slug[:200]}-{uuid.uuid4().hex[:8]}"
             topic.save()
 
             messages.success(
@@ -66,24 +61,11 @@ def create_topic(request):
     })
 
 
-def topic_detail(request, slug):
+def topic_detail(request, slug, reply_form=None):
     """نمایش جزئیات سؤال و پاسخ‌های تأییدشده"""
 
     topic = get_object_or_404(
-        Topic.objects.select_related(
-            "category", "author"
-        ).annotate(
-            like_count=Count(
-                "votes",
-                filter=Q(votes__value=1),
-            ),
-            dislike_count=Count(
-                "votes",
-                filter=Q(votes__value=-1),
-            ),
-        ).annotate(
-            score=F("like_count") - F("dislike_count")
-        ),
+        Topic.objects.select_related("category", "author"),
         slug=slug,
     )
 
@@ -98,24 +80,18 @@ def topic_detail(request, slug):
         is_approved=True
     ).select_related(
         "author"
-    ).annotate(
-        like_count=Count(
-            "votes",
-            filter=Q(votes__value=1),
-        ),
-        dislike_count=Count(
-            "votes",
-            filter=Q(votes__value=-1),
-        ),
-    ).annotate(
-        score=F("like_count") - F("dislike_count")
     ).order_by("created_at")
+
+    paginator = Paginator(posts, 10)
+    posts_page = paginator.get_page(request.GET.get("posts_page"))
 
     return render(request, "forum/topic_detail.html", {
         "topic": topic,
-        "posts": posts,
-        "reply_form": PostForm(),
+        "posts": posts_page,
+        "posts_page": posts_page,
+        "reply_form": reply_form if reply_form is not None else PostForm(),
     })
+
 
 
 @login_required
@@ -144,8 +120,8 @@ def create_post(request, slug):
     form = PostForm(request.POST)
 
     if not form.is_valid():
-        messages.error(request, "اطلاعات پاسخ معتبر نیست.")
-        return redirect("forum:topic_detail", slug=slug)
+        # صفحه را با فرم پرشده و خطاها دوباره نشان بده تا کد کاربر از بین نرود
+        return topic_detail(request, slug, reply_form=form)
 
     post = form.save(commit=False)
     post.topic = topic
@@ -160,43 +136,72 @@ def create_post(request, slug):
     return redirect("forum:topic_detail", slug=slug)
 
 
+
+
 @login_required
 @require_POST
 def vote_topic(request, topic_id):
-    """ثبت یا تغییر رأی کاربر به یک سؤال"""
+    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
 
-    topic = get_object_or_404(
-        Topic,
-        id=topic_id,
-        is_approved=True,
-    )
+    def respond(message, success=True, status=200, score=None):
+        if is_ajax:
+            data = {"success": success, "message": message}
+            if score is not None:
+                data["score"] = score
+            return JsonResponse(data, status=status)
 
-    if topic.is_closed:
-        messages.error(request, "این سؤال بسته شده است.")
-        return redirect("forum:topic_detail", slug=topic.slug)
+        if success:
+            messages.success(request, message)
+        else:
+            messages.error(request, message)
 
-    if topic.author_id == request.user.id:
-        messages.error(request, "نمی‌توانید به سؤال خودتان رأی بدهید.")
         return redirect("forum:topic_detail", slug=topic.slug)
 
     form = VoteForm(request.POST)
 
     if not form.is_valid():
+        if is_ajax:
+            return JsonResponse(
+                {"success": False, "message": "نوع رأی معتبر نیست."},
+                status=400
+            )
         messages.error(request, "نوع رأی معتبر نیست.")
-        return redirect("forum:topic_detail", slug=topic.slug)
+        return redirect("forum:topic_list")
+
+    new_value = form.cleaned_data["value"]
 
     try:
         with transaction.atomic():
-            vote, created = Vote.objects.update_or_create(
+            topic = get_object_or_404(
+                Topic.objects.select_for_update(),
+                id=topic_id,
+                is_approved=True,
+            )
+
+            if topic.is_closed:
+                return respond("این سؤال بسته شده است.", False, 403)
+
+            if topic.author_id == request.user.id:
+                return respond(
+                    "نمی‌توانید به سؤال خودتان رأی بدهید.",
+                    False,
+                    403
+                )
+
+            vote, created = Vote.objects.get_or_create(
                 user=request.user,
                 topic=topic,
                 defaults={
                     "post": None,
-                    "value": form.cleaned_data["value"],
+                    "value": new_value,
                 },
             )
 
             if created:
+                Topic.objects.filter(pk=topic.pk).update(
+                    score=F("score") + new_value
+                )
+
                 Notification.objects.create(
                     recipient=topic.author,
                     actor=request.user,
@@ -204,66 +209,126 @@ def vote_topic(request, topic_id):
                     topic=topic,
                 )
 
-        messages.success(request, "رأی شما به سؤال ثبت شد.")
+                message = "رأی شما ثبت شد."
+
+            elif vote.value != new_value:
+                vote.value = new_value
+                vote.save(update_fields=["value"])
+
+                Topic.objects.filter(pk=topic.pk).update(
+                    score=F("score") + new_value
+                )
+
+                message = "رأی شما تغییر کرد."
+
+            else:
+                message = "این رأی را قبلاً ثبت کرده‌اید."
+
+            topic.refresh_from_db(fields=["score"])
+
+        return respond(message, True, 200, topic.score)
 
     except IntegrityError:
-        messages.error(request, "ثبت رأی انجام نشد.")
-
-    return redirect("forum:topic_detail", slug=topic.slug)
+        return respond("ثبت رأی انجام نشد.", False, 409)
 
 
 @login_required
 @require_POST
 def vote_post(request, post_id):
-    """ثبت یا تغییر رأی کاربر به یک پاسخ"""
+    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
 
-    post = get_object_or_404(
-        Post.objects.select_related("topic", "author"),
-        id=post_id,
-        is_approved=True,
-        topic__is_approved=True,
-    )
+    def respond(message, success=True, status=200, score=None):
+        if is_ajax:
+            data = {"success": success, "message": message}
+            if score is not None:
+                data["score"] = score
+            return JsonResponse(data, status=status)
 
-    if post.topic.is_closed:
-        messages.error(request, "این موضوع بسته شده است.")
-        return redirect("forum:topic_detail", slug=post.topic.slug)
+        if success:
+            messages.success(request, message)
+        else:
+            messages.error(request, message)
 
-    if post.author_id == request.user.id:
-        messages.error(request, "نمی‌توانید به پاسخ خودتان رأی بدهید.")
-        return redirect("forum:topic_detail", slug=post.topic.slug)
+        return redirect("forum:topic_detail", slug=topic.slug)
 
     form = VoteForm(request.POST)
 
     if not form.is_valid():
+        if is_ajax:
+            return JsonResponse(
+                {"success": False, "message": "نوع رأی معتبر نیست."},
+                status=400
+            )
         messages.error(request, "نوع رأی معتبر نیست.")
-        return redirect("forum:topic_detail", slug=post.topic.slug)
+        return redirect(request.META.get("HTTP_REFERER", "forum:topic_list"))
+
+    new_value = form.cleaned_data["value"]
 
     try:
         with transaction.atomic():
-            vote, created = Vote.objects.update_or_create(
+            post = get_object_or_404(
+                Post.objects.select_for_update().select_related("topic"),
+                id=post_id,
+                is_approved=True,
+                topic__is_approved=True,
+            )
+
+            topic = post.topic
+
+            if topic.is_closed:
+                return respond("این سؤال بسته شده است.", False, 403)
+
+            if post.author_id == request.user.id:
+                return respond(
+                    "نمی‌توانید به پاسخ خودتان رأی بدهید.",
+                    False,
+                    403
+                )
+
+            vote, created = Vote.objects.get_or_create(
                 user=request.user,
                 post=post,
                 defaults={
                     "topic": None,
-                    "value": form.cleaned_data["value"],
+                    "value": new_value,
                 },
             )
 
             if created:
+                Post.objects.filter(pk=post.pk).update(
+                    score=F("score") + new_value
+                )
+
                 Notification.objects.create(
                     recipient=post.author,
                     actor=request.user,
                     notification_type="new_vote",
-                    topic=post.topic,
-                    post=post,
+                    topic=topic,
                 )
 
-        messages.success(request, "رأی شما ثبت شد.")
+                message = "رأی شما ثبت شد."
+
+            elif vote.value != new_value:
+                vote.value = new_value
+                vote.save(update_fields=["value"])
+
+                Post.objects.filter(pk=post.pk).update(
+                    score=F("score") + new_value
+                )
+
+                message = "رأی شما تغییر کرد."
+
+            else:
+                message = "این رأی را قبلاً ثبت کرده‌اید."
+
+            post.refresh_from_db(fields=["score"])
+
+        return respond(message, True, 200, post.score)
 
     except IntegrityError:
-        messages.error(request, "ثبت رأی انجام نشد.")
+        return respond("ثبت رأی انجام نشد.", False, 409)
 
-    return redirect("forum:topic_detail", slug=post.topic.slug)
+
 
 
 def search_topics(request):
@@ -370,7 +435,7 @@ def accept_post(request, post_id):
                     post=post,
                 )
 
-        messages.success(request, "پاسخ با موفقیت پذیرفته شد.")
+        messages.success(request, "این پاسخ پذیرفته شد.")
 
     except IntegrityError:
         messages.error(request, "پذیرفتن پاسخ انجام نشد.")

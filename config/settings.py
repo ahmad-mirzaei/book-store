@@ -40,6 +40,8 @@ SESSION_COOKIE_AGE = 7200
 # Application definition
 
 INSTALLED_APPS = [
+    "django_jalali",
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

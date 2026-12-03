@@ -6,7 +6,7 @@
 .forum-card {
     background: #fff;
     border: 1px solid #e2e2e2;
-    border-radius: 3px;
+    border-radius: 12px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     direction: rtl;
     overflow: hidden;
@@ -155,51 +155,107 @@
    نمایش کد پایتون
 ========================= */
 
-/* باکس کد پایتون مشابه نمونه */
 .python-code {
     position: relative;
     direction: ltr;
     text-align: left;
-    background: #f8f9fc;
-    border: 1px solid #d9dce5;
-    border-radius: 0;
+    background: #E8EDF2;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
     margin-top: 12px;
     overflow: auto;
 }
 
-.python-code pre {
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-    display: flex;
+.python-code pre[class*="language-"] {
     direction: ltr;
     text-align: left;
-}
-
-.python-code code {
     display: block;
-    flex: 1;
-    min-width: 0;
-    padding: 8px 12px;
+    margin: 0;
+    padding: 10px 14px 10px 3.8em;
+    overflow: visible;
+    background: #E8EDF2 !important;
+    color: #334155 !important;
+    border: none;
     font-family: Consolas, Monaco, monospace;
     font-size: 14px;
-    line-height: 1.55;
-    direction: ltr;
-    text-align: left;
+    line-height: 1.7;
+    tab-size: 4;
     white-space: pre;
+    text-shadow: none;
 }
 
-.python-code .line-numbers {
-    flex: 0 0 32px;
-    padding: 8px 5px;
-    background: #f0f0f0;
-    border-right: 1px solid #ddd;
-    color: #aaa;
-    text-align: right;
-    font: 14px/1.55 Consolas, Monaco, monospace;
-    user-select: none;
+.python-code code[class*="language-"] {
+    display: block;
+    background: transparent;
+    color: #334155 !important;
+    font: inherit;
+    text-shadow: none;
 }
 
+/* توضیحات */
+.python-code .token.comment {
+    color: #64748B;
+    font-style: italic;
+}
+
+/* کلمات کلیدی */
+.python-code .token.keyword {
+    color: #7C3AED;
+}
+
+.python-code .token.keyword.kw-ctrl {
+    color: #C2413B;
+}
+
+/* توابع */
+.python-code .token.function,
+.python-code .token.call {
+    color: #0369A1;
+}
+
+/* کلاس‌ها */
+.python-code .token.class-name,
+.python-code .token.call.class-call {
+    color: #A16207;
+}
+
+/* توابع داخلی */
+.python-code .token.builtin {
+    color: #0F766E;
+}
+
+/* رشته‌ها */
+.python-code .token.string,
+.python-code .token.triple-quoted-string {
+    color: #15803D;
+}
+
+/* اعداد */
+.python-code .token.number,
+.python-code .token.boolean {
+    color: #C2410C;
+}
+
+/* عملگرها */
+.python-code .token.operator {
+    color: #0E7490;
+}
+
+/* علائم نگارشی */
+.python-code .token.punctuation {
+    color: #475569;
+}
+
+/* شماره خطوط */
+.python-code .line-numbers-rows {
+    border-right: 1px solid #CBD5E1;
+}
+
+.python-code .line-numbers-rows > span:before {
+    color: #94A3B8;
+}
+
+/* دکمه کپی */
 .python-code .copy-code {
     display: block;
     position: absolute;
@@ -207,7 +263,18 @@
     right: 8px;
     z-index: 2;
     font-size: 12px;
+    background: #E1E6EB;
+    color: #34495E;
+    border: 1px solid #C5CDD5;
+    border-radius: 6px;
 }
+
+.python-code .copy-code:hover {
+    background: #D1D9E0;
+    color: #172B3A;
+}
+
+
 /* =========================
    فرم ارسال پاسخ
 ========================= */
@@ -253,4 +320,30 @@
         width: 38px;
         flex-basis: 38px;
     }
+}
+
+
+/* =========================
+   صفحه‌بندی
+========================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin: 25px auto;
+    padding: 0;
+    list-style: none;
+}
+
+
+/* =========================
+   پس‌زمینه اصلی انجمن
+========================= */
+
+body:has(.forum-card) main {
+    background-color: #ECEAE4;
 }

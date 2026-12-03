@@ -1,6 +1,6 @@
-
 from django.db import models
 from django.conf import settings
+from django.utils.text import slugify
 
 
 class Category(models.Model):
@@ -32,20 +32,60 @@ class Topic(models.Model):
         related_name="forum_topics",
         verbose_name="نویسنده"
     )
-    title = models.CharField(max_length=200, verbose_name="عنوان موضوع")
-    slug = models.SlugField(max_length=220, unique=True, verbose_name="نامک")
+    title = models.CharField(
+        max_length=200,
+        verbose_name="عنوان موضوع"
+    )
+    slug = models.SlugField(
+        max_length=220,
+        unique=True,
+        verbose_name="نامک"
+    )
     content = models.TextField(verbose_name="متن موضوع")
-    code = models.TextField(blank=True, verbose_name="کد پایتون سؤال")
-    is_approved = models.BooleanField(default=False, verbose_name="تأیید شده توسط مدیر")
-    is_solved = models.BooleanField(default=False, verbose_name="حل‌شده")
-    is_closed = models.BooleanField(default=False, verbose_name="بسته‌شده")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
-    updated_at = models.DateTimeField(auto_now=True, verbose_name="آخرین ویرایش")
+    code = models.TextField(
+        blank=True,
+        verbose_name="کد پایتون سؤال"
+    )
+    is_approved = models.BooleanField(
+        default=False,
+        verbose_name="تأیید شده توسط مدیر"
+    )
+    is_solved = models.BooleanField(
+        default=False,
+        verbose_name="حل‌شده"
+    )
+    is_closed = models.BooleanField(
+        default=False,
+        verbose_name="بسته‌شده"
+    )
+    score = models.IntegerField(
+        default=0,
+        verbose_name="امتیاز"
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="تاریخ ایجاد"
+    )
+    updated_at = models.DateTimeField(
+        auto_now=True,
+        verbose_name="آخرین ویرایش"
+    )
 
     class Meta:
         verbose_name = "موضوع"
         verbose_name_plural = "موضوعات"
         ordering = ["-created_at"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            if self.pk is None:
+                super().save(*args, **kwargs)
+
+            self.slug = f"topic-{self.pk}"
+            super().save(update_fields=["slug"])
+            return
+
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title
@@ -64,10 +104,11 @@ class Post(models.Model):
         related_name="forum_posts",
         verbose_name="نویسنده"
     )
-    content = models.TextField(verbose_name="متن پاسخ")
+    content = models.TextField(blank=True, verbose_name="متن پاسخ")
     code = models.TextField(blank=True, verbose_name="کد پایتون پاسخ")
     is_accepted = models.BooleanField(default=False, verbose_name="پاسخ پذیرفته‌شده")
     is_approved = models.BooleanField(default=False, verbose_name="تأیید شده")
+    score = models.IntegerField(default=0, verbose_name="امتیاز")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
     updated_at = models.DateTimeField(auto_now=True, verbose_name="آخرین ویرایش")
 
@@ -114,8 +155,8 @@ class Vote(models.Model):
         choices=[
             (1, "مثبت"),
             (-1, "منفی"),
-        ],
-        verbose_name="نوع رأی"
+            (0, "بدون رأی"),
+        ]   
     )
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ثبت رأی")
 

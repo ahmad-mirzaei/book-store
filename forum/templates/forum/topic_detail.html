@@ -1,7 +1,12 @@
 
 {% extends "base.html" %}
 
+{% load jformat %}
+
 {% block content %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+
 <div class="container mt-4 forum-detail">
 
     <!-- سؤال اصلی -->
@@ -22,7 +27,7 @@
 
                     {% if topic.code %}
                         <div class="python-code mt-3">
-                            <pre><code class="language-python">{{ topic.code }}</code></pre>
+                            <pre class="line-numbers"><code class="language-python nohighlight">{{ topic.code }}</code></pre>
                             <button type="button" class="copy-code btn btn-sm btn-outline-secondary">
                                 کپی کد
                             </button>
@@ -38,14 +43,21 @@
                     {% endif %}
                 </div>
 
+                <!-- رأی سؤال -->
                 <div class="vote-panel">
-                    <div class="vote-score">{{ topic.score|stringformat:"+d" }}</div>
+                    <div class="vote-score" data-vote-score>
+                        {{ topic.score|stringformat:"+d" }}
+                    </div>
 
                     {% if user.is_authenticated and user.id != topic.author_id and not topic.is_closed %}
-                        <form method="post" action="{% url 'forum:vote_topic' topic.id %}">
+                        <form method="post"
+                                action="{% url 'forum:vote_topic' topic.id %}"
+                                class="ajax-vote-form">
                             {% csrf_token %}
+
                             <button type="submit" name="value" value="1"
                                     class="vote-btn like-btn" title="رأی مثبت">▲</button>
+
                             <button type="submit" name="value" value="-1"
                                     class="vote-btn dislike-btn" title="رأی منفی">▼</button>
                         </form>
@@ -56,9 +68,21 @@
         </div>
 
         <div class="forum-card-footer">
-            <span>نویسنده: {{ topic.author.full_name|default:topic.author.phone }}</span>
-            <span>دسته‌بندی: {{ topic.category.name }}</span>
-            <span>{{ topic.created_at|date:"Y/m/d H:i" }}</span>
+            <span>دسته‌بندی: {{ topic.category.name }}</span> |
+            <span>نویسنده: {{ topic.author.full_name|default:topic.author.phone }}</span> |
+            <span>تاریخ: {{ topic.created_at|jformat:"%Y/%m/%d" }}</span> |
+            <span>ساعت: {{ topic.created_at|jformat:"%H:%M" }}</span> |
+        
+        <span>
+                        وضعیت:
+                        {% if topic.is_solved %}
+                            <span class="badge bg-success">حل‌شده</span>
+                        {% elif topic.is_closed %}
+                            <span class="badge bg-secondary">بسته‌شده</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">در حال بررسی</span> 
+                        {% endif %}
+        </span>
         </div>
     </div>
 
@@ -73,17 +97,17 @@
 
                     <div class="post-main">
 
-                        <!-- ابتدا کد -->
+                        <!-- کد پاسخ -->
                         {% if post.code %}
                             <div class="python-code mt-3">
-                                <pre><code class="language-python">{{ post.code }}</code></pre>
+                                <pre class="line-numbers"><code class="language-python nohighlight">{{ post.code }}</code></pre>
                                 <button type="button" class="copy-code btn btn-sm btn-outline-secondary">
                                     کپی کد
                                 </button>
                             </div>
                         {% endif %}
 
-                        <!-- سپس توضیحات یا پاسخ متنی -->
+                        <!-- متن پاسخ -->
                         {% if post.content %}
                             <div class="post-content mt-3">
                                 {{ post.content|linebreaks }}
@@ -96,8 +120,8 @@
 
                         {% if user.is_authenticated and user.id == topic.author_id and not topic.is_solved and not topic.is_closed %}
                             <form method="post"
-                                  action="{% url 'forum:accept_post' post.id %}"
-                                  class="mt-3">
+                                    action="{% url 'forum:accept_post' post.id %}"
+                                    class="mt-3">
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-sm btn-outline-success">
                                     پذیرفتن این پاسخ
@@ -107,14 +131,21 @@
 
                     </div>
 
+                    <!-- رأی پاسخ -->
                     <div class="vote-panel">
-                        <div class="vote-score">{{ post.score|stringformat:"+d" }}</div>
+                        <div class="vote-score" data-vote-score>
+                            {{ post.score|stringformat:"+d" }}
+                        </div>
 
                         {% if user.is_authenticated and user.id != post.author_id and not topic.is_closed %}
-                            <form method="post" action="{% url 'forum:vote_post' post.id %}">
+                            <form method="post"
+                                    action="{% url 'forum:vote_post' post.id %}"
+                                    class="ajax-vote-form">
                                 {% csrf_token %}
+
                                 <button type="submit" name="value" value="1"
                                         class="vote-btn like-btn" title="رأی مثبت">▲</button>
+
                                 <button type="submit" name="value" value="-1"
                                         class="vote-btn dislike-btn" title="رأی منفی">▼</button>
                             </form>
@@ -144,46 +175,32 @@
 
                 <h5>ارسال پاسخ جدید</h5>
 
-                <div class="reply-type-selector mb-3">
-                    <button type="button" class="btn btn-outline-primary active"
-                            data-reply-type="text">
-                        پاسخ متنی
-                    </button>
-
-                    <button type="button" class="btn btn-outline-primary"
-                            data-reply-type="code">
-                        ارسال کد
-                    </button>
-                </div>
-
                 <form method="post" action="{% url 'forum:create_post' topic.slug %}">
                     {% csrf_token %}
-                    {{ reply_form.reply_type }}
 
-                    <!-- پاسخ متنی -->
-                    <div id="text-reply">
-                        <label for="{{ reply_form.content.id_for_label }}">متن پاسخ</label>
+                    {% if reply_form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ reply_form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="{{ reply_form.code.id_for_label }}">کد پایتون</label>
+                        {{ reply_form.code }}
+                        {% for error in reply_form.code.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ reply_form.content.id_for_label }}">توضیحات (اختیاری)</label>
                         {{ reply_form.content }}
+                        {% for error in reply_form.content.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
                     </div>
 
-                    <!-- ارسال کد همراه توضیحات اختیاری -->
-                    <div id="code-reply" class="d-none">
-
-                        <div class="mb-3">
-                            <label for="{{ reply_form.code.id_for_label }}">کد پایتون</label>
-                            {{ reply_form.code }}
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="{{ reply_form.content.id_for_label }}">
-                                توضیحات کد (اختیاری)
-                            </label>
-                            {{ reply_form.content }}
-                        </div>
-
-                    </div>
-
-                    <button type="submit" class="btn btn-primary mt-3">
+                    <button type="submit" class="btn btn-primary">
                         ارسال پاسخ
                     </button>
                 </form>
@@ -200,4 +217,41 @@
     {% endif %}
 
 </div>
+
+<!-- Prism -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+
+<script>
+Prism.languages.insertBefore("python", "operator", {
+    "call": /\b[A-Za-z_]\w*(?=\s*\()/
+});
+
+var CTRL = /^(?:if|elif|else|for|while|return|import|from|try|except|finally|with|as|raise|yield|pass|break|continue|assert|await|match|case)$/;
+
+Prism.hooks.add("wrap", function (env) {
+    if (env.type === "keyword") {
+        if (env.content === "print" || env.content === "exec") {
+            env.classes.push("fn-kw");
+        } else if (CTRL.test(env.content)) {
+            env.classes.push("kw-ctrl");
+        }
+    } else if (env.type === "call" && /^[A-Z]/.test(env.content)) {
+        env.classes.push("class-call");
+    }
+});
+</script>
+
+<script>
+document.querySelectorAll(".code-input").forEach(function (el) {
+    el.addEventListener("keydown", function (e) {
+        if (e.key === "Tab") {
+            e.preventDefault();
+            el.setRangeText("    ", el.selectionStart, el.selectionEnd, "end");
+        }
+    });
+});
+</script>
+
 {% endblock %}

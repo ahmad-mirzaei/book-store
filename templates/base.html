@@ -14,7 +14,6 @@
 
     {% if request.resolver_match.namespace == 'forum' %}
         <link rel="stylesheet" href="{% static 'forum/css/forum.css' %}">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
     {% endif %}
 </head>
 
@@ -24,7 +23,7 @@
     <div class="container">
 
         <a class="navbar-brand d-flex align-items-center gap-2"
-           href="{% url 'home' %}">
+            href="{% url 'home' %}">
 
             <img
                 src="{% static 'images/python-logo.png' %}"
@@ -63,7 +62,7 @@
 
                 <li class="nav-item">
                     <a class="nav-link d-flex align-items-center gap-2"
-                       href="{% url 'cart_detail' %}">
+                        href="{% url 'cart_detail' %}">
                         سبد خرید
                         <span class="cart-count">{{ cart_count }}</span>
                     </a>
@@ -109,7 +108,7 @@
         {% if messages %}
             {% for message in messages %}
                 <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} alert-dismissible fade show"
-                     role="alert">
+                        role="alert">
 
                     {{ message }}
 
@@ -132,7 +131,16 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 {% if request.resolver_match.namespace == 'forum' %}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    {# highlight.js حذف شد و Prism در topic_detail.html جایگزین آن است. #}
+    {# این شیء خالی فقط برای این است که اگر forum.js به hljs اشاره کند، خطا ندهد. #}
+    <script>
+        window.hljs = {
+            highlightAll: function () {},
+            highlightElement: function () {},
+            highlightBlock: function () {},
+            configure: function () {}
+        };
+    </script>
     <script src="{% static 'forum/js/forum.js' %}"></script>
 {% endif %}
 
@@ -147,9 +155,9 @@
 
             <div class="enamad-container">
                 <a href="#"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   title="استعلام نماد اعتماد الکترونیکی">
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="استعلام نماد اعتماد الکترونیکی">
 
                     <img
                         src="{% static 'images/enamad-logo.png' %}"

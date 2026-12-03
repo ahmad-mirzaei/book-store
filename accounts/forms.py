@@ -45,6 +45,7 @@ class SetPasswordForm(forms.Form):
         })
     )
 
+
     def clean(self):
         cleaned_data = super().clean()
 
@@ -65,6 +66,15 @@ class SetPasswordForm(forms.Form):
 
         return cleaned_data
 
+    def clean_password1(self):
+        password = self.cleaned_data["password1"]
+
+        if not password.isascii():
+            raise forms.ValidationError(
+            "رمز عبور باید فقط با حروف انگلیسی، اعداد و نمادها نوشته شود."
+            )
+
+        return password
 
 
 
@@ -115,6 +125,16 @@ class LoginForm(forms.Form):
             "class": "form-control",
         })
     )
+
+    def clean_password(self):
+        password = self.cleaned_data["password"]
+
+        if not password.isascii():
+            raise forms.ValidationError(
+                "رمز عبور باید فقط با حروف انگلیسی، اعداد و نمادها نوشته شود."
+            )
+
+        return password
 
     def clean_phone(self):
         phone = self.cleaned_data["phone"].strip()

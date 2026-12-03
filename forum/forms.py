@@ -1,3 +1,4 @@
+import re
 
 from django import forms
 from .models import Topic, Post
@@ -49,72 +50,63 @@ class TopicForm(forms.ModelForm):
 
 
 class PostForm(forms.ModelForm):
-    """فرم ثبت پاسخ متنی یا کد همراه با توضیحات اختیاری"""
+    """فرم ثبت پاسخ: کد پایتون و/یا توضیحات (حداقل یکی)"""
 
-    reply_type = forms.ChoiceField(
-        choices=[
-            ("text", "پاسخ متنی"),
-            ("code", "ارسال کد"),
-        ],
-        widget=forms.HiddenInput(),
-        initial="text",
-    )
+    MAX_CODE_LENGTH = 20000
 
     class Meta:
         model = Post
-        fields = ["content", "code"]
+        fields = ["code", "content"]
 
         labels = {
-            "content": "توضیحات کد (اختیاری)",
             "code": "کد پایتون",
+            "content": "توضیحات (اختیاری)",
         }
 
         widgets = {
+            "code": forms.Textarea(attrs={
+                "class": "form-control code-input",
+                "rows": 10,
+                "dir": "ltr",
+                "wrap": "off",
+                "spellcheck": "false",
+                "autocomplete": "off",
+                "placeholder": "کد پایتون خود را اینجا بنویسید...",
+            }),
             "content": forms.Textarea(attrs={
                 "class": "form-control",
                 "rows": 4,
                 "placeholder": "توضیحات کد را بنویسید (اختیاری)...",
             }),
-            "code": forms.Textarea(attrs={
-                "class": "form-control code-input",
-                "rows": 8,
-                "dir": "ltr",
-                "placeholder": "کد پایتون خود را وارد کنید...",
-            }),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-        self.fields["content"].required = False
         self.fields["code"].required = False
+        self.fields["code"].strip = False  # تورفتگی خط اول حفظ شود
+        self.fields["content"].required = False
+
+    def clean_code(self):
+        code = (self.cleaned_data.get("code") or "").replace("\r\n", "\n")
+        code = re.sub(r"\A(?:[ \t]*\n)+", "", code).rstrip()
+
+        if len(code) > self.MAX_CODE_LENGTH:
+            raise forms.ValidationError(
+                f"کد نباید بیشتر از {self.MAX_CODE_LENGTH} کاراکتر باشد."
+            )
+        return code
 
     def clean(self):
         cleaned_data = super().clean()
-
-        reply_type = cleaned_data.get("reply_type")
+        code = cleaned_data.get("code") or ""
         content = (cleaned_data.get("content") or "").strip()
-        code = (cleaned_data.get("code") or "").strip()
 
-        if reply_type == "text":
-            if not content:
-                self.add_error(
-                    "content",
-                    "لطفاً متن پاسخ را وارد کنید."
-                )
+        if not code.strip() and not content:
+            raise forms.ValidationError(
+                "حداقل یکی از دو بخش کد یا توضیحات را پر کنید."
+            )
 
-            cleaned_data["code"] = ""
-
-        elif reply_type == "code":
-            if not code:
-                self.add_error(
-                    "code",
-                    "لطفاً کد پایتون را وارد کنید."
-                )
-
-            # متن توضیحات اختیاری است و حذف نمی‌شود.
-            cleaned_data["content"] = content
-
+        cleaned_data["content"] = content
         return cleaned_data
 
 
