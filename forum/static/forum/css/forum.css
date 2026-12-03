@@ -1,44 +1,96 @@
-.python-code {
-    position: relative;
-    direction: ltr;
-    text-align: left;
-    background: #f5f5f5;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    margin-top: 12px;
+
+/* =========================
+   باکس سؤال و پاسخ
+========================= */
+
+.forum-card {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    direction: rtl;
     overflow: hidden;
 }
 
-.python-code pre {
+.forum-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: rtl;
+    padding: 18px 22px 10px;
+    gap: 15px;
+}
+
+.forum-card-header h3 {
+    order: 1;
     margin: 0;
-    padding: 18px;
-    overflow-x: auto;
+    font-size: 21px;
+    font-weight: 700;
+    color: #454545;
+    text-align: right;
 }
 
-.python-code code {
-    font-family: Consolas, Monaco, monospace;
-    font-size: 14px;
-    line-height: 1.7;
-    direction: ltr;
-    text-align: left;
+.forum-label {
+    order: 2;
+    background: #45c4bd;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 13px;
+    border-radius: 2px;
+    white-space: nowrap;
 }
 
-.python-code .copy-code {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    z-index: 2;
-    font-size: 12px;
+.forum-card-body {
+    padding: 18px 22px;
+}
+
+.topic-content,
+.post-content {
+    color: #444;
+    font-size: 15px;
+    line-height: 2.2;
+    text-align: right;
+    min-height: 45px;
+}
+
+.topic-content p:last-child,
+.post-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* اطلاعات پایین باکس */
+
+.forum-card-footer {
+    border-top: 1px solid #e1e1e1;
+    margin: 0 22px;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+.forum-section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 16px;
+    text-align: right;
 }
 
 
-/* چیدمان سؤال و پاسخ همراه با بخش رأی در سمت چپ */
+/* =========================
+   چیدمان سؤال و پاسخ
+========================= */
+
 .topic-layout,
 .post-layout {
     display: flex;
     direction: rtl;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
 }
 
 .topic-main,
@@ -47,14 +99,18 @@
     min-width: 0;
 }
 
-/* بخش رأی مثبت و منفی */
+
+/* =========================
+   رأی مثبت و منفی
+========================= */
+
 .vote-panel {
-    width: 52px;
-    flex: 0 0 52px;
+    width: 48px;
+    flex: 0 0 48px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 
 .vote-panel form {
@@ -66,18 +122,19 @@
 }
 
 .vote-score {
-    font-size: 20px;
+    font-size: 17px;
     font-weight: bold;
+    color: #555;
     text-align: center;
     direction: ltr;
 }
 
 .vote-btn {
-    width: 34px;
-    height: 32px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    background: #fff;
+    width: 30px;
+    height: 29px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background: #f7f7f7;
     cursor: pointer;
 }
 
@@ -90,17 +147,110 @@
 }
 
 .vote-btn:hover {
-    background: #f0f0f0;
+    background: #eaeaea;
 }
 
-/* راست‌چین کردن کدهای پایتون */
+
+/* =========================
+   نمایش کد پایتون
+========================= */
+
+/* باکس کد پایتون مشابه نمونه */
 .python-code {
+    position: relative;
+    direction: ltr;
+    text-align: left;
+    background: #f8f9fc;
+    border: 1px solid #d9dce5;
+    border-radius: 0;
+    margin-top: 12px;
+    overflow: auto;
+}
+
+.python-code pre {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    display: flex;
+    direction: ltr;
+    text-align: left;
+}
+
+.python-code code {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+}
+
+.python-code .line-numbers {
+    flex: 0 0 32px;
+    padding: 8px 5px;
+    background: #f0f0f0;
+    border-right: 1px solid #ddd;
+    color: #aaa;
+    text-align: right;
+    font: 14px/1.55 Consolas, Monaco, monospace;
+    user-select: none;
+}
+
+.python-code .copy-code {
+    display: block;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    font-size: 12px;
+}
+/* =========================
+   فرم ارسال پاسخ
+========================= */
+
+.reply-type-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.reply-field textarea {
+    width: 100%;
+    min-height: 130px;
     direction: rtl;
     text-align: right;
 }
 
-.python-code pre,
-.python-code code {
-    direction: rtl;
-    text-align: right;
+
+/* =========================
+   نمایش موبایل
+========================= */
+
+@media (max-width: 576px) {
+    .forum-card-header,
+    .forum-card-body {
+        padding: 14px;
+    }
+
+    .forum-card-header h3 {
+        font-size: 17px;
+    }
+
+    .forum-card-footer {
+        margin: 0 14px;
+        gap: 8px 14px;
+    }
+
+    .topic-layout,
+    .post-layout {
+        gap: 8px;
+    }
+
+    .vote-panel {
+        width: 38px;
+        flex-basis: 38px;
+    }
 }

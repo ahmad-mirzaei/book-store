@@ -40,17 +40,16 @@ class TopicForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
         self.fields["category"].queryset = (
             self.fields["category"].queryset.filter(is_active=True)
         )
 
     def clean_code(self):
-        return self.cleaned_data.get("code", "").strip()
+        return (self.cleaned_data.get("code") or "").strip()
 
 
 class PostForm(forms.ModelForm):
-    """فرم ثبت پاسخ متنی یا کد پایتون"""
+    """فرم ثبت پاسخ متنی یا کد همراه با توضیحات اختیاری"""
 
     reply_type = forms.ChoiceField(
         choices=[
@@ -66,7 +65,7 @@ class PostForm(forms.ModelForm):
         fields = ["content", "code"]
 
         labels = {
-            "content": "متن پاسخ",
+            "content": "توضیحات کد (اختیاری)",
             "code": "کد پایتون",
         }
 
@@ -74,7 +73,7 @@ class PostForm(forms.ModelForm):
             "content": forms.Textarea(attrs={
                 "class": "form-control",
                 "rows": 4,
-                "placeholder": "پاسخ خود را بنویسید...",
+                "placeholder": "توضیحات کد را بنویسید (اختیاری)...",
             }),
             "code": forms.Textarea(attrs={
                 "class": "form-control code-input",
@@ -103,6 +102,7 @@ class PostForm(forms.ModelForm):
                     "content",
                     "لطفاً متن پاسخ را وارد کنید."
                 )
+
             cleaned_data["code"] = ""
 
         elif reply_type == "code":
@@ -111,7 +111,9 @@ class PostForm(forms.ModelForm):
                     "code",
                     "لطفاً کد پایتون را وارد کنید."
                 )
-            cleaned_data["content"] = ""
+
+            # متن توضیحات اختیاری است و حذف نمی‌شود.
+            cleaned_data["content"] = content
 
         return cleaned_data
 

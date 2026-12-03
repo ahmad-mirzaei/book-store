@@ -2,24 +2,21 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container mt-4">
+<div class="container mt-4 forum-detail">
 
     <!-- سؤال اصلی -->
-    <div class="card mb-4">
-        <div class="card-body">
+    <div class="forum-card topic-card mb-4">
 
+        <div class="forum-card-header">
+            <span class="forum-label">سؤال</span>
+            <h3>{{ topic.title }}</h3>
+        </div>
+
+        <div class="forum-card-body">
             <div class="topic-layout">
 
                 <div class="topic-main">
-                    <h3>{{ topic.title }}</h3>
-
-                    <p class="text-muted">
-                        دسته‌بندی: {{ topic.category.name }} |
-                        نویسنده: {{ topic.author.full_name|default:topic.author.phone }} |
-                        {{ topic.created_at|date:"Y/m/d H:i" }}
-                    </p>
-
-                    <div class="mt-3">
+                    <div class="topic-content">
                         {{ topic.content|linebreaks }}
                     </div>
 
@@ -33,58 +30,50 @@
                     {% endif %}
 
                     {% if topic.is_solved %}
-                        <span class="badge bg-success">حل‌شده</span>
+                        <span class="badge bg-success mt-2">حل‌شده</span>
                     {% endif %}
 
                     {% if topic.is_closed %}
-                        <span class="badge bg-secondary">بسته‌شده</span>
+                        <span class="badge bg-secondary mt-2">بسته‌شده</span>
                     {% endif %}
                 </div>
 
-                <!-- رأی سؤال -->
                 <div class="vote-panel">
                     <div class="vote-score">{{ topic.score|stringformat:"+d" }}</div>
 
                     {% if user.is_authenticated and user.id != topic.author_id and not topic.is_closed %}
                         <form method="post" action="{% url 'forum:vote_topic' topic.id %}">
                             {% csrf_token %}
-                            {{ reply_form.reply_type }}
                             <button type="submit" name="value" value="1"
-                                    class="vote-btn like-btn" title="لایک">
-                                ▲
-                            </button>
+                                    class="vote-btn like-btn" title="رأی مثبت">▲</button>
                             <button type="submit" name="value" value="-1"
-                                    class="vote-btn dislike-btn" title="دیسلایک">
-                                ▼
-                            </button>
+                                    class="vote-btn dislike-btn" title="رأی منفی">▼</button>
                         </form>
                     {% endif %}
                 </div>
 
             </div>
         </div>
+
+        <div class="forum-card-footer">
+            <span>نویسنده: {{ topic.author.full_name|default:topic.author.phone }}</span>
+            <span>دسته‌بندی: {{ topic.category.name }}</span>
+            <span>{{ topic.created_at|date:"Y/m/d H:i" }}</span>
+        </div>
     </div>
 
     <!-- پاسخ‌ها -->
-    <h4 class="mb-3">پاسخ‌ها</h4>
+    <h4 class="forum-section-title">پاسخ‌ها ({{ posts|length }})</h4>
 
     {% for post in posts %}
-        <div class="card mb-3">
-            <div class="card-body">
+        <div class="forum-card post-card mb-3">
 
+            <div class="forum-card-body">
                 <div class="post-layout">
 
                     <div class="post-main">
 
-                        <p class="text-muted">
-                            {{ post.author.full_name|default:post.author.phone }} |
-                            {{ post.created_at|date:"Y/m/d H:i" }}
-                        </p>
-
-                        <div>
-                            {{ post.content|linebreaks }}
-                        </div>
-
+                        <!-- ابتدا کد -->
                         {% if post.code %}
                             <div class="python-code mt-3">
                                 <pre><code class="language-python">{{ post.code }}</code></pre>
@@ -94,14 +83,21 @@
                             </div>
                         {% endif %}
 
+                        <!-- سپس توضیحات یا پاسخ متنی -->
+                        {% if post.content %}
+                            <div class="post-content mt-3">
+                                {{ post.content|linebreaks }}
+                            </div>
+                        {% endif %}
+
                         {% if post.is_accepted %}
-                            <span class="badge bg-success">پاسخ پذیرفته‌شده</span>
+                            <span class="badge bg-success mt-2">پاسخ پذیرفته‌شده</span>
                         {% endif %}
 
                         {% if user.is_authenticated and user.id == topic.author_id and not topic.is_solved and not topic.is_closed %}
                             <form method="post"
-                                    action="{% url 'forum:accept_post' post.id %}"
-                                    class="mt-2">
+                                  action="{% url 'forum:accept_post' post.id %}"
+                                  class="mt-3">
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-sm btn-outline-success">
                                     پذیرفتن این پاسخ
@@ -111,7 +107,6 @@
 
                     </div>
 
-                    <!-- رأی پاسخ -->
                     <div class="vote-panel">
                         <div class="vote-score">{{ post.score|stringformat:"+d" }}</div>
 
@@ -119,19 +114,21 @@
                             <form method="post" action="{% url 'forum:vote_post' post.id %}">
                                 {% csrf_token %}
                                 <button type="submit" name="value" value="1"
-                                        class="vote-btn like-btn" title="لایک">
-                                    ▲
-                                </button>
+                                        class="vote-btn like-btn" title="رأی مثبت">▲</button>
                                 <button type="submit" name="value" value="-1"
-                                        class="vote-btn dislike-btn" title="دیسلایک">
-                                    ▼
-                                </button>
+                                        class="vote-btn dislike-btn" title="رأی منفی">▼</button>
                             </form>
                         {% endif %}
                     </div>
 
                 </div>
             </div>
+
+            <div class="forum-card-footer">
+                <span>نویسنده: {{ post.author.full_name|default:post.author.phone }}</span>
+                <span>{{ post.created_at|date:"Y/m/d H:i" }}</span>
+            </div>
+
         </div>
 
     {% empty %}
@@ -140,10 +137,10 @@
         </div>
     {% endfor %}
 
-    <!-- فرم پاسخ جدید -->
+    <!-- فرم پاسخ -->
     {% if user.is_authenticated and not topic.is_closed %}
-        <div class="card mt-4">
-            <div class="card-body">
+        <div class="forum-card mt-4">
+            <div class="forum-card-body">
 
                 <h5>ارسال پاسخ جدید</h5>
 
@@ -159,20 +156,31 @@
                     </button>
                 </div>
 
-                <form method="post"
-                        action="{% url 'forum:create_post' topic.slug %}">
+                <form method="post" action="{% url 'forum:create_post' topic.slug %}">
                     {% csrf_token %}
+                    {{ reply_form.reply_type }}
 
-                    <div class="reply-field" id="text-reply">
-                        <label class="form-label">متن پاسخ</label>
+                    <!-- پاسخ متنی -->
+                    <div id="text-reply">
+                        <label for="{{ reply_form.content.id_for_label }}">متن پاسخ</label>
                         {{ reply_form.content }}
-                        {{ reply_form.content.errors }}
                     </div>
 
-                    <div class="reply-field d-none" id="code-reply">
-                        <label class="form-label">کد پایتون</label>
-                        {{ reply_form.code }}
-                        {{ reply_form.code.errors }}
+                    <!-- ارسال کد همراه توضیحات اختیاری -->
+                    <div id="code-reply" class="d-none">
+
+                        <div class="mb-3">
+                            <label for="{{ reply_form.code.id_for_label }}">کد پایتون</label>
+                            {{ reply_form.code }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ reply_form.content.id_for_label }}">
+                                توضیحات کد (اختیاری)
+                            </label>
+                            {{ reply_form.content }}
+                        </div>
+
                     </div>
 
                     <button type="submit" class="btn btn-primary mt-3">
@@ -192,6 +200,4 @@
     {% endif %}
 
 </div>
-
-
 {% endblock %}
