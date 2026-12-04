@@ -1238,3 +1238,109 @@ body:has(.topic-create-page) main {
         gap: 8px;
     }
 }
+
+
+.forum-author-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.forum-author-avatar {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    display: block;
+}
+
+.forum-avatar-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+
+/* هم‌ترازی اطلاعات سؤال */
+.detail-topic-author {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    direction: rtl;
+}
+
+.detail-topic-meta {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px;
+    direction: rtl;
+}
+
+.detail-topic-meta span {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+
+
+/* خوانایی اطلاعات نویسنده پاسخ */
+.detail-post-footer .forum-author-info span,
+.detail-post-footer .detail-topic-meta span {
+    color: var(--text);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.detail-post-footer .forum-author-avatar {
+    opacity: 1;
+}
+
+
+/* اطلاعات نویسنده در صفحه اول انجمن */
+.topic-list-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    flex-direction: row;
+    direction: rtl;
+    gap: 20px;
+}
+
+.topic-list-meta .forum-author-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topic-list-meta .forum-author-info span,
+.topic-list-meta-details span {
+    color: var(--text);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.topic-list-meta-details {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    direction: rtl;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.topic-list-meta-details span {
+    white-space: nowrap;
+}

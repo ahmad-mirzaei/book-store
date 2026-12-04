@@ -78,23 +78,41 @@
                         {{ topic.content|truncatewords:30 }}
                     </p>
 
+                    <!-- اطلاعات نویسنده، تاریخ و ساعت -->
                     <div class="topic-list-meta">
-                        <span>
-                            نویسنده:
-                            {{ topic.author.full_name|default:topic.author.phone }}
-                        </span>
 
-                        <span>
-                            {{ topic.created_at|jformat:"%Y/%m/%d" }}
-                        </span>
+                        <div class="forum-author-info">
+                            {% if topic.author.profile_image %}
+                                <img
+                                    src="{{ topic.author.profile_image.url }}"
+                                    alt="تصویر نویسنده"
+                                    class="forum-author-avatar"
+                                >
+                            {% else %}
+                                <div class="forum-author-avatar forum-avatar-default">
+                                    {{ topic.author.full_name|default:topic.author.phone|slice:":1" }}
+                                </div>
+                            {% endif %}
 
-                        <span>
-                            {{ topic.created_at|jformat:"%H:%M" }}
-                        </span>
+                            <span>
+                                {{ topic.author.full_name|default:topic.author.phone }}
+                            </span>
+                        </div>
+
+                        <div class="topic-list-meta-details">
+                            <span>
+                                {{ topic.created_at|jformat:"%Y/%m/%d" }}
+                            </span>
+
+                            <span>
+                                {{ topic.created_at|jformat:"%H:%M" }}
+                            </span>
+                        </div>
+
                     </div>
 
                     <a href="{% url 'forum:topic_detail' topic.slug %}"
-                        class="topic-read-more">
+                       class="topic-read-more">
                         مشاهده گفتگو
                         <span>←</span>
                     </a>
@@ -124,7 +142,7 @@
                 {% if page_obj.has_previous %}
                     <li class="page-item">
                         <a class="page-link"
-                            href="?page={{ page_obj.previous_page_number }}">
+                           href="?page={{ page_obj.previous_page_number }}">
                             قبلی
                         </a>
                     </li>
@@ -139,7 +157,7 @@
                 {% if page_obj.has_next %}
                     <li class="page-item">
                         <a class="page-link"
-                            href="?page={{ page_obj.next_page_number }}">
+                           href="?page={{ page_obj.next_page_number }}">
                             بعدی
                         </a>
                     </li>

@@ -34,14 +34,33 @@
 
             <h1>{{ topic.title }}</h1>
 
+            <!-- اطلاعات نویسنده و سؤال -->
             <div class="detail-topic-author">
-                <span>
-                    نویسنده:
-                    {{ topic.author.full_name|default:topic.author.phone }}
-                </span>
-                <span>{{ topic.created_at|jformat:"%Y/%m/%d" }}</span>
-                <span>{{ topic.created_at|jformat:"%H:%M" }}</span>
-                <span>{{ topic.category.name }}</span>
+
+                <div class="forum-author-info">
+                    {% if topic.author.profile_image %}
+                        <img
+                            src="{{ topic.author.profile_image.url }}"
+                            alt="تصویر نویسنده"
+                            class="forum-author-avatar"
+                        >
+                    {% else %}
+                        <div class="forum-author-avatar forum-avatar-default">
+                            {{ topic.author.full_name|default:topic.author.phone|slice:":1" }}
+                        </div>
+                    {% endif %}
+
+                    <span>
+                        {{ topic.author.full_name|default:topic.author.phone }}
+                    </span>
+                </div>
+
+                <div class="detail-topic-meta">
+                    <span>{{ topic.category.name }}</span>
+                    <span>{{ topic.created_at|jformat:"%Y/%m/%d" }}</span>
+                    <span>{{ topic.created_at|jformat:"%H:%M" }}</span>
+                </div>
+
             </div>
         </div>
 
@@ -110,7 +129,7 @@
                 {% if post.is_accepted %}
                     <div class="accepted-post-banner">
                         <span>✓</span>
-                        پاسخ پذیرفته‌شده
+                        این پاسخ پذیرفته‌ شده
                     </div>
                 {% endif %}
 
@@ -136,8 +155,8 @@
 
                             {% if user.is_authenticated and user.id == topic.author_id and not topic.is_solved and not topic.is_closed and not post.is_accepted %}
                                 <form method="post"
-                                      action="{% url 'forum:accept_post' post.id %}"
-                                      class="mt-4">
+                                        action="{% url 'forum:accept_post' post.id %}"
+                                        class="mt-4">
                                     {% csrf_token %}
                                     <button type="submit" class="btn accept-answer-btn">
                                         ✓ پذیرفتن این پاسخ
@@ -155,8 +174,8 @@
 
                             {% if user.is_authenticated and user.id != post.author_id and not topic.is_closed %}
                                 <form method="post"
-                                      action="{% url 'forum:vote_post' post.id %}"
-                                      class="ajax-vote-form">
+                                        action="{% url 'forum:vote_post' post.id %}"
+                                        class="ajax-vote-form">
                                     {% csrf_token %}
 
                                     <button type="submit" name="value" value="1"
@@ -173,13 +192,34 @@
                 </div>
 
                 <div class="forum-card-footer detail-post-footer">
-                    <span>
-                        نویسنده:
-                        {{ post.author.full_name|default:post.author.phone }}
-                    </span>
-                    <span>
-                        {{ post.created_at|date:"Y/m/d H:i" }}
-                    </span>
+
+                    <div class="detail-topic-author">
+
+                        <div class="forum-author-info">
+                            {% if post.author.profile_image %}
+                                <img
+                                    src="{{ post.author.profile_image.url }}"
+                                    alt="تصویر نویسنده"
+                                    class="forum-author-avatar"
+                                >
+                            {% else %}
+                                <div class="forum-author-avatar forum-avatar-default">
+                                    {{ post.author.full_name|default:post.author.phone|slice:":1" }}
+                                </div>
+                            {% endif %}
+
+                            <span>
+                                {{ post.author.full_name|default:post.author.phone }}
+                            </span>
+                        </div>
+
+                        <div class="detail-topic-meta">
+                            <span>{{ post.created_at|jformat:"%Y/%m/%d" }}</span>
+                            <span>{{ post.created_at|jformat:"%H:%M" }}</span>
+                        </div>
+
+                    </div>
+
                 </div>
 
             </article>
