@@ -1,0 +1,164 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}درباره ما و تماس با ما | پایتون، فراتر از کد{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about_contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="about-contact-page">
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <span class="about-label">ABOUT OUR COMMUNITY</span>
+            <h1>درباره ما و تماس با ما</h1>
+            <p>
+                اینجا فضایی برای یادگیری، پرسیدن، پاسخ دادن
+                و رشد در دنیای برنامه‌نویسی است.
+            </p>
+        </div>
+    </section>
+
+    <section class="container about-main">
+
+        <!-- About -->
+        <div class="about-section">
+            <span class="about-section-label">WHO WE ARE</span>
+            <h2>ما چه کاری انجام می‌دهیم؟</h2>
+            <p>
+                «پایتون، فراتر از کد» با هدف ایجاد فضایی برای
+                یادگیری و تبادل تجربه در دنیای برنامه‌نویسی شکل گرفته است.
+                ما باور داریم یادگیری فقط با خواندن آموزش‌ها اتفاق نمی‌افتد؛
+                پرسیدن، تجربه کردن و کمک به دیگران نیز بخش مهمی از این مسیر است.
+            </p>
+        </div>
+
+        <!-- Services -->
+        <div class="about-services">
+
+            <div class="about-service-card">
+                <div class="about-service-icon">⌨</div>
+                <h3>انجمن برنامه‌نویسی</h3>
+                <p>
+                    پرسش و پاسخ، اشتراک تجربه و کمک به حل مسائل برنامه‌نویسی.
+                </p>
+            </div>
+
+            <div class="about-service-card">
+                <div class="about-service-icon">📚</div>
+                <h3>کتاب‌های آموزشی</h3>
+                <p>
+                    دسترسی به کتاب‌هایی برای تقویت دانش و مهارت برنامه‌نویسی.
+                </p>
+            </div>
+
+            <div class="about-service-card">
+                <div class="about-service-icon">🌱</div>
+                <h3>یادگیری مستمر</h3>
+                <p>
+                    فراهم کردن بستری برای پیشرفت و یادگیری در کنار یکدیگر.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-section">
+
+            <div class="contact-intro">
+                <span class="about-section-label">GET IN TOUCH</span>
+                <h2>با ما در ارتباط باشید</h2>
+                <p>
+                    پیشنهاد، انتقاد یا سؤالی دارید؟
+                    پیام خود را برای ما ارسال کنید.
+                    نظرات شما به بهتر شدن این مجموعه کمک می‌کند.
+                </p>
+
+                <div class="contact-info">
+
+                    <div class="contact-info-item">
+                        <span>✉</span>
+                        <div>
+                            <strong>ارسال پیام</strong>
+                            <p>از طریق فرم روبه‌رو با ما در ارتباط باشید.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <span>⌨</span>
+                        <div>
+                            <strong>انجمن برنامه‌نویسی</strong>
+                            <p>برای پرسش‌های برنامه‌نویسی از انجمن استفاده کنید.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form method="post" class="contact-form" novalidate>
+                {% csrf_token %}
+
+                <div class="contact-form-field">
+                    <label for="{{ form.name.id_for_label }}">
+                        نام و نام خانوادگی
+                    </label>
+                    {{ form.name }}
+
+                    {% for error in form.name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="contact-form-field">
+                    <label for="{{ form.email.id_for_label }}">
+                        آدرس ایمیل
+                    </label>
+                    {{ form.email }}
+
+                    {% for error in form.email.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="contact-form-field">
+                    <label for="{{ form.subject.id_for_label }}">
+                        موضوع پیام
+                    </label>
+                    {{ form.subject }}
+
+                    {% for error in form.subject.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="contact-form-field">
+                    <label for="{{ form.message.id_for_label }}">
+                        متن پیام
+                    </label>
+                    {{ form.message }}
+
+                    {% for error in form.message.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    ارسال پیام
+                    <span>←</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

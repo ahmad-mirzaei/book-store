@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'books.apps.BooksConfig',
     'orders.apps.OrdersConfig',
     'forum.apps.ForumConfig',
+    'contact.apps.ContactConfig',
     'payments',
     'accounts',
     'config.project_apps.PersianAxesConfig',

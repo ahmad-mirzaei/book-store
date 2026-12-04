@@ -117,3 +117,4 @@ class BookRating(models.Model):
 
     def __str__(self):
         return f"{self.user} - {self.book.title}: {self.rating}"
+
