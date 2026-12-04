@@ -389,7 +389,7 @@ def lockout_view(request, credentials=None, *args, **kwargs):
 @login_required
 def edit_profile(request):
     if request.method == "POST":
-        form = ProfileForm(request.POST, instance=request.user)
+        form = ProfileForm(request.POST, request.FILES, instance=request.user)
 
         if form.is_valid():
             form.save()

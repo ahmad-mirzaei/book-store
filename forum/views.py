@@ -80,7 +80,11 @@ def topic_detail(request, slug, reply_form=None):
         is_approved=True
     ).select_related(
         "author"
-    ).order_by("created_at")
+    ).order_by(
+        "-is_accepted",
+        "-score",
+        "created_at"
+    )
 
     paginator = Paginator(posts, 10)
     posts_page = paginator.get_page(request.GET.get("posts_page"))

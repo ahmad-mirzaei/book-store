@@ -1,7 +1,10 @@
-from django.db import models
-from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
 
-# Create your models here.
+from django.db import models
+from django.contrib.auth.models import (
+    AbstractBaseUser,
+    PermissionsMixin,
+    BaseUserManager,
+)
 
 
 class UserManager(BaseUserManager):
@@ -30,8 +33,8 @@ class UserManager(BaseUserManager):
         return self.create_user(phone, password, **extra_fields)
 
 
-
 class User(AbstractBaseUser, PermissionsMixin):
+
     phone = models.CharField(
         max_length=11,
         unique=True,
@@ -42,6 +45,13 @@ class User(AbstractBaseUser, PermissionsMixin):
         max_length=150,
         blank=True,
         verbose_name="نام و نام خانوادگی"
+    )
+
+    profile_image = models.ImageField(
+        upload_to="profile_images/",
+        blank=True,
+        null=True,
+        verbose_name="تصویر پروفایل"
     )
 
     province = models.CharField(
@@ -74,13 +84,14 @@ class User(AbstractBaseUser, PermissionsMixin):
     objects = UserManager()
 
     USERNAME_FIELD = "phone"
-
-    def __str__(self):
-        return self.phone
+    REQUIRED_FIELDS = []
 
     class Meta:
         verbose_name = "کاربر"
         verbose_name_plural = "کاربران"
+
+    def __str__(self):
+        return self.phone
 
 
 class OTPCode(models.Model):
@@ -90,8 +101,8 @@ class OTPCode(models.Model):
     )
 
     code = models.CharField(
-    max_length=128,
-    verbose_name="کد تأیید"
+        max_length=128,
+        verbose_name="کد تأیید"
     )
 
     created_at = models.DateTimeField(
@@ -135,4 +146,3 @@ class OTPRequestLock(models.Model):
     class Meta:
         verbose_name = "قفل درخواست OTP"
         verbose_name_plural = "قفل‌های درخواست OTP"
-

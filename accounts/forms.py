@@ -2,7 +2,9 @@ from django import forms
 import re
 from django.contrib.auth.password_validation import validate_password
 from .models import User
-
+from io import BytesIO
+from PIL import Image
+from django.core.files.base import ContentFile
 
 
 class PhoneForm(forms.Form):
@@ -152,6 +154,7 @@ class ProfileForm(forms.ModelForm):
         model = User
         fields = [
             "full_name",
+            "profile_image",
             "province",
             "city",
             "address",
@@ -199,3 +202,53 @@ class ProfileForm(forms.ModelForm):
             raise forms.ValidationError("کد پستی باید ۱۰ رقم انگلیسی باشد.")
 
         return postal_code
+    
+    
+    
+    def clean_profile_image(self):
+        image = self.cleaned_data.get("profile_image")
+
+        # اگر فایل جدیدی آپلود نشده، تصویر قبلی را دست‌نخورده نگه دار
+        uploaded_image = self.files.get("profile_image")
+        if not uploaded_image:
+            return image
+
+        if uploaded_image.size > 2 * 1024 * 1024:
+            raise forms.ValidationError(
+                "حجم تصویر نباید بیشتر از ۲ مگابایت باشد."
+            )
+
+        try:
+            img = Image.open(uploaded_image)
+            img.verify()
+
+            uploaded_image.seek(0)
+            img = Image.open(uploaded_image)
+
+            if img.width > 5000 or img.height > 5000:
+                raise forms.ValidationError(
+                    "ابعاد تصویر بیش از حد مجاز است."
+                )
+
+            img = img.convert("RGB")
+            img.thumbnail((500, 500))
+
+            output = BytesIO()
+            img.save(output, format="JPEG", quality=75, optimize=True)
+
+            compressed_image = ContentFile(
+                output.getvalue(),
+                name="profile.jpg"
+            )
+
+            return compressed_image
+
+        except forms.ValidationError:
+            raise
+        except Exception:
+            raise forms.ValidationError(
+                "فایل انتخاب‌شده یک تصویر معتبر نیست."
+            )
+
+
+        return image

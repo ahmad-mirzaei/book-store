@@ -80,7 +80,7 @@
                 </div>
             </div>
 
-            <div class="row g-4 justify-content-center">
+            <div class="row g-5 justify-content-center" style="--bs-gutter-x: 5.5rem; --bs-gutter-y: 3rem;">
 
                 {% for book in books %}
 
@@ -91,7 +91,7 @@
                             <div class="home-book-image">
                                 {% if book.cover %}
                                     <img src="{{ book.cover.url }}"
-                                         alt="{{ book.title }}">
+                                        alt="{{ book.title }}">
                                 {% else %}
                                     <div class="home-no-book-image">
                                         تصویری موجود نیست

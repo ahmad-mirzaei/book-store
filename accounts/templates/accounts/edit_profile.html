@@ -4,6 +4,7 @@
 {% block title %}پروفایل کاربری{% endblock %}
 
 {% block content %}
+
 <div class="container py-5 profile-page">
 
     <div class="profile-page-header mb-4">
@@ -19,7 +20,14 @@
             <div class="profile-side-card">
 
                 <div class="profile-avatar">
-                    {{ request.user.full_name|default:request.user.phone|slice:":1" }}
+                    {% if request.user.profile_image %}
+                        <img
+                            src="{{ request.user.profile_image.url }}"
+                            alt="تصویر پروفایل"
+                        >
+                    {% else %}
+                        {{ request.user.full_name|default:request.user.phone|slice:":1" }}
+                    {% endif %}
                 </div>
 
                 <h4>
@@ -70,10 +78,12 @@
                         readonly
                     >
 
-                    <small>شماره موبایل به عنوان شناسه ورود استفاده می‌شود و قابل تغییر نیست.</small>
+                    <small>
+                        شماره موبایل به عنوان شناسه ورود استفاده می‌شود و قابل تغییر نیست.
+                    </small>
                 </div>
 
-                <form method="post">
+                <form method="post" enctype="multipart/form-data">
                     {% csrf_token %}
 
                     {% if form.non_field_errors %}
@@ -129,4 +139,5 @@
     </div>
 
 </div>
+
 {% endblock %}

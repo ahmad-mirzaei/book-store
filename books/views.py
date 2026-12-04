@@ -2,7 +2,6 @@ from django.shortcuts import render
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q, Avg, Count
 from django.contrib.auth.decorators import login_required
-from django.views.decorators.http import require_http_methods
 from django.views.decorators.http import require_POST
 from django.contrib import messages
 from .models import BookReview
@@ -11,7 +10,6 @@ from .models import Book, Category, BookReview, BookRating
 from django.http import JsonResponse
 from django.db import IntegrityError, transaction
 from .forms import BookReviewForm
-from contact.forms import ContactMessageForm
 
 
 
@@ -165,36 +163,3 @@ def add_book_rating(request, pk):
         "message": "امتیاز شما ثبت شد."
     })
 
-
-
-
-
-@require_http_methods(["GET", "POST"])
-def about_contact(request):
-
-    if request.method == "POST":
-        form = ContactMessageForm(request.POST)
-
-        if form.is_valid():
-            form.save()
-
-            messages.success(
-                request,
-                "پیام شما با موفقیت ارسال شد. از ارتباط شما سپاسگزاریم."
-            )
-
-            return redirect("about_contact")
-
-        messages.error(
-            request,
-            "لطفاً اطلاعات فرم را بررسی و دوباره ارسال کنید."
-        )
-
-    else:
-        form = ContactMessageForm()
-
-    return render(
-        request,
-        "books/about_contact.html",
-        {"form": form}
-    )
