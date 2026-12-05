@@ -4,7 +4,6 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
-from django.db.models import Q, Count, F
 from django.http import Http404
 from django.shortcuts import render, redirect, get_object_or_404
 from django.utils.text import slugify
@@ -13,9 +12,22 @@ from django.http import JsonResponse
 from .forms import TopicForm, PostForm, VoteForm, TopicSearchForm
 from .models import Topic, Post, Vote, Notification
 
+from django.db.models import (
+    Count, Sum, Value, IntegerField,
+    OuterRef, Subquery, Q, F,
+    ExpressionWrapper,
+)
+from django.db.models.functions import Coalesce
+from django.contrib.auth import get_user_model
+from accounts.models import User
+
+User = get_user_model()
+
+
+
 
 def topic_list(request):
-    """نمایش فهرست موضوعات تأییدشده انجمن"""
+    """نمایش فهرست موضوعات، ۱۰ کاربر برتر و آمار انجمن"""
 
     topics = Topic.objects.filter(
         is_approved=True
@@ -26,9 +38,117 @@ def topic_list(request):
     paginator = Paginator(topics, 10)
     page_obj = paginator.get_page(request.GET.get("page"))
 
+    # امتیاز طرح سؤال
+    topic_points = Topic.objects.filter(
+        author=OuterRef("pk"),
+        is_approved=True,
+    ).order_by().values("author").annotate(
+        total=Count("id")
+    ).values("total")
+
+    # امتیاز پاسخ دادن
+    post_points = Post.objects.filter(
+        author=OuterRef("pk"),
+        is_approved=True,
+    ).order_by().values("author").annotate(
+        total=Count("id")
+    ).values("total")
+
+    # امتیاز پاسخ پذیرفته‌شده
+    accepted_points = Post.objects.filter(
+        author=OuterRef("pk"),
+        is_approved=True,
+        is_accepted=True,
+    ).order_by().values("author").annotate(
+        total=Count("id")
+    ).values("total")
+
+    # امتیاز رأی‌های دریافتی برای سؤال‌ها
+    topic_likes = Vote.objects.filter(
+        topic__author=OuterRef("pk"),
+        topic__is_approved=True,
+    ).order_by().values(
+        "topic__author"
+    ).annotate(
+        total=Sum("value")
+    ).values("total")
+
+    # امتیاز رأی‌های دریافتی برای پاسخ‌ها
+    post_likes = Vote.objects.filter(
+        post__author=OuterRef("pk"),
+        post__is_approved=True,
+    ).order_by().values(
+        "post__author"
+    ).annotate(
+        total=Sum("value")
+    ).values("total")
+
+    # جدول ۱۰ کاربر برتر
+    leaderboard = User.objects.annotate(
+        topic_points=Coalesce(
+            Subquery(topic_points),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+        post_points=Coalesce(
+            Subquery(post_points),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+        accepted_points=Coalesce(
+            Subquery(accepted_points),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+        topic_likes=Coalesce(
+            Subquery(topic_likes),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+        post_likes=Coalesce(
+            Subquery(post_likes),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+    ).annotate(
+        total_points=ExpressionWrapper(
+            F("topic_points")
+            + F("post_points") * 2
+            + F("accepted_points") * 3
+            + F("topic_likes")
+            + F("post_likes"),
+            output_field=IntegerField(),
+        )
+    ).filter(
+        total_points__gt=0
+    ).order_by(
+        "-total_points",
+        "id",
+    )[:10]
+
+    # آمار انجمن
+    stats = {
+        "total_topics": Topic.objects.filter(
+            is_approved=True
+        ).count(),
+
+        "total_posts": Post.objects.filter(
+            is_approved=True
+        ).count(),
+
+        "total_accepted_posts": Post.objects.filter(
+            is_approved=True,
+            is_accepted=True,
+        ).count(),
+
+        "total_users": User.objects.count(),
+    }
+
     return render(request, "forum/topic_list.html", {
         "page_obj": page_obj,
         "search_form": TopicSearchForm(),
+        "leaderboard": leaderboard,
+        "stats": stats,
     })
 
 
@@ -62,7 +182,7 @@ def create_topic(request):
 
 
 def topic_detail(request, slug, reply_form=None):
-    """نمایش جزئیات سؤال و پاسخ‌های تأییدشده"""
+    """نمایش جزئیات سؤال، پاسخ‌ها، رتبه‌بندی و آمار انجمن"""
 
     topic = get_object_or_404(
         Topic.objects.select_related("category", "author"),
@@ -89,13 +209,120 @@ def topic_detail(request, slug, reply_form=None):
     paginator = Paginator(posts, 10)
     posts_page = paginator.get_page(request.GET.get("posts_page"))
 
+    # امتیاز طرح سؤال
+    topic_points = Topic.objects.filter(
+        author=OuterRef("pk"),
+        is_approved=True,
+    ).order_by().values("author").annotate(
+        total=Count("id")
+    ).values("total")
+
+    # امتیاز پاسخ دادن
+    post_points = Post.objects.filter(
+        author=OuterRef("pk"),
+        is_approved=True,
+    ).order_by().values("author").annotate(
+        total=Count("id")
+    ).values("total")
+
+    # امتیاز پاسخ پذیرفته‌شده
+    accepted_points = Post.objects.filter(
+        author=OuterRef("pk"),
+        is_approved=True,
+        is_accepted=True,
+    ).order_by().values("author").annotate(
+        total=Count("id")
+    ).values("total")
+
+    # امتیاز رأی‌های دریافتی برای سؤال‌ها
+    topic_likes = Vote.objects.filter(
+        topic__author=OuterRef("pk"),
+        topic__is_approved=True,
+    ).order_by().values(
+        "topic__author"
+    ).annotate(
+        total=Sum("value")
+    ).values("total")
+
+    # امتیاز رأی‌های دریافتی برای پاسخ‌ها
+    post_likes = Vote.objects.filter(
+        post__author=OuterRef("pk"),
+        post__is_approved=True,
+    ).order_by().values(
+        "post__author"
+    ).annotate(
+        total=Sum("value")
+    ).values("total")
+
+    # جدول ۱۰ عضو برتر
+    leaderboard = User.objects.annotate(
+        topic_points=Coalesce(
+            Subquery(topic_points),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+        post_points=Coalesce(
+            Subquery(post_points),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+        accepted_points=Coalesce(
+            Subquery(accepted_points),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+        topic_likes=Coalesce(
+            Subquery(topic_likes),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+        post_likes=Coalesce(
+            Subquery(post_likes),
+            Value(0),
+            output_field=IntegerField(),
+        ),
+    ).annotate(
+        total_points=ExpressionWrapper(
+            F("topic_points")
+            + F("post_points") * 2
+            + F("accepted_points") * 3
+            + F("topic_likes")
+            + F("post_likes"),
+            output_field=IntegerField(),
+        )
+    ).filter(
+        total_points__gt=0
+    ).order_by(
+        "-total_points",
+        "id",
+    )[:10]
+
+    # آمار انجمن
+    stats = {
+        "total_topics": Topic.objects.filter(
+            is_approved=True
+        ).count(),
+
+        "total_posts": Post.objects.filter(
+            is_approved=True
+        ).count(),
+
+        "total_accepted_posts": Post.objects.filter(
+            is_approved=True,
+            is_accepted=True,
+        ).count(),
+
+        "total_users": User.objects.count(),
+    }
+
     return render(request, "forum/topic_detail.html", {
         "topic": topic,
         "posts": posts_page,
         "posts_page": posts_page,
         "reply_form": reply_form if reply_form is not None else PostForm(),
+        "leaderboard": leaderboard,
+        "stats": stats,
     })
-
 
 
 @login_required
@@ -195,10 +422,7 @@ def vote_topic(request, topic_id):
             vote, created = Vote.objects.get_or_create(
                 user=request.user,
                 topic=topic,
-                defaults={
-                    "post": None,
-                    "value": new_value,
-                },
+                defaults={"post": None, "value": new_value},
             )
 
             if created:
@@ -215,18 +439,14 @@ def vote_topic(request, topic_id):
 
                 message = "رأی شما ثبت شد."
 
-            elif vote.value != new_value:
-                vote.value = new_value
-                vote.save(update_fields=["value"])
-
-                Topic.objects.filter(pk=topic.pk).update(
-                    score=F("score") + new_value
-                )
-
-                message = "رأی شما تغییر کرد."
-
             else:
-                message = "این رأی را قبلاً ثبت کرده‌اید."
+                topic.refresh_from_db(fields=["score"])
+                return respond(
+                    "شما قبلاً به این سؤال رأی داده‌اید و امکان تغییر آن وجود ندارد.",
+                    False,
+                    200,
+                    topic.score
+                )
 
             topic.refresh_from_db(fields=["score"])
 
@@ -234,6 +454,9 @@ def vote_topic(request, topic_id):
 
     except IntegrityError:
         return respond("ثبت رأی انجام نشد.", False, 409)
+
+
+
 
 
 @login_required
@@ -292,10 +515,7 @@ def vote_post(request, post_id):
             vote, created = Vote.objects.get_or_create(
                 user=request.user,
                 post=post,
-                defaults={
-                    "topic": None,
-                    "value": new_value,
-                },
+                defaults={"topic": None, "value": new_value},
             )
 
             if created:
@@ -312,18 +532,14 @@ def vote_post(request, post_id):
 
                 message = "رأی شما ثبت شد."
 
-            elif vote.value != new_value:
-                vote.value = new_value
-                vote.save(update_fields=["value"])
-
-                Post.objects.filter(pk=post.pk).update(
-                    score=F("score") + new_value
-                )
-
-                message = "رأی شما تغییر کرد."
-
             else:
-                message = "این رأی را قبلاً ثبت کرده‌اید."
+                post.refresh_from_db(fields=["score"])
+                return respond(
+                    "شما قبلاً به این پاسخ رأی داده‌اید و امکان تغییر آن وجود ندارد.",
+                    False,
+                    200,
+                    post.score
+                )
 
             post.refresh_from_db(fields=["score"])
 

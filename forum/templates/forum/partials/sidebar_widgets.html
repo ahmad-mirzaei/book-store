@@ -1,0 +1,117 @@
+
+<!-- جدول ۱۰ عضو برتر -->
+<section class="leaderboard-card mb-4">
+
+    <div class="leaderboard-header">
+        <span class="leaderboard-eyebrow">TOP CONTRIBUTORS</span>
+        <h4>۱۰ عضو برتر انجمن</h4>
+        <p>بر اساس امتیاز فعالیت در انجمن</p>
+    </div>
+
+    <div class="leaderboard-list">
+        {% for member in leaderboard %}
+            <div class="leaderboard-item">
+
+                <span class="leaderboard-rank">
+                    {{ forloop.counter }}
+                </span>
+
+                <div class="leaderboard-avatar">
+                    {% if member.profile_image %}
+                        <img src="{{ member.profile_image.url }}" alt="تصویر عضو">
+                    {% else %}
+                        {{ member.full_name|default:member.phone|slice:":1" }}
+                    {% endif %}
+                </div>
+
+                <div class="leaderboard-member-info">
+                    <strong>{{ member.full_name|default:member.phone }}</strong>
+                    <span>عضو انجمن</span>
+                </div>
+
+                <div class="leaderboard-score">
+                    {{ member.total_points }}
+                    <small>امتیاز</small>
+                </div>
+
+            </div>
+        {% empty %}
+            <div class="leaderboard-empty">
+                هنوز امتیازی ثبت نشده است.
+            </div>
+        {% endfor %}
+    </div>
+
+</section>
+
+<!-- جوایز اعضا -->
+<section class="leaderboard-rewards">
+
+    <div class="rewards-header">
+        <span>🎁</span>
+        <h4>جایزه فعالیت در انجمن</h4>
+        <p>با مشارکت بیشتر، امتیاز جمع کن و جایزه بگیر.</p>
+    </div>
+
+    <div class="reward-item">
+        <strong>۱۰۰۰ امتیاز</strong>
+        <span>جلد اول کتاب رایگان</span>
+    </div>
+
+    <div class="reward-item">
+        <strong>۲۰۰۰ امتیاز</strong>
+        <span>جلد دوم کتاب رایگان</span>
+    </div>
+
+    <div class="reward-item">
+        <strong>۳۰۰۰ امتیاز</strong>
+        <span>جلد سوم کتاب رایگان</span>
+    </div>
+
+    <p class="rewards-note">
+        پس از رسیدن به امتیاز لازم، شرایط دریافت جایزه بررسی می‌شود.
+    </p>
+
+</section>
+
+<!-- آمار انجمن -->
+<section class="forum-stats-card mt-4">
+
+    <div class="forum-stats-header">
+        <h4>آمار انجمن</h4>
+        <p>نگاهی به فعالیت جامعه پایتون</p>
+    </div>
+
+    <div class="forum-stat-item">
+        <span class="forum-stat-icon">❓</span>
+        <div>
+            <span>پرسش‌ها</span>
+            <strong>{{ stats.total_topics }}</strong>
+        </div>
+    </div>
+
+    <div class="forum-stat-item">
+        <span class="forum-stat-icon">💬</span>
+        <div>
+            <span>پاسخ‌ها</span>
+            <strong>{{ stats.total_posts }}</strong>
+        </div>
+    </div>
+
+    <div class="forum-stat-item">
+        <span class="forum-stat-icon">🏆</span>
+        <div>
+            <span>بهترین پاسخ‌ها</span>
+            <strong>{{ stats.total_accepted_posts }}</strong>
+        </div>
+    </div>
+
+    <div class="forum-stat-item">
+        <span class="forum-stat-icon">👥</span>
+        <div>
+            <span>کاربران</span>
+            <strong>{{ stats.total_users }}</strong>
+        </div>
+    </div>
+
+</section>

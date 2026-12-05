@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // رنگ‌بندی کدهای پایتون
@@ -65,11 +64,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     voteForms.forEach(function (form) {
 
-        form.addEventListener("submit", async function (event) {
+        let messageTimer;
 
+        form.addEventListener("submit", async function (event) {
             event.preventDefault();
 
             const submitButton = event.submitter;
+
+            // جلوگیری از ارسال دوباره هنگام پردازش درخواست
+            if (form.dataset.submitting === "true") {
+                return;
+            }
+
             const formData = new FormData(form);
 
             if (submitButton && submitButton.name) {
@@ -77,12 +83,25 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             const panel = form.closest(".vote-panel");
+            const card = form.closest(".forum-card");
+
             const scoreElement = panel?.querySelector("[data-vote-score]");
+            const messageElement = card?.querySelector(".vote-message");
+
             const buttons = form.querySelectorAll("button");
+
+            form.dataset.submitting = "true";
 
             buttons.forEach(function (button) {
                 button.disabled = true;
             });
+
+            // پاک کردن پیام قبلی
+            if (messageElement) {
+                clearTimeout(messageTimer);
+                messageElement.textContent = "";
+                messageElement.classList.remove("show");
+            }
 
             try {
                 const response = await fetch(form.action, {
@@ -95,11 +114,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const data = await response.json();
 
+                // نمایش پیام خطا، از جمله رأی تکراری
                 if (!response.ok || !data.success) {
-                    throw new Error(data.message || "ثبت رأی انجام نشد.");
+
+                    if (messageElement) {
+                        messageElement.textContent =
+                            data.message || "ثبت رأی انجام نشد.";
+
+                        messageElement.classList.add("show");
+
+                        messageTimer = setTimeout(function () {
+                            messageElement.textContent = "";
+                            messageElement.classList.remove("show");
+                        }, 1500);
+                    }
+
+                    return;
                 }
 
-                // فقط به‌روزرسانی امتیاز
+                // به‌روزرسانی امتیاز در صورت ثبت موفق رأی
                 if (scoreElement && data.score !== undefined) {
                     const score = Number(data.score);
 
@@ -110,7 +143,21 @@ document.addEventListener("DOMContentLoaded", function () {
             } catch (error) {
                 console.error("Vote error:", error);
 
+                if (messageElement) {
+                    messageElement.textContent =
+                        "ارتباط با سرور برقرار نشد.";
+
+                    messageElement.classList.add("show");
+
+                    messageTimer = setTimeout(function () {
+                        messageElement.textContent = "";
+                        messageElement.classList.remove("show");
+                    }, 1500);
+                }
+
             } finally {
+                form.dataset.submitting = "false";
+
                 buttons.forEach(function (button) {
                     button.disabled = false;
                 });

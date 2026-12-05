@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}پایتون، فراتر از کد | یادگیری و برنامه‌نویسی{% endblock %}
@@ -32,6 +31,9 @@
 
                     <a href="#books" class="hero-secondary-btn">
                         مشاهده کتاب‌ها
+                    </a>
+                    <a href="#rewards" class="home-btn home-btn-rewards">
+                        جایزه بگیر
                     </a>
                 </div>
 
@@ -68,6 +70,71 @@
     </section>
 
 
+    <!-- Rewards Section -->
+    <section class="home-rewards-section" id="rewards">
+        <div class="container">
+
+            <div class="home-rewards-card">
+
+                <div class="home-rewards-heading">
+                    <span class="home-rewards-eyebrow">LEARN • SHARE • EARN</span>
+                    <h2>دانشت را به اشتراک بگذار، جایزه بگیر!</h2>
+                    <p>
+                        با پرسیدن سؤال، پاسخ دادن به دیگران و مشارکت در انجمن
+                        امتیاز جمع کن و از جوایز ویژه اعضای فعال بهره‌مند شو.
+                    </p>
+                </div>
+
+                <div class="home-rewards-list">
+
+                    <div class="home-reward-item">
+                        <div class="home-reward-number">01</div>
+                        <div class="home-reward-info">
+                            <strong>۱۰۰۰ امتیاز</strong>
+                            <span>دریافت جلد اول کتاب به‌صورت رایگان</span>
+                        </div>
+                        <div class="home-reward-icon">🎁</div>
+                    </div>
+
+                    <div class="home-reward-item">
+                        <div class="home-reward-number">02</div>
+                        <div class="home-reward-info">
+                            <strong>۲۰۰۰ امتیاز</strong>
+                            <span>دریافت جلد دوم کتاب به‌صورت رایگان</span>
+                        </div>
+                        <div class="home-reward-icon">📚</div>
+                    </div>
+
+                    <div class="home-reward-item">
+                        <div class="home-reward-number">03</div>
+                        <div class="home-reward-info">
+                            <strong>۳۰۰۰ امتیاز</strong>
+                            <span>دریافت جلد سوم کتاب به‌صورت رایگان</span>
+                        </div>
+                        <div class="home-reward-icon">🏆</div>
+                    </div>
+
+                </div>
+
+                <div class="home-rewards-footer">
+                    <p>
+                        هر مشارکت ارزشمند است؛ دانش خود را به اشتراک بگذار
+                        و در کنار دیگران رشد کن.
+                    </p>
+
+                    <a href="{% url 'forum:topic_list' %}" class="home-rewards-btn">
+                        شروع فعالیت در انجمن
+                        <span>←</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    
     <!-- Books Section -->
     <section class="home-books-section" id="books">
         <div class="container">

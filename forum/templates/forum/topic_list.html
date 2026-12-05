@@ -43,129 +43,166 @@
         </form>
     </section>
 
-    <!-- فهرست موضوعات -->
-    <div class="topic-list-heading mb-3">
-        <h4>آخرین گفتگوها</h4>
-        <span>پرسش‌ها و تجربه‌های اعضای انجمن</span>
-    </div>
+    <!-- چیدمان اصلی انجمن -->
+    <div class="row g-4 topic-content-layout">
 
-    <div class="topic-list-items">
-        {% for topic in page_obj %}
-            <article class="topic-list-card mb-3">
-                <div class="topic-list-card-body">
+        <!-- ستون راست: رتبه‌بندی و جوایز -->
+        <aside class="col-lg-4 topic-sidebar">
+            {% include "forum/partials/sidebar_widgets.html" %}
+        </aside>
 
-                    <div class="topic-list-card-top">
-                        <span class="topic-category">
-                            {{ topic.category.name }}
-                        </span>
+        <!-- ستون چپ: فهرست گفتگوها -->
+        <div class="col-lg-8 topic-main-content">
 
-                        {% if topic.is_solved %}
-                            <span class="badge bg-success">حل‌شده</span>
-                        {% elif topic.is_closed %}
-                            <span class="badge bg-secondary">بسته‌شده</span>
-                        {% else %}
-                            <span class="badge bg-warning text-dark">در حال بررسی</span>
+            <!-- عنوان گفتگوها -->
+            <div class="topic-list-heading mb-3">
+                <h4>آخرین گفتگوها</h4>
+                <span>پرسش‌ها و تجربه‌های اعضای انجمن</span>
+            </div>
+
+            <!-- فهرست موضوعات -->
+            <div class="topic-list-items">
+                {% for topic in page_obj %}
+                    <article class="topic-list-card mb-3">
+                        <div class="topic-list-card-body">
+
+                            <div class="topic-list-card-top">
+                                <span class="topic-category">
+                                    {{ topic.category.name }}
+                                </span>
+
+                                {% if topic.is_solved %}
+                                    <span class="badge bg-success">حل‌شده</span>
+                                {% elif topic.is_closed %}
+                                    <span class="badge bg-secondary">بسته‌شده</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">در حال بررسی</span>
+                                {% endif %}
+                            </div>
+
+                            <h5 class="topic-list-title">
+                                <a href="{% url 'forum:topic_detail' topic.slug %}">
+                                    {{ topic.title }}
+                                </a>
+                            </h5>
+
+                            <p class="topic-list-excerpt">
+                                {{ topic.content|truncatewords:30 }}
+                            </p>
+
+                            <!-- اطلاعات نویسنده، تاریخ، ساعت و تعداد پاسخ‌ها -->
+                            <div class="topic-list-meta">
+
+                                <div class="forum-author-info">
+                                    {% if topic.author.profile_image %}
+                                        <img
+                                            src="{{ topic.author.profile_image.url }}"
+                                            alt="تصویر نویسنده"
+                                            class="forum-author-avatar"
+                                        >
+                                    {% else %}
+                                        <div class="forum-author-avatar forum-avatar-default">
+                                            {{ topic.author.full_name|default:topic.author.phone|slice:":1" }}
+                                        </div>
+                                    {% endif %}
+
+                                    <span>
+                                        {{ topic.author.full_name|default:topic.author.phone }}
+                                    </span>
+                                </div>
+
+                                <div class="topic-list-meta-details">
+
+                                    <!-- تاریخ -->
+                                    <span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                            <path d="M16 3v4M8 3v4M3 11h18"/>
+                                        </svg>
+                                        {{ topic.created_at|jformat:"%Y/%m/%d" }}
+                                    </span>
+
+                                    <!-- ساعت -->
+                                    <span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9"/>
+                                            <path d="M12 7v5l3 2"/>
+                                        </svg>
+                                        {{ topic.created_at|jformat:"%H:%M" }}
+                                    </span>
+
+
+                                    <!-- تعداد پاسخ‌ها -->
+                                    <span class="topic-reply-count">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>
+                                        </svg>
+                                        {{ topic.posts.count }} پاسخ
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <a href="{% url 'forum:topic_detail' topic.slug %}"
+                               class="topic-read-more">
+                                مشاهده گفتگو
+                                <span>←</span>
+                            </a>
+
+                        </div>
+                    </article>
+
+                {% empty %}
+                    <div class="topic-empty-state">
+                        <div class="topic-empty-icon">💬</div>
+                        <h5>هنوز موضوعی ثبت نشده است</h5>
+                        <p>اولین پرسش را مطرح کن و گفتگو را شروع کن.</p>
+
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'forum:create_topic' %}" class="btn topic-create-btn">
+                                ایجاد اولین موضوع
+                            </a>
                         {% endif %}
                     </div>
-
-                    <h5 class="topic-list-title">
-                        <a href="{% url 'forum:topic_detail' topic.slug %}">
-                            {{ topic.title }}
-                        </a>
-                    </h5>
-
-                    <p class="topic-list-excerpt">
-                        {{ topic.content|truncatewords:30 }}
-                    </p>
-
-                    <!-- اطلاعات نویسنده، تاریخ و ساعت -->
-                    <div class="topic-list-meta">
-
-                        <div class="forum-author-info">
-                            {% if topic.author.profile_image %}
-                                <img
-                                    src="{{ topic.author.profile_image.url }}"
-                                    alt="تصویر نویسنده"
-                                    class="forum-author-avatar"
-                                >
-                            {% else %}
-                                <div class="forum-author-avatar forum-avatar-default">
-                                    {{ topic.author.full_name|default:topic.author.phone|slice:":1" }}
-                                </div>
-                            {% endif %}
-
-                            <span>
-                                {{ topic.author.full_name|default:topic.author.phone }}
-                            </span>
-                        </div>
-
-                        <div class="topic-list-meta-details">
-                            <span>
-                                {{ topic.created_at|jformat:"%Y/%m/%d" }}
-                            </span>
-
-                            <span>
-                                {{ topic.created_at|jformat:"%H:%M" }}
-                            </span>
-                        </div>
-
-                    </div>
-
-                    <a href="{% url 'forum:topic_detail' topic.slug %}"
-                       class="topic-read-more">
-                        مشاهده گفتگو
-                        <span>←</span>
-                    </a>
-
-                </div>
-            </article>
-        {% empty %}
-            <div class="topic-empty-state">
-                <div class="topic-empty-icon">💬</div>
-                <h5>هنوز موضوعی ثبت نشده است</h5>
-                <p>اولین پرسش را مطرح کن و گفتگو را شروع کن.</p>
-
-                {% if user.is_authenticated %}
-                    <a href="{% url 'forum:create_topic' %}" class="btn topic-create-btn">
-                        ایجاد اولین موضوع
-                    </a>
-                {% endif %}
+                {% endfor %}
             </div>
-        {% endfor %}
+
+            <!-- صفحه‌بندی -->
+            {% if page_obj.has_other_pages %}
+                <nav class="topic-pagination-wrapper" aria-label="صفحه‌بندی موضوعات">
+                    <ul class="pagination topic-pagination">
+
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.previous_page_number }}">
+                                    قبلی
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        <li class="page-item active">
+                            <span class="page-link">
+                                {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}
+                            </span>
+                        </li>
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.next_page_number }}">
+                                    بعدی
+                                </a>
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </nav>
+            {% endif %}
+
+        </div>
     </div>
-
-    <!-- صفحه‌بندی -->
-    {% if page_obj.has_other_pages %}
-        <nav class="topic-pagination-wrapper" aria-label="صفحه‌بندی موضوعات">
-            <ul class="pagination topic-pagination">
-
-                {% if page_obj.has_previous %}
-                    <li class="page-item">
-                        <a class="page-link"
-                           href="?page={{ page_obj.previous_page_number }}">
-                            قبلی
-                        </a>
-                    </li>
-                {% endif %}
-
-                <li class="page-item active">
-                    <span class="page-link">
-                        {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}
-                    </span>
-                </li>
-
-                {% if page_obj.has_next %}
-                    <li class="page-item">
-                        <a class="page-link"
-                           href="?page={{ page_obj.next_page_number }}">
-                            بعدی
-                        </a>
-                    </li>
-                {% endif %}
-
-            </ul>
-        </nav>
-    {% endif %}
 
 </div>
 {% endblock %}

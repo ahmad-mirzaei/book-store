@@ -107,8 +107,16 @@ def cart_update(request, book_id):
 
 
 
-@login_required
 def create_order(request):
+    # بررسی ورود کاربر
+    if not request.user.is_authenticated:
+        messages.warning(
+            request,
+            "برای ثبت سفارش باید ابتدا وارد حساب کاربری خود شوید یا ثبت‌نام کنید."
+        )
+        from django.contrib.auth.views import redirect_to_login
+        return redirect_to_login(request.get_full_path())
+
     cart = Cart(request)
 
     pending_order_id = request.session.get("pending_order_id")
@@ -188,7 +196,6 @@ def create_order(request):
         "orders/checkout.html",
         {"form": None, "cart": cart}
     )
-
 
 
 

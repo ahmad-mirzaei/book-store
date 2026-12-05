@@ -10,7 +10,8 @@ from .models import Book, Category, BookReview, BookRating
 from django.http import JsonResponse
 from django.db import IntegrityError, transaction
 from .forms import BookReviewForm
-
+from forum.models import Topic, Post
+from accounts.models import User
 
 
 def home(request):
@@ -20,14 +21,23 @@ def home(request):
 
     categories = Category.objects.all()
 
+    stats = {
+        "topics_count": Topic.objects.filter(is_approved=True).count(),
+        "posts_count": Post.objects.filter(is_approved=True).count(),
+        "accepted_posts_count": Post.objects.filter(
+            is_approved=True,
+            is_accepted=True
+        ).count(),
+        "users_count": User.objects.count(),
+    }
+
     context = {
         "books": books,
-        "categories": categories
+        "categories": categories,
+        "stats": stats,
     }
 
     return render(request, "books/home.html", context)
-
-
 
 def book_detail(request, pk):
     book = get_object_or_404(

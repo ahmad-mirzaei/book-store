@@ -158,6 +158,7 @@ class Vote(models.Model):
             (0, "بدون رأی"),
         ]   
     )
+    
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ثبت رأی")
 
     class Meta:
