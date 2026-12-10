@@ -190,6 +190,10 @@ class ProfileForm(forms.ModelForm):
                 "placeholder": "کد پستی ۱۰ رقمی",
                 "dir": "ltr",
             }),
+            "profile_image": forms.FileInput(attrs={
+            "class": "form-control",
+            "accept": "image/*",
+            }),
         }
 
     def clean_postal_code(self):
@@ -249,6 +253,3 @@ class ProfileForm(forms.ModelForm):
             raise forms.ValidationError(
                 "فایل انتخاب‌شده یک تصویر معتبر نیست."
             )
-
-
-        return image

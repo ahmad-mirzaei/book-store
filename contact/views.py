@@ -6,36 +6,48 @@ from django.views.decorators.http import require_POST
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 # Create your views here.
 
 
 @require_http_methods(["GET", "POST"])
 def about_contact(request):
+
     if request.method == "POST":
+
+        # بررسی ورود کاربر
+        if not request.user.is_authenticated:
+            return JsonResponse({
+                "success": False,
+                "auth_required": True,
+                "login_url": reverse("accounts:login"),
+                "register_url": reverse("accounts:request_otp"),
+            }, status=401)
+
         form = ContactMessageForm(request.POST)
 
         if form.is_valid():
             form.save()
 
-            messages.success(
-                request,
-                "پیام شما با موفقیت ارسال شد. از ارتباط شما سپاسگزاریم."
-            )
+            return JsonResponse({
+                "success": True,
+                "message": "پیام شما با موفقیت ارسال شد. از ارتباط شما سپاسگزاریم."
+            })
 
-            return redirect("about_contact")
+        return JsonResponse({
+            "success": False,
+            "errors": form.errors
+        }, status=400)
 
-        messages.error(
-            request,
-            "لطفاً اطلاعات فرم را بررسی و دوباره ارسال کنید."
-        )
-
-    else:
-        form = ContactMessageForm()
+    form = ContactMessageForm()
 
     return render(
         request,
         "contact/about_contact.html",
-        {"form": form}
+        {
+            "form": form,
+            "contact_notice": None,
+        }
     )
 
 

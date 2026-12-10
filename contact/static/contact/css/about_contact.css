@@ -769,7 +769,7 @@
 }
 
 /* =====================================
-   Reduced Motion
+    Reduced Motion
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -784,4 +784,53 @@
     .hero-code-card:hover {
         transform: rotate(-5deg);
     }
+}
+
+
+.contact-notice.success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #a3cfbb;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 15px 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    animation: noticeFadeIn 0.3s ease;
+}
+
+@keyframes noticeFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+.contact-notice.warning {
+    background: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 15px 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.contact-notice.warning a {
+    color: #084298;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+.contact-notice.warning a:hover {
+    color: #052c65;
 }

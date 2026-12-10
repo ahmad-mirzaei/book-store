@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-
+app_name = "accounts"
 
 urlpatterns = [
     path("register/", views.request_otp, name="request_otp"),
@@ -11,5 +11,6 @@ urlpatterns = [
     path("password-reset/", views.password_reset_view, name="password_reset"),
     path("password-reset/confirm/", views.password_reset_confirm_view, name="password_reset_confirm"),
     path("profile/", views.edit_profile, name="edit_profile"),
+    path("change-password/", views.change_password_view, name="change_password"),
     
 ]

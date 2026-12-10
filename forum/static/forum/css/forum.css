@@ -1894,12 +1894,12 @@ body:has(.topic-create-page) main {
 .detail-topic-meta svg {
     width: 16px;
     height: 16px;
-    flex-shrink: 0;
     fill: none;
-    stroke: var(--gold);
+    stroke: #C6A052;
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
+    flex-shrink: 0;
 }
 
 .reward-item {

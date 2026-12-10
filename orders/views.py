@@ -150,7 +150,7 @@ def create_order(request):
             request,
             "لطفاً ابتدا اطلاعات و نشانی خود را در پروفایل کامل کنید."
         )
-        return redirect("edit_profile")
+        return redirect("accounts:edit_profile")
 
     if request.method == "POST":
         with transaction.atomic():

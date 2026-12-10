@@ -14,11 +14,11 @@
         </button>
     </form>
     <p class="text-center mt-3">
-    <a href="{% url 'password_reset' %}">رمز عبورم را فراموش کرده‌ام</a>
+    <a href="{% url 'accounts:password_reset' %}">رمز عبورم را فراموش کرده‌ام</a>
     </p>
     <p class="text-center mt-3">
         حساب کاربری نداری؟
-        <a href="{% url 'request_otp' %}?next={{ request.GET.next|urlencode }}">
+        <a href="{% url 'accounts:request_otp' %}?next={{ request.GET.next|urlencode }}">
             ثبت‌نام
         </a>
     </p>

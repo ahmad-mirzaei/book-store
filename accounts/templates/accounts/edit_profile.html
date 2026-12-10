@@ -1,7 +1,12 @@
 
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}پروفایل کاربری{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/profile.css' %}">
+{% endblock %}
 
 {% block content %}
 
@@ -41,15 +46,35 @@
                 <div class="profile-side-divider"></div>
 
                 <div class="profile-side-links">
-                    <a href="{% url 'edit_profile' %}" class="profile-side-link active">
+
+                    <a href="{% url 'accounts:edit_profile' %}"
+                    class="profile-side-link">
                         <span>⚙</span>
                         اطلاعات حساب
                     </a>
 
-                    <a href="{% url 'my_orders' %}" class="profile-side-link">
+                    <a href="{% url 'my_orders' %}"
+                    class="profile-side-link">
                         <span>▤</span>
                         سفارش‌های من
                     </a>
+                    
+                    <a href="{% url 'accounts:change_password' %}"
+                    class="profile-side-link active">
+                        <span>🔒</span>
+                        تغییر رمز عبور
+                    </a>
+
+
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit"
+                                class="profile-side-link profile-logout-link">
+                            <span>↪</span>
+                            خروج از حساب کاربری
+                        </button>
+                    </form>
+
                 </div>
 
             </div>
@@ -92,31 +117,61 @@
                         </div>
                     {% endif %}
 
-                    <div class="profile-fields-grid">
-                        {% for field in form %}
-                            <div class="profile-field
-                                {% if field.name == 'address' %}profile-field-full{% endif %}">
+                    <!-- تغییر تصویر پروفایل -->
+                    <div class="profile-image-section mb-4">
 
-                                <label for="{{ field.id_for_label }}" class="form-label">
-                                    {{ field.label }}
-                                </label>
+                        <label for="{{ form.profile_image.id_for_label }}" class="form-label">
+                            تغییر تصویر پروفایل
+                        </label>
 
-                                {{ field }}
+                        <div class="profile-image-input">
+                            {{ form.profile_image }}
+                        </div>
 
-                                {% if field.help_text %}
-                                    <small class="form-text text-muted">
-                                        {{ field.help_text }}
-                                    </small>
-                                {% endif %}
-
-                                {% if field.errors %}
-                                    <div class="text-danger small mt-1">
-                                        {{ field.errors }}
-                                    </div>
-                                {% endif %}
-
+                        {% if form.profile_image.errors %}
+                            <div class="text-danger small mt-2">
+                                {{ form.profile_image.errors }}
                             </div>
+                        {% endif %}
+
+                        <small class="text-muted d-block mt-2">
+                            تصویر جدید انتخاب کنید. حداکثر حجم مجاز ۲ مگابایت است.
+                        </small>
+
+                    </div>
+
+                    <!-- سایر فیلدها -->
+                    <div class="profile-fields-grid">
+
+                        {% for field in form %}
+                            {% if field.name != "profile_image" %}
+
+                                <div class="profile-field
+                                    {% if field.name == 'address' %}profile-field-full{% endif %}">
+
+                                    <label for="{{ field.id_for_label }}" class="form-label">
+                                        {{ field.label }}
+                                    </label>
+
+                                    {{ field }}
+
+                                    {% if field.help_text %}
+                                        <small class="form-text text-muted">
+                                            {{ field.help_text }}
+                                        </small>
+                                    {% endif %}
+
+                                    {% if field.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ field.errors }}
+                                        </div>
+                                    {% endif %}
+
+                                </div>
+
+                            {% endif %}
                         {% endfor %}
+
                     </div>
 
                     <div class="profile-form-actions">
@@ -125,6 +180,7 @@
                             <span>←</span>
                         </button>
                     </div>
+
                 </form>
 
             </div>

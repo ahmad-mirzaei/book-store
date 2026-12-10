@@ -2267,20 +2267,22 @@ body:has(.home-page) main {
 .home-rewards-btn,
 .home-btn-rewards {
     display: inline-flex;
+    transition: all 0.3s ease;
     align-items: center;
     justify-content: center;
     gap: 10px;
     flex-shrink: 0;
-    padding: 12px 20px;
+    padding: 12px 30px;
+    min-height: 46px;
     border-radius: 10px;
     background: linear-gradient(135deg, var(--gold), var(--light-gold));
     color: var(--navy) !important;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     text-decoration: none;
     border: 1px solid var(--light-gold);
     box-shadow: 0 5px 15px rgba(198, 160, 82, 0.22);
-    transition: background 0.2s ease, box-shadow 0.2s ease;
+    transition: all 0.2s ease;
 }
 
 .home-rewards-btn:hover,
@@ -2288,6 +2290,7 @@ body:has(.home-page) main {
     background: var(--light-gold);
     color: var(--navy) !important;
     box-shadow: 0 8px 20px rgba(198, 160, 82, 0.35);
+    transform: translateY(-4px);
 }
 
 .home-rewards-btn span {
@@ -2467,8 +2470,7 @@ body:has(.profile-page) main {
     font-size: 17px;
 }
 
-.profile-side-link:hover,
-.profile-side-link.active {
+.profile-side-link:hover {
     background: rgba(255, 255, 255, 0.14);
     color: var(--light-gold);
 }
@@ -3652,4 +3654,28 @@ body:has(.profile-page) main {
 
 .footer-stat-item:hover .stat-hover-number {
     opacity: 1;
+}
+
+
+.empty-cart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 30px;
+    background: #172B45;
+    color: #E7BD62;
+    border: 1px solid #C6A052;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(23, 43, 69, 0.15);
+}
+
+.empty-cart-btn:hover {
+    background: #C6A052;
+    color: #172B45;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(23, 43, 69, 0.2);
 }

@@ -124,19 +124,20 @@
 
         </div>
 
-    {% else %}
+{% else %}
 
-        <div class="cart-empty">
-            <div class="cart-empty-icon">🛒</div>
-            <h4>سبد خرید شما خالی است</h4>
-            <p>هنوز کتابی به سبد خرید خود اضافه نکرده‌اید.</p>
+    <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <h4>سبد خرید شما خالی است</h4>
+        <p>هنوز کتابی به سبد خرید خود اضافه نکرده‌اید.</p>
 
-            <a href="{% url 'home' %}" class="cart-checkout-btn">
-                مشاهده کتاب‌ها
-            </a>
-        </div>
+        <a href="{% url 'home' %}#books"
+            class="empty-cart-btn">
+            مشاهده کتاب‌ها
+        </a>
+    </div>
 
-    {% endif %}
+{% endif %}
 
 </div>
 {% endblock %}

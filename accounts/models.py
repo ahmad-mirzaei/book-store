@@ -92,6 +92,20 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def __str__(self):
         return self.phone
+    
+    def save(self, *args, **kwargs):
+        old_image = None
+
+        if self.pk:
+            try:
+                old_image = User.objects.get(pk=self.pk).profile_image
+            except User.DoesNotExist:
+                pass
+
+        super().save(*args, **kwargs)
+
+        if old_image and old_image != self.profile_image:
+            old_image.delete(save=False)
 
 
 class OTPCode(models.Model):
