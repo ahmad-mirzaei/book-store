@@ -25,14 +25,19 @@ User = get_user_model()
 
 
 
-
 def topic_list(request):
     """نمایش فهرست موضوعات، ۱۰ کاربر برتر و آمار انجمن"""
 
+    # فهرست موضوعات همراه با تعداد پاسخ‌های تأییدشده
     topics = Topic.objects.filter(
         is_approved=True
     ).select_related(
         "category", "author"
+    ).annotate(
+        reply_count=Count(
+            "posts",
+            filter=Q(posts__is_approved=True)
+        )
     ).order_by("-created_at")
 
     paginator = Paginator(topics, 10)
@@ -143,7 +148,7 @@ def topic_list(request):
 
         "total_users": User.objects.count(),
     }
-
+    
     return render(request, "forum/topic_list.html", {
         "page_obj": page_obj,
         "search_form": TopicSearchForm(),
@@ -367,8 +372,6 @@ def create_post(request, slug):
     return redirect("forum:topic_detail", slug=slug)
 
 
-
-
 @login_required
 @require_POST
 def vote_topic(request, topic_id):
@@ -454,8 +457,6 @@ def vote_topic(request, topic_id):
 
     except IntegrityError:
         return respond("ثبت رأی انجام نشد.", False, 409)
-
-
 
 
 

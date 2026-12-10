@@ -1,0 +1,1903 @@
+/* =====================================================
+   1. کارت‌های عمومی سؤال و پاسخ
+===================================================== */
+
+.forum-card {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    direction: rtl;
+    overflow: hidden;
+}
+
+.forum-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: rtl;
+    padding: 18px 22px 10px;
+    gap: 15px;
+}
+
+.forum-card-header h3 {
+    order: 1;
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    color: #454545;
+    text-align: right;
+}
+
+.forum-label {
+    order: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #6C63FF, #8B5CF6);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.22);
+    white-space: nowrap;
+}
+
+.forum-card-body {
+    padding: 18px 22px;
+}
+
+.topic-content,
+.post-content {
+    color: #444;
+    font-size: 15px;
+    line-height: 2.2;
+    text-align: right;
+    min-height: 45px;
+}
+
+.topic-content p:last-child,
+.post-content p:last-child {
+    margin-bottom: 0;
+}
+
+.forum-card-footer {
+    border-top: 1px solid #e1e1e1;
+    margin: 0 22px;
+    padding: 14px 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+.forum-section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 16px;
+    text-align: right;
+}
+
+
+/* =====================================================
+   2. چیدمان سؤال و پاسخ
+===================================================== */
+
+.topic-layout,
+.post-layout {
+    display: flex;
+    direction: rtl;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.topic-main,
+.post-main {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =====================================================
+   3. رأی مثبت و منفی
+===================================================== */
+
+.vote-panel {
+    width: 48px;
+    flex: 0 0 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.vote-panel form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+}
+
+.vote-score {
+    font-size: 17px;
+    font-weight: bold;
+    color: #555;
+    text-align: center;
+    direction: ltr;
+}
+
+.vote-btn {
+    width: 30px;
+    height: 29px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    background: #f7f7f7;
+    cursor: pointer;
+}
+
+.like-btn {
+    color: #198754;
+}
+
+.dislike-btn {
+    color: #dc3545;
+}
+
+.vote-btn:hover {
+    background: #eaeaea;
+}
+
+
+/* =====================================================
+   4. نمایش کد پایتون
+===================================================== */
+
+.python-code {
+    position: relative;
+    direction: ltr;
+    text-align: left;
+    background: #E8EDF2;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: auto;
+}
+
+.python-code pre[class*="language-"] {
+    direction: ltr;
+    text-align: left;
+    display: block;
+    margin: 0;
+    padding: 10px 14px 10px 3.8em;
+    overflow: visible;
+    background: #E8EDF2 !important;
+    color: #334155 !important;
+    border: none;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    tab-size: 4;
+    white-space: pre;
+    text-shadow: none;
+}
+
+.python-code code[class*="language-"] {
+    display: block;
+    background: transparent;
+    color: #334155 !important;
+    font: inherit;
+    text-shadow: none;
+}
+
+.python-code .token.comment {
+    color: #64748B;
+    font-style: italic;
+}
+
+.python-code .token.keyword {
+    color: #7C3AED;
+}
+
+.python-code .token.keyword.kw-ctrl {
+    color: #C2413B;
+}
+
+.python-code .token.function,
+.python-code .token.call {
+    color: #0369A1;
+}
+
+.python-code .token.class-name,
+.python-code .token.call.class-call {
+    color: #A16207;
+}
+
+.python-code .token.builtin {
+    color: #0F766E;
+}
+
+.python-code .token.string,
+.python-code .token.triple-quoted-string {
+    color: #15803D;
+}
+
+.python-code .token.number,
+.python-code .token.boolean {
+    color: #C2410C;
+}
+
+.python-code .token.operator {
+    color: #0E7490;
+}
+
+.python-code .token.punctuation {
+    color: #475569;
+}
+
+.python-code .line-numbers-rows {
+    border-right: 1px solid #CBD5E1;
+}
+
+.python-code .line-numbers-rows > span:before {
+    color: #94A3B8;
+}
+
+.python-code .copy-code {
+    display: block;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    font-size: 12px;
+    background: #E1E6EB;
+    color: #34495E;
+    border: 1px solid #C5CDD5;
+    border-radius: 6px;
+}
+
+.python-code .copy-code:hover {
+    background: #D1D9E0;
+    color: #172B3A;
+}
+
+
+/* =====================================================
+   5. فرم ارسال پاسخ
+===================================================== */
+
+.reply-type-selector {
+    display: flex;
+    gap: 8px;
+}
+
+.reply-field textarea {
+    width: 100%;
+    min-height: 130px;
+    direction: rtl;
+    text-align: right;
+}
+
+
+/* =====================================================
+   6. صفحه‌بندی عمومی
+===================================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin: 25px auto;
+    padding: 0;
+    list-style: none;
+}
+
+
+/* =====================================================
+   7. پس‌زمینه صفحات انجمن
+===================================================== */
+
+body:has(.forum-card) main,
+body:has(.topic-create-page) main {
+    background-color: #ECEAE4;
+}
+
+
+/* =====================================================
+   8. صفحه ایجاد سؤال
+===================================================== */
+
+.topic-create-page {
+    min-height: 70vh;
+}
+
+.topic-create-header h3 {
+    color: #292D32;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.topic-create-header p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.topic-create-card {
+    background: #fff;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.045);
+}
+
+.topic-create-card .form-label {
+    display: block;
+    color: #343A40;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.topic-create-card input,
+.topic-create-card select,
+.topic-create-card textarea {
+    width: 100%;
+    border: 1px solid #E1E2DE;
+    border-radius: 10px;
+    padding: 12px 14px;
+    background-color: #FAFAF8;
+    color: #333;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.topic-create-card textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.9;
+}
+
+.topic-create-card input:focus,
+.topic-create-card select:focus,
+.topic-create-card textarea:focus {
+    outline: none;
+    border-color: #718096;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(113, 128, 150, 0.12);
+}
+
+.form-help {
+    display: block;
+    color: #999;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.field-errors {
+    color: #C0392B;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.field-errors ul {
+    margin-bottom: 0;
+    padding-right: 20px;
+}
+
+.topic-create-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+}
+
+.topic-submit-btn,
+.topic-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+
+.topic-submit-btn {
+    border: none;
+    background: #343A40;
+    color: #fff;
+}
+
+.topic-submit-btn:hover {
+    background: #22272B;
+}
+
+.topic-cancel-btn {
+    border: 1px solid #D9DAD6;
+    color: #555;
+    background: #fff;
+}
+
+.topic-cancel-btn:hover {
+    background: #F5F5F2;
+    color: #222;
+}
+
+
+/* =====================================================
+   9. صفحه اصلی انجمن
+===================================================== */
+
+.topic-list-page {
+    direction: rtl;
+    color: #263445;
+}
+
+/* سربرگ انجمن */
+.topic-list-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(135deg, #173653, #285b83);
+    color: #fff;
+    padding: 48px 40px;
+    border-radius: 22px;
+    border-bottom: 5px solid #FFD343;
+    box-shadow: 0 10px 28px rgba(23, 54, 83, 0.13);
+}
+
+.topic-list-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 190px;
+    height: 190px;
+    left: 35px;
+    top: -75px;
+    border-radius: 50%;
+    background: rgba(198, 160, 82, 0.16);
+    pointer-events: none;
+}
+
+.topic-list-hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 130px;
+    height: 130px;
+    left: 105px;
+    bottom: -75px;
+    border-radius: 50%;
+    background: rgba(198, 160, 82, 0.24);
+    pointer-events: none;
+}
+
+.topic-list-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.topic-list-eyebrow {
+    display: inline-block;
+    color: #FFD343;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.topic-list-hero h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.topic-list-hero p {
+    color: #e2eaf1;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 650px;
+    margin-bottom: 24px;
+}
+
+.topic-create-btn {
+    background: #FFD343;
+    color: #173653;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 22px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.topic-create-btn:hover {
+    background: #f0c32c;
+    color: #173653;
+    transform: translateY(-2px);
+}
+
+
+/* جستجو */
+
+.topic-search-card {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(35, 48, 62, 0.04);
+}
+
+.topic-search-card h5 {
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.topic-search-card p {
+    color: #7a8490;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.topic-search-card input {
+    min-height: 46px;
+    border-color: #dce1e6;
+    border-radius: 0 9px 9px 0 !important;
+}
+
+.topic-search-card input:focus {
+    border-color: #3776AB;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, 0.1);
+}
+
+.topic-search-btn {
+    background: #3776AB;
+    color: #fff;
+    border-radius: 9px 0 0 9px !important;
+    padding: 0 24px;
+    font-weight: 600;
+}
+
+.topic-search-btn:hover {
+    background: #285d8a;
+    color: #fff;
+}
+
+
+/* عنوان بخش */
+
+.topic-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.topic-list-heading h4 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.topic-list-heading span {
+    color: #7a8490;
+    font-size: 13px;
+}
+
+
+/* کارت سؤال */
+
+.topic-list-card {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-list-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(35, 48, 62, 0.08);
+}
+
+.topic-list-card-body {
+    padding: 22px 24px;
+}
+
+.topic-list-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.topic-category {
+    background: #edf4fa;
+    color: #285d8a;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.topic-list-title {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.topic-list-title a {
+    color: #263f56;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.topic-list-title a:hover {
+    color: #3776AB;
+}
+
+.topic-list-excerpt {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 2 !important;
+    white-space: normal !important;
+    overflow: hidden !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-all !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    line-height: 1.8;
+    max-height: 3.6em;
+    text-overflow: ellipsis;
+    padding-right: 12px;
+    padding-left: 12px;
+    color: #687582;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+
+/* اطلاعات نویسنده و تاریخ در صفحه اول */
+
+.topic-list-meta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    flex-direction: row;
+    direction: rtl;
+    gap: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #f0f0ed;
+    color: #87919b;
+    font-size: 12px;
+}
+
+.topic-list-meta .forum-author-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topic-list-meta .forum-author-info span,
+.topic-list-meta-details span {
+    color: var(--text);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.topic-list-meta-details {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    direction: rtl;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.topic-list-meta-details span {
+    white-space: nowrap;
+}
+
+
+/* دکمه مشاهده گفتگو */
+
+.topic-read-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 20px;
+    margin-top: 20px;
+    background: var(--navy);
+    color: var(--white);
+    border: 1px solid var(--navy);
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.topic-read-more:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+}
+
+.topic-read-more span {
+    transition: transform 0.3s ease;
+}
+
+.topic-read-more:hover span {
+    transform: translateX(-5px);
+}
+
+
+/* وضعیت خالی */
+
+.topic-empty-state {
+    background: #fff;
+    border: 1px dashed #cbd4dc;
+    border-radius: 16px;
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.topic-empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.topic-empty-state h5 {
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.topic-empty-state p {
+    color: #7a8490;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+
+/* صفحه‌بندی صفحه اول */
+
+.topic-pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.topic-pagination .page-link {
+    color: #285d8a;
+    border-color: #e0e5e9;
+    padding: 9px 18px;
+}
+
+.topic-pagination .page-item.active .page-link {
+    background: #3776AB;
+    border-color: #3776AB;
+    color: #fff;
+}
+
+
+/* =====================================================
+   10. صفحه جزئیات سؤال
+===================================================== */
+
+.forum-detail {
+    direction: rtl;
+    color: #263445;
+}
+
+/* سربرگ صفحه */
+
+.detail-page-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.detail-back-link {
+    color: #3776AB;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.detail-back-link:hover {
+    color: #173653;
+}
+
+.detail-eyebrow {
+    display: block;
+    color: #3776AB;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+
+/* کارت‌های جزئیات */
+
+.detail-topic-card,
+.detail-post-card,
+.detail-reply-card {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(35, 48, 62, 0.045);
+}
+
+
+/* سربرگ سرمه‌ای سؤال
+   پس‌زمینه اصلی عمداً ثابت نگه داشته شده است. */
+
+.detail-topic-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(135deg, #173653, #285b83);
+    color: #fff;
+    padding: 30px;
+    border-bottom: 4px solid #FFD343;
+    border-radius: 0;
+}
+
+
+
+/* محتوای سربرگ بالاتر از تزئینات */
+
+.detail-topic-header > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+.detail-topic-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.detail-topic-header .forum-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.13);
+    color: #FFD343;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: none;
+    margin-bottom: 0;
+}
+
+.detail-topic-header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.detail-topic-author {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+    direction: rtl;
+    color: #dce8f1;
+    font-size: 12px;
+}
+
+.detail-topic-meta {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px;
+    direction: rtl;
+}
+
+.detail-topic-meta span {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+
+/* محتوای سؤال و پاسخ */
+
+.detail-topic-content,
+.detail-post-content {
+    color: #3d4c5a;
+    font-size: 15px;
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+.detail-topic-card .forum-card-body,
+.detail-post-card .forum-card-body {
+    padding: 28px;
+}
+
+
+/* پنل رأی */
+
+.detail-vote-panel {
+    min-width: 75px;
+    align-self: flex-start;
+    background: #f5f8fa;
+    border: 1px solid #e7edf2;
+    border-radius: 13px;
+    padding: 12px 9px;
+    text-align: center;
+}
+
+.detail-vote-panel .vote-score {
+    color: #285d8a;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.detail-vote-panel .vote-btn {
+    display: block;
+    width: 36px;
+    height: 34px;
+    margin: 5px auto;
+    border: 1px solid #dce4eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #3776AB;
+    transition: 0.2s ease;
+}
+
+.detail-vote-panel .vote-btn:hover {
+    background: #3776AB;
+    color: #fff;
+}
+
+.detail-vote-panel small {
+    display: block;
+    color: #87919b;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+
+/* بخش پاسخ‌ها */
+
+.detail-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.detail-section-heading h2,
+.detail-reply-heading h2 {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+    color: #263f56;
+}
+
+.detail-answer-count {
+    background: #eaf2f8;
+    color: #285d8a;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* کارت پاسخ‌ها */
+
+.detail-post-card {
+    transition: box-shadow 0.2s ease;
+}
+
+.detail-post-card:hover {
+    box-shadow: 0 8px 24px rgba(35, 48, 62, 0.07);
+}
+
+.accepted-post {
+    border: 1px solid #a9d8bd;
+}
+
+.accepted-post-banner {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 22px;
+    background: #eaf7ef;
+    color: #237344;
+    font-size: 13px;
+    font-weight: 700;
+    border-bottom: 1px solid #cce8d7;
+}
+
+.accepted-post-banner span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #27864e;
+    color: #fff;
+}
+
+.detail-post-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding: 14px 25px;
+    background: #fafbfc;
+    color: #87919b;
+    font-size: 12px;
+    border-top: 1px solid #edf0f2;
+}
+
+.detail-post-footer .forum-author-info span,
+.detail-post-footer .detail-topic-meta span {
+    color: var(--text);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.detail-post-footer .forum-author-avatar {
+    opacity: 1;
+}
+
+.accept-answer-btn {
+    border: 1px solid #27864e;
+    color: #27864e;
+    border-radius: 9px;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.accept-answer-btn:hover {
+    background: #27864e;
+    color: #fff;
+}
+
+
+/* پاسخ خالی */
+
+.detail-empty-answers {
+    background: #fff;
+    border: 1px dashed #cbd4dc;
+    border-radius: 15px;
+    padding: 38px 20px;
+    text-align: center;
+}
+
+.detail-empty-answers div {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.detail-empty-answers h5 {
+    font-weight: 800;
+    color: #263f56;
+}
+
+.detail-empty-answers p {
+    color: #7a8490;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+
+/* فرم پاسخ */
+
+.detail-reply-card .forum-card-body {
+    padding: 30px;
+}
+
+.detail-reply-heading {
+    margin-bottom: 25px;
+}
+
+.detail-reply-heading p {
+    color: #7a8490;
+    font-size: 13px;
+    margin: 10px 0 0;
+}
+
+.detail-form-field label {
+    display: block;
+    color: #34495e;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.detail-form-field label small {
+    color: #929ba4;
+    font-weight: 400;
+}
+
+.detail-form-field textarea,
+.detail-form-field input {
+    width: 100%;
+    border: 1px solid #dce2e7;
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fbfcfd;
+    color: #263445;
+    transition: 0.2s ease;
+}
+
+.detail-form-field textarea:focus,
+.detail-form-field input:focus {
+    outline: none;
+    border-color: #3776AB;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, 0.1);
+}
+
+.detail-submit-btn {
+    background: #3776AB;
+    color: #fff;
+    border-radius: 10px;
+    padding: 11px 24px;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.detail-submit-btn:hover {
+    background: #285d8a;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.detail-submit-btn span {
+    margin-right: 8px;
+}
+
+
+/* پیام ورود و بسته بودن سؤال */
+
+.detail-login-notice,
+.detail-closed-notice {
+    background: #fff;
+    border: 1px solid #e8e5de;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+}
+
+.detail-login-notice p {
+    color: #536271;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.detail-closed-notice {
+    color: #737d87;
+    font-size: 14px;
+    background: #f4f5f6;
+}
+
+
+/* کد در صفحه جزئیات */
+
+.forum-detail .python-code {
+    position: relative;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #202b38;
+}
+
+.forum-detail .python-code pre {
+    border-radius: 11px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    direction: ltr;
+    text-align: left;
+}
+
+.forum-detail .copy-code {
+    margin: 0 12px 12px;
+    border-color: #3776AB;
+    color: #3776AB;
+}
+
+.forum-detail .copy-code:hover {
+    background: #3776AB;
+    border-color: #3776AB;
+    color: #ffe15d;
+}
+
+
+/* =====================================================
+   11. آواتار و اطلاعات نویسنده
+===================================================== */
+
+.forum-author-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.forum-author-avatar {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    display: block;
+}
+
+.forum-avatar-default {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   12. واکنش‌گرایی
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .detail-topic-header {
+        padding: 23px 20px;
+    }
+
+    .detail-topic-header h1 {
+        font-size: 20px;
+    }
+
+    .detail-topic-author {
+        gap: 9px 14px;
+    }
+
+    .detail-topic-card .forum-card-body,
+    .detail-post-card .forum-card-body {
+        padding: 20px;
+    }
+
+    .detail-reply-card .forum-card-body {
+        padding: 22px 18px;
+    }
+
+    .detail-vote-panel {
+        min-width: 60px;
+        padding: 9px 5px;
+    }
+
+    .detail-vote-panel .vote-score {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .forum-card-header,
+    .forum-card-body {
+        padding: 14px;
+    }
+
+    .forum-card-header h3 {
+        font-size: 17px;
+    }
+
+    .forum-card-footer {
+        margin: 0 14px;
+        gap: 8px 14px;
+    }
+
+    .topic-layout,
+    .post-layout {
+        gap: 8px;
+    }
+
+    .vote-panel {
+        width: 38px;
+        flex-basis: 38px;
+    }
+
+    .topic-create-card {
+        padding: 22px 18px;
+        border-radius: 13px;
+    }
+
+    .topic-create-header h3 {
+        font-size: 21px;
+    }
+
+    .topic-create-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .topic-submit-btn,
+    .topic-cancel-btn {
+        width: 100%;
+    }
+
+    .topic-list-page {
+        padding-top: 24px !important;
+    }
+
+    .topic-list-hero {
+        padding: 32px 22px;
+        border-radius: 16px;
+    }
+
+    .topic-list-hero h1 {
+        font-size: 23px;
+    }
+
+    .topic-list-hero p {
+        font-size: 13px;
+    }
+
+    .topic-search-card {
+        padding: 18px;
+    }
+
+    .topic-list-card-body {
+        padding: 18px;
+    }
+
+    .topic-list-title {
+        font-size: 16px;
+    }
+
+    .topic-list-meta {
+        gap: 8px;
+    }
+
+    .detail-topic-header h1 {
+        font-size: 18px;
+    }
+
+    .detail-topic-author {
+        flex-direction: row;
+        gap: 8px 14px;
+    }
+
+    .detail-topic-card .topic-layout,
+    .detail-post-card .post-layout {
+        gap: 14px;
+    }
+
+    .detail-topic-content,
+    .detail-post-content {
+        font-size: 14px;
+    }
+
+    .detail-section-heading h2,
+    .detail-reply-heading h2 {
+        font-size: 18px;
+    }
+
+    .detail-post-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+
+/* ==============================
+   Leaderboard - Top 10 Members
+============================== */
+
+.topic-sidebar {
+    direction: rtl;
+}
+
+.leaderboard-card,
+.leaderboard-rewards {
+    background: var(--white);
+    border: 1px solid rgba(23, 43, 69, 0.09);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(23, 43, 69, 0.06);
+}
+
+.leaderboard-header {
+    padding: 22px 20px;
+    background: linear-gradient(135deg, var(--navy), #294563);
+    color: var(--white);
+}
+
+.leaderboard-eyebrow {
+    display: block;
+    color: var(--light-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.leaderboard-header h4 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.leaderboard-header p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+}
+
+.leaderboard-list {
+    padding: 8px 16px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(23, 43, 69, 0.08);
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.leaderboard-rank {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.leaderboard-item:nth-child(1) .leaderboard-rank {
+    background: var(--gold);
+    color: #fff;
+}
+
+.leaderboard-item:nth-child(2) .leaderboard-rank {
+    background: #AEB8C2;
+    color: #fff;
+}
+
+.leaderboard-item:nth-child(3) .leaderboard-rank {
+    background: #B77A50;
+    color: #fff;
+}
+
+.leaderboard-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--background);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.leaderboard-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.leaderboard-member-info {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.leaderboard-member-info strong {
+    color: var(--navy);
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leaderboard-member-info span {
+    color: #89929D;
+    font-size: 10px;
+}
+
+.leaderboard-score {
+    flex-shrink: 0;
+    color: #9B762F;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.leaderboard-score small {
+    display: block;
+    color: #89929D;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.leaderboard-empty {
+    padding: 25px 10px;
+    color: #89929D;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Rewards */
+
+.leaderboard-rewards {
+    padding: 20px;
+    background: linear-gradient(180deg, #fff 0%, #FAF7EF 100%);
+}
+
+.rewards-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.rewards-header > span {
+    display: inline-flex;
+    width: 45px;
+    height: 45px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(198, 160, 82, 0.15);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.rewards-header h4 {
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.rewards-header p {
+    color: #7D8792;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.9;
+}
+
+.reward-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    border: 1px solid rgba(198, 160, 82, 0.25);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.reward-item strong {
+    color: #9B762F;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.reward-item span {
+    color: var(--navy);
+    font-size: 12px;
+}
+
+.rewards-note {
+    margin: 14px 0 0;
+    color: #89929D;
+    font-size: 10px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+    .topic-sidebar {
+        order: 0;
+    }
+
+    .topic-main-content {
+        order: 1;
+    }
+}
+
+@media (max-width: 576px) {
+    .leaderboard-header {
+        padding: 18px;
+    }
+
+    .leaderboard-list {
+        padding: 6px 12px;
+    }
+
+    .leaderboard-rewards {
+        padding: 16px;
+    }
+}
+
+
+/* ==============================
+   Forum Statistics Card
+============================== */
+
+.forum-stats-card {
+    direction: rtl;
+    text-align: right;
+    background: #FFFFFF;
+    border: 1px solid rgba(23, 43, 69, 0.08);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(23, 43, 69, 0.06);
+}
+
+/* Header */
+
+.forum-stats-header {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #EEE9DF;
+}
+
+.forum-stats-header h4 {
+    color: #172B45;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.forum-stats-header p {
+    color: #87909B;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* Each statistic row */
+
+.forum-stat-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    direction: rtl;
+    padding: 13px 12px;
+    margin-bottom: 10px;
+    background: #F8F7F3;
+    border-radius: 13px;
+    cursor: default;
+}
+
+.forum-stat-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Icon */
+
+.forum-stat-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(198, 160, 82, 0.15);
+    font-size: 1.3rem;
+}
+
+/* Text and number */
+
+.forum-stat-item div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 10px;
+}
+
+.forum-stat-item div span {
+    color: #263445;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.forum-stat-item strong {
+    color: #172B45;
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-right: auto;
+    direction: ltr;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+    .forum-stats-card {
+        padding: 18px;
+    }
+
+    .forum-stat-item {
+        padding: 11px;
+    }
+}
+
+
+
+/* =====================================================
+   چیدمان دو ستونه صفحه جزئیات تاپیک
+===================================================== */
+
+.topic-detail-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 24px;
+    direction: rtl;
+}
+
+.topic-detail-layout > .forum-detail-sidebar,
+.topic-detail-layout > .topic-detail-main {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: none;
+    order: 0;
+}
+
+/* نمایشگرهای کوچک */
+
+@media (max-width: 767px) {
+    .topic-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* چیدمان صفحه جزئیات تاپیک */
+
+.topic-detail-layout {
+    display: grid !important;
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 24px;
+    direction: rtl;
+}
+
+.topic-detail-layout > .forum-detail-sidebar,
+.topic-detail-layout > .topic-detail-main {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    flex: none !important;
+    order: 0 !important;
+}
+
+@media (max-width: 767.98px) {
+    .topic-detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+
+/* پیام وضعیت رأی‌دهی */
+.vote-message {
+    display: none;
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fff3cd;
+    color: #856404;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.vote-message.show {
+    display: block;
+}
+
+
+/* آیکون‌های اطلاعات موضوع */
+.topic-list-meta-details span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.topic-list-meta-details i {
+    font-size: 14px;
+    color: var(--gold);
+}
+
+
+/* آیکون‌های اطلاعات موضوع */
+.topic-list-meta-details span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.topic-list-meta-details svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* آیکون‌های تاریخ و ساعت در جزئیات سؤال */
+.detail-topic-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.detail-topic-meta svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

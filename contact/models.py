@@ -1,20 +1,34 @@
 from django.db import models
-
+from django.conf import settings
 # Create your models here.
 
-from django.db import models
-
-
 class ContactMessage(models.Model):
+    
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="contact_messages",
+        verbose_name="کاربر ارسال‌کننده"
+    )
+    
     name = models.CharField(
         max_length=100,
         verbose_name="نام و نام خانوادگی"
     )
-    email = models.EmailField(verbose_name="ایمیل")
+    
+    email = models.EmailField(
+        blank=True,
+        verbose_name="ایمیل"
+    )
+
     subject = models.CharField(
         max_length=200,
+        blank=True,
         verbose_name="موضوع پیام"
     )
+        
     message = models.TextField(verbose_name="متن پیام")
     created_at = models.DateTimeField(
         auto_now_add=True,

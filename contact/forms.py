@@ -66,3 +66,28 @@ class ContactMessageForm(forms.ModelForm):
             )
 
         return message
+
+
+class FooterFeedbackForm(forms.ModelForm):
+
+    class Meta:
+        model = ContactMessage
+        fields = ["message"]
+
+        widgets = {
+            "message": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 3,
+                "placeholder": "پیشنهاد یا انتقاد خود را بنویسید...",
+            }),
+        }
+
+    def clean_message(self):
+        message = self.cleaned_data["message"].strip()
+
+        if len(message) < 10:
+            raise forms.ValidationError(
+                "متن پیام باید حداقل ۱۰ کاراکتر باشد."
+            )
+
+        return message

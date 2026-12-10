@@ -1901,3 +1901,50 @@ body:has(.topic-create-page) main {
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
+.reward-item {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.reward-item::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #B5AA98;
+    bottom: -100px;
+    left: -85px;
+    opacity: 0;
+    transition: all 0.45s ease;
+    z-index: -1;
+}
+
+.reward-item:hover::before {
+    bottom: -55px;
+    left: -6px;
+    opacity: 1;
+}
+
+.reward-item .reward-hover-number {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    color: #172B45;
+    font-size: 18px;
+    font-weight: 900;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    z-index: 1;
+}
+
+.reward-item:hover .reward-hover-number {
+    opacity: 1;
+}
+
+.reward-item .reward-title {
+    color: #172B45 !important;
+    font-weight: 900 !important;
+}

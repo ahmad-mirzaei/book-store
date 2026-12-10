@@ -114,8 +114,8 @@
 
                             {% if user.is_authenticated and user.id != topic.author_id and not topic.is_closed %}
                                 <form method="post"
-                                      action="{% url 'forum:vote_topic' topic.id %}"
-                                      class="ajax-vote-form">
+                                        action="{% url 'forum:vote_topic' topic.id %}"
+                                        class="ajax-vote-form">
                                     {% csrf_token %}
 
                                     <button type="submit" name="value" value="1"
@@ -185,8 +185,8 @@
 
                                     {% if user.is_authenticated and user.id == topic.author_id and not topic.is_solved and not topic.is_closed and not post.is_accepted %}
                                         <form method="post"
-                                              action="{% url 'forum:accept_post' post.id %}"
-                                              class="mt-4">
+                                                action="{% url 'forum:accept_post' post.id %}"
+                                                class="mt-4">
                                             {% csrf_token %}
                                             <button type="submit" class="btn accept-answer-btn">
                                                 ✓ پذیرفتن این پاسخ
@@ -204,8 +204,8 @@
 
                                     {% if user.is_authenticated and user.id != post.author_id and not topic.is_closed %}
                                         <form method="post"
-                                              action="{% url 'forum:vote_post' post.id %}"
-                                              class="ajax-vote-form">
+                                                action="{% url 'forum:vote_post' post.id %}"
+                                                class="ajax-vote-form">
                                             {% csrf_token %}
 
                                             <button type="submit" name="value" value="1"

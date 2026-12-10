@@ -75,6 +75,12 @@ class Topic(models.Model):
         verbose_name = "موضوع"
         verbose_name_plural = "موضوعات"
         ordering = ["-created_at"]
+        indexes = [
+            models.Index(
+                fields=["is_approved", "-created_at"],
+                name="topic_approved_date_idx",
+            ),
+        ]
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -121,6 +127,16 @@ class Post(models.Model):
                 fields=["topic"],
                 condition=models.Q(is_accepted=True),
                 name="unique_accepted_post_per_topic",
+            ),
+        ]
+        indexes = [
+            models.Index(
+                fields=["topic", "is_approved"],
+                name="post_topic_approved_idx",
+            ),
+            models.Index(
+                fields=["author", "is_approved"],
+                name="post_author_approved_idx",
             ),
         ]
 
