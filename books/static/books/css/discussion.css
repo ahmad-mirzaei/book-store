@@ -1,0 +1,235 @@
+/* Main discussion section */
+
+.book-discussion {
+    border: 1px solid #e8e2d6;
+    border-radius: 14px;
+}
+
+.discussion-heading h4 {
+    color: #172b45;
+    font-weight: 800;
+}
+
+.discussion-heading p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+/* New question form */
+
+.discussion-new-question {
+    padding: 18px;
+    background: #f8f7f3;
+    border: 1px solid #e9e5db;
+    border-radius: 12px;
+}
+
+.discussion-textarea {
+    resize: vertical;
+    min-height: 90px;
+    border-radius: 10px;
+    border-color: #ddd5c6;
+    font-family: inherit;
+    line-height: 1.9;
+}
+
+.discussion-textarea:focus {
+    border-color: #c6a052;
+    box-shadow: 0 0 0 0.2rem rgba(198, 160, 82, 0.15);
+}
+
+.discussion-submit-btn {
+    background: #172b45;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.discussion-submit-btn:hover {
+    background: #c6a052;
+    color: #172b45;
+}
+
+/* Login message */
+
+.discussion-login-message {
+    padding: 15px;
+    background: #f8f7f3;
+    border-radius: 10px;
+    line-height: 2;
+}
+
+.discussion-login-message a {
+    color: #b18736;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Messages */
+
+.discussion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.discussion-message {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px;
+    background: #fbfaf7;
+    border: 1px solid #e8e2d6;
+    border-radius: 12px;
+}
+
+.discussion-message-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.discussion-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.discussion-avatar,
+.discussion-avatar-placeholder {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #28a745;
+}
+
+.discussion-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f5ed;
+    color: #198754;
+    font-weight: 800;
+}
+
+.discussion-author-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.discussion-author-info strong {
+    color: #263445;
+    font-size: 14px;
+}
+
+.discussion-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.discussion-date {
+    color: #888;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.discussion-content {
+    margin-top: 16px;
+    color: #3c4652;
+    font-size: 14px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+/* Reply button */
+
+.discussion-reply-toggle {
+    margin-top: 12px;
+    padding: 5px 12px;
+    background: transparent;
+    color: #9b762f;
+    border: 1px solid #c6a052;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.discussion-reply-toggle:hover {
+    background: #c6a052;
+    color: #fff;
+}
+
+/* Reply form */
+
+.discussion-reply-form {
+    margin-top: 14px;
+    padding: 14px;
+    background: #f3f0e8;
+    border-radius: 10px;
+}
+
+/* Nested replies */
+
+.discussion-replies {
+    margin-top: 16px;
+    margin-right: 18px;
+    padding-right: 15px;
+    border-right: 2px solid #c6a052;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.discussion-replies .discussion-message {
+    background: #fff;
+    padding: 14px;
+}
+
+@media (max-width: 576px) {
+
+    .book-discussion {
+        padding: 16px !important;
+    }
+
+    .discussion-message {
+        padding: 13px;
+    }
+
+    .discussion-message-header {
+        align-items: flex-start;
+    }
+
+    .discussion-date {
+        width: 100%;
+        padding-right: 54px;
+    }
+
+    .discussion-replies {
+        margin-right: 8px;
+        padding-right: 10px;
+    }
+
+    .discussion-avatar,
+    .discussion-avatar-placeholder {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+}

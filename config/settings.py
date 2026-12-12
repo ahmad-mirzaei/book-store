@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 from datetime import timedelta
+from django.templatetags.static import static
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -27,7 +28,13 @@ SECRET_KEY = os.getenv("SECRET_KEY")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "").split(",")
+# ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "").split(",")
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv("ALLOWED_HOSTS", "").split(",")
+    if host.strip()
+]
 
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
@@ -42,6 +49,7 @@ SESSION_COOKIE_AGE = 7200
 INSTALLED_APPS = [
     "django_jalali",
 
+    "unfold",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -176,11 +184,13 @@ MEDIA_ROOT = BASE_DIR / "media"
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# MAILERS = {
+#     'default': {
+#         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+#     },
+# }
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 CACHES = {
     "default": {
@@ -217,3 +227,56 @@ AXES_ENABLE_RETRY_AFTER_HEADER = True
 AXES_USERNAME_FORM_FIELD = "phone"
 
 AXES_LOCKOUT_CALLABLE = "accounts.views.lockout_view"
+
+
+
+
+UNFOLD = {
+    # هویت پنل
+    "SITE_TITLE": "پنل مدیریت",
+    "SITE_HEADER": "پایتون، فراتر از کد",
+    "SITE_SUBHEADER": "پنل مدیریت انجمن و فروشگاه",
+    "SITE_URL": "/",
+    "SITE_SYMBOL": "menu_book",
+    "DASHBOARD_CALLBACK": "config.admin_dashboard.dashboard_callback",
+
+    # امکانات رابط کاربری
+    "SHOW_HISTORY": True,
+    "SHOW_VIEW_ON_SITE": True,
+    "SHOW_BACK_BUTTON": True,
+    "SHOW_UI_WARNINGS": False,
+
+    # ظاهر
+    "BORDER_RADIUS": "12px",
+
+    # رنگ اصلی: سرمه‌ای
+    "COLORS": {
+        "primary": {
+            "50": "oklch(97% 0.02 250)",
+            "100": "oklch(93% 0.04 250)",
+            "200": "oklch(85% 0.07 250)",
+            "300": "oklch(75% 0.10 250)",
+            "400": "oklch(65% 0.12 250)",
+            "500": "oklch(50% 0.13 250)",
+            "600": "oklch(40% 0.12 250)",
+            "700": "oklch(32% 0.10 250)",
+            "800": "oklch(25% 0.08 250)",
+            "900": "oklch(20% 0.06 250)",
+            "950": "oklch(15% 0.04 250)",
+        },
+    },
+
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": True,
+    },
+    
+    "CHANGEFORM": {
+    "show_actions": True,
+        },
+    
+    "SCRIPTS": [
+    lambda request: static("js/admin_actions.js"),
+    ],
+    
+}

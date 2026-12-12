@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.exceptions import ValidationError
 # Create your models here.
 
 class Category(models.Model):
@@ -49,28 +50,63 @@ class BookImage(models.Model):
     def __str__(self):
         return f"تصویر {self.book.title}"
 
+
 class BookReview(models.Model):
-    book = models.ForeignKey(Book, 
-                            on_delete=models.CASCADE, 
-                            related_name="reviews", verbose_name = "کتاب"
-                            )
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, 
-                            on_delete=models.CASCADE, 
-                            related_name="book_reviews", verbose_name = "کاربر"
-                            ) 
-    rating = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), 
-                                                        MaxValueValidator(5)], 
-                                                        verbose_name = "امتیاز"
-                                                        )
-    comment = models.TextField(verbose_name = "متن نظر")
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name = "تاریخ ثبت")
-    is_approved = models.BooleanField(default=False, verbose_name="تأیید شده")
+    book = models.ForeignKey(
+        Book,
+        on_delete=models.CASCADE,
+        related_name="reviews",
+        verbose_name="کتاب"
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="book_reviews",
+        verbose_name="کاربر"
+    )
+
+    parent = models.ForeignKey(
+        "self",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="replies",
+        verbose_name="پاسخ به"
+    )
+
+    comment = models.TextField(
+        verbose_name="متن نظر"
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name="تاریخ ثبت"
+    )
+
+    is_approved = models.BooleanField(
+        default=False,
+        verbose_name="تأیید شده"
+    )
 
     class Meta:
-        verbose_name = "نظر کتاب"
-        verbose_name_plural = "نظرات کتاب"
+        verbose_name = "نظر و پرسش کتاب"
+        verbose_name_plural = "نظرات و پرسش‌های کتاب"
         ordering = ["-created_at"]
-        constraints = [models.UniqueConstraint(fields=["book", "user"], name="unique_user_book_review")]
+
+    def clean(self):
+        super().clean()
+
+        if self.parent_id:
+            if self.parent.book_id != self.book_id:
+                raise ValidationError(
+                    "پاسخ باید متعلق به همان کتاب باشد."
+                )
+
+            if self.parent.parent_id is not None:
+                raise ValidationError(
+                    "امکان پاسخ به پاسخ‌ها وجود ندارد."
+                )
 
     def __str__(self):
         return f"{self.user} - {self.book.title}"
@@ -117,4 +153,6 @@ class BookRating(models.Model):
 
     def __str__(self):
         return f"{self.user} - {self.book.title}: {self.rating}"
+
+
 

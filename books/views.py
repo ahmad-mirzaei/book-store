@@ -1,15 +1,20 @@
-from django.shortcuts import render
 from django.shortcuts import render, get_object_or_404, redirect
-from django.db.models import Q, Avg, Count
+from django.db.models import Avg, Count
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib import messages
-from .models import BookReview
-from django.http import JsonResponse
-from .models import Book, Category, BookReview, BookRating
+from django.core.exceptions import ValidationError
 from django.http import JsonResponse
 from django.db import IntegrityError, transaction
+
+from .models import (
+    Book,
+    Category,
+    BookReview,
+    BookRating,
+)
 from .forms import BookReviewForm
+
 from forum.models import Topic, Post
 from accounts.models import User
 
@@ -39,6 +44,34 @@ def home(request):
 
     return render(request, "books/home.html", context)
 
+
+
+def build_review_tree(reviews):
+    """
+    ساختاردهی نظرات و پاسخ‌ها برای نمایش زیر نظر اصلی.
+    """
+
+    review_map = {}
+
+    for review in reviews:
+        review.replies_list = []
+        review_map[review.pk] = review
+
+    roots = []
+
+    for review in reviews:
+        if review.parent_id is None:
+            roots.append(review)
+
+        elif review.parent_id in review_map:
+            parent = review_map[review.parent_id]
+            parent.replies_list.append(review)
+
+    return roots
+
+
+
+
 def book_detail(request, pk):
     book = get_object_or_404(
         Book,
@@ -46,41 +79,57 @@ def book_detail(request, pk):
         is_active=True
     )
 
-    # دریافت نظرات تأییدشده
-    reviews = book.reviews.filter(
-        is_approved=True
-    ).select_related("user")
+    # دریافت نظرات و پاسخ‌های تأییدشده
+    reviews = list(
+        book.reviews.filter(
+            is_approved=True
+        ).select_related(
+            "user",
+            "parent"
+        ).order_by("created_at")
+    )
 
-    # محاسبه میانگین امتیاز نظرات
-    review_stats = reviews.aggregate(
+    # محاسبه میانگین و تعداد امتیازها از BookRating
+    rating_stats = book.ratings.aggregate(
         average=Avg("rating"),
         count=Count("id")
     )
 
-    average_rating = review_stats["average"]
-    rating_count = review_stats["count"]
+    average_rating = rating_stats["average"]
+    rating_count = rating_stats["count"]
 
-    # فرم ثبت نظر
-    review_form = BookReviewForm()
-
-    # بررسی نظر قبلی کاربر
-    user_review_exists = False
+    # دریافت امتیاز ثبت‌شده کاربر فعلی
+    user_rating = None
 
     if request.user.is_authenticated:
-        user_review_exists = book.reviews.filter(
+        user_rating = book.ratings.filter(
             user=request.user
-        ).exists()
+        ).values_list(
+            "rating",
+            flat=True
+        ).first()
+
+    # ساختاردهی نظرات و پاسخ‌ها
+    review_roots = build_review_tree(reviews)
+
+    review_form = BookReviewForm()
 
     context = {
         "book": book,
-        "reviews": reviews,
+        "reviews": review_roots,
         "average_rating": average_rating,
         "rating_count": rating_count,
+        "user_rating": user_rating,
         "review_form": review_form,
-        "user_review_exists": user_review_exists,
     }
 
-    return render(request, "books/detail.html", context)
+    return render(
+        request,
+        "books/detail.html",
+        context
+    )
+
+
 
 
 
@@ -93,59 +142,131 @@ def add_book_review(request, pk):
         is_active=True
     )
 
-    if BookReview.objects.filter(
-        book=book,
-        user=request.user
-    ).exists():
-        messages.error(
-            request,
-            "شما قبلاً برای این کتاب نظر ثبت کرده‌اید."
+    parent_id = request.POST.get("parent_id", "").strip()
+
+    # ثبت پاسخ به نظر اصلی
+    if parent_id:
+        parent = get_object_or_404(
+            BookReview,
+            pk=parent_id,
+            book=book,
+            is_approved=True,
+            parent__isnull=True
         )
-        return redirect("book_detail", pk=book.pk)
 
-    form = BookReviewForm(request.POST)
+        content = request.POST.get("comment", "").strip()
 
-    if form.is_valid():
+        if not content or len(content) < 10 or len(content) > 2000:
+            messages.error(
+                request,
+                "متن پاسخ باید بین ۱۰ تا ۲۰۰۰ کاراکتر باشد."
+            )
+            return redirect("book_detail", pk=book.pk)
+
+        review = BookReview(
+            book=book,
+            user=request.user,
+            parent=parent,
+            comment=content,
+        )
+
         try:
-            with transaction.atomic():
-                review = form.save(commit=False)
-                review.book = book
-                review.user = request.user
-                review.save()
+            review.full_clean()
+            review.save()
 
             messages.success(
                 request,
-                "نظر شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
+                "پاسخ شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
             )
 
-        except IntegrityError:
+        except ValidationError:
             messages.error(
                 request,
-                "شما قبلاً برای این کتاب نظر ثبت کرده‌اید."
+                "اطلاعات پاسخ معتبر نیست."
             )
+
+        return redirect("book_detail", pk=book.pk)
+
+    # ثبت نظر یا پرسش اصلی
+    form = BookReviewForm(request.POST)
+
+    if form.is_valid():
+        review = form.save(commit=False)
+        review.book = book
+        review.user = request.user
+        review.parent = None
+        review.save()
+
+        messages.success(
+            request,
+            "پیام شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
+        )
 
     else:
         messages.error(
             request,
-            "اطلاعات نظر معتبر نیست. لطفاً دوباره بررسی کنید."
+            "اطلاعات پیام معتبر نیست. لطفاً دوباره بررسی کنید."
         )
 
     return redirect("book_detail", pk=book.pk)
 
 
 
+
+@login_required
+@require_POST
+def add_book_discussion(request, pk):
+    book = get_object_or_404(
+        Book,
+        pk=pk,
+        is_active=True
+    )
+
+    content = request.POST.get("content", "").strip()
+    parent_id = request.POST.get("parent_id", "").strip()
+
+    if not content:
+        messages.error(
+            request,
+            "متن پیام نمی‌تواند خالی باشد."
+        )
+        return redirect("book_detail", pk=book.pk)
+
+    parent = None
+
+    if parent_id:
+        parent = get_object_or_404(
+            pk=parent_id,
+            book=book,
+            is_approved=True
+        )
+
+        # جلوگیری از پاسخ به پاسخ
+        if parent.parent_id is not None:
+            messages.error(
+                request,
+                "امکان پاسخ به پاسخ‌ها وجود ندارد."
+            )
+            return redirect("book_detail", pk=book.pk)
+    
+    return redirect("book_detail", pk=book.pk)
+
+
+
 @require_POST
 def add_book_rating(request, pk):
-    # بررسی ورود کاربر
     if not request.user.is_authenticated:
         return JsonResponse({
             "success": False,
             "message": "برای ثبت امتیاز، ابتدا وارد حساب کاربری خود شوید."
         }, status=401)
 
-    book = get_object_or_404(Book, pk=pk, is_active=True)
+    book = get_object_or_404(
+        Book,
+        pk=pk,
+        is_active=True
+    )
 
-    # اعتبارسنجی امتیاز
     try:
         rating = int(request.POST.get("rating"))
     except (TypeError, ValueError):
@@ -160,7 +281,6 @@ def add_book_rating(request, pk):
             "message": "امتیاز باید بین ۱ تا ۵ باشد."
         }, status=400)
 
-    # ثبت یا به‌روزرسانی امتیاز
     BookRating.objects.update_or_create(
         book=book,
         user=request.user,
@@ -170,6 +290,5 @@ def add_book_rating(request, pk):
     return JsonResponse({
         "success": True,
         "rating": rating,
-        "message": "امتیاز شما ثبت شد."
+        "message": "امتیاز شما ثبت یا به‌روزرسانی شد."
     })
-

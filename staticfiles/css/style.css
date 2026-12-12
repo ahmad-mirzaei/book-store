@@ -2438,8 +2438,7 @@ body:has(.home-page) main {
     font-size: 17px;
 }
 
-.profile-side-link:hover,
-.profile-side-link.active {
+.profile-side-link:hover{
     background: rgba(255, 255, 255, 0.14);
     color: #FFD343;
 }

@@ -1,0 +1,106 @@
+
+{% load static %}
+{% load jalali_tags %}
+
+<div class="{% if review.parent_id %}review-reply{% else %}review-item{% endif %}">
+
+    <div class="review-header">
+
+        <div class="review-user">
+
+            {% if review.user.profile_image %}
+                <img src="{{ review.user.profile_image.url }}"
+                     alt="{{ review.user.phone }}"
+                     class="review-avatar">
+            {% else %}
+                <div class="review-avatar-placeholder">
+                    {{ review.user.phone|first|upper }}
+                </div>
+            {% endif %}
+
+            <div class="review-user-info">
+
+                <div class="review-user-name">
+
+                    <strong>
+                        {{ review.user.full_name|default:review.user.phone }}
+                    </strong>
+
+                    {% if review.user.is_superuser or review.user.is_staff %}
+                        <span class="review-role admin-role">
+                            <i class="bi bi-shield-check"></i>
+                            مدیر سایت
+                        </span>
+                    {% else %}
+                        <span class="review-role user-role">
+                            <i class="bi bi-person-check"></i>
+                            کاربر
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="review-date">
+            <span class="review-date-icon">🕒</span>
+            <span>{{ review.created_at|jalali_datetime }}</span>
+        </div>
+
+    </div>
+
+    <p class="review-comment">
+        {{ review.comment|linebreaksbr }}
+    </p>
+
+    {% if not review.parent_id and user.is_authenticated %}
+
+        <button type="button"
+                class="discussion-reply-toggle"
+                data-target="reply-form-{{ review.pk }}">
+            پاسخ به این نظر
+        </button>
+
+        <form method="POST"
+              action="{% url 'add_book_review' book.pk %}"
+              id="reply-form-{{ review.pk }}"
+              class="discussion-reply-form d-none">
+
+            {% csrf_token %}
+
+            <input type="hidden"
+                   name="parent_id"
+                   value="{{ review.pk }}">
+
+            <textarea name="comment"
+                      class="form-control discussion-textarea"
+                      rows="3"
+                      minlength="10"
+                      maxlength="2000"
+                      placeholder="پاسخ خود را بنویسید..."
+                      required></textarea>
+
+            <button type="submit"
+                    class="btn discussion-submit-btn mt-2">
+                ارسال پاسخ
+            </button>
+
+        </form>
+
+    {% endif %}
+
+    {% if review.replies_list %}
+
+        <div class="discussion-replies">
+
+            {% for reply in review.replies_list %}
+                {% include "books/partials/review_message.html" with review=reply book=book %}
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</div>

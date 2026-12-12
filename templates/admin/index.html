@@ -1,0 +1,415 @@
+
+{% extends "admin/base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+    داشبورد مدیریت | {{ site_title }}
+{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block branding %}
+    {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard" dir="rtl">
+
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div>
+            <span class="dashboard-eyebrow">
+                مدیریت انجمن و فروشگاه
+            </span>
+
+            <h1>داشبورد مدیریت</h1>
+
+            <p>
+                نمای کلی عملکرد فروشگاه کتاب و انجمن برنامه‌نویسی
+            </p>
+        </div>
+
+        <div class="dashboard-header-mark">
+            <span class="material-symbols-outlined">dashboard</span>
+        </div>
+    </div>
+
+
+    <!-- Store Statistics -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>نمای کلی فروشگاه</h2>
+                <p>خلاصه‌ای از وضعیت فعلی فروشگاه</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid dashboard-grid-main">
+
+            <!-- Sales -->
+            <div class="dashboard-card dashboard-card-sales">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">payments</span>
+                    </span>
+
+                    <span class="dashboard-card-caption">درآمد کل</span>
+                </div>
+
+                <div class="card-label">مجموع فروش پرداخت‌شده</div>
+                <div class="card-value">{{ total_sales }}</div>
+                <div class="card-note">تومان</div>
+            </div>
+
+            <!-- Orders -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">shopping_bag</span>
+                    </span>
+
+                    <span class="dashboard-card-caption">فروش</span>
+                </div>
+
+                <div class="card-label">کل سفارش‌ها</div>
+                <div class="card-value">{{ total_orders }}</div>
+
+                <div class="card-note">
+                    پرداخت‌شده: {{ paid_orders_count }}
+                </div>
+            </div>
+
+            <!-- Users -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">group</span>
+                    </span>
+
+                    <span class="dashboard-card-caption">اعضا</span>
+                </div>
+
+                <div class="card-label">کاربران ثبت‌نام‌شده</div>
+                <div class="card-value">{{ total_users }}</div>
+
+                <div class="card-note">مجموع حساب‌های کاربری</div>
+            </div>
+
+            <!-- Books -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">menu_book</span>
+                    </span>
+
+                    <span class="dashboard-card-caption">محصولات</span>
+                </div>
+
+                <div class="card-label">کتاب‌های فروشگاه</div>
+                <div class="card-value">{{ total_books }}</div>
+
+                <div class="card-note">
+                    کتاب فعال: {{ active_books }}
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Forum Statistics -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>آمار انجمن برنامه‌نویسی</h2>
+                <p>نمای کلی فعالیت کاربران و محتوای انجمن</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid dashboard-grid-forum">
+
+            <!-- Topics -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">forum</span>
+                    </span>
+
+                    <span class="dashboard-card-caption">موضوعات</span>
+                </div>
+
+                <div class="card-label">کل پرسش‌های ثبت‌شده</div>
+                <div class="card-value">{{ total_topics }}</div>
+
+                <div class="card-note">مجموع موضوعات انجمن</div>
+            </div>
+
+            <!-- Posts -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">question_answer</span>
+                    </span>
+
+                    <span class="dashboard-card-caption">پاسخ‌ها</span>
+                </div>
+
+                <div class="card-label">کل پاسخ‌های ثبت‌شده</div>
+                <div class="card-value">{{ total_posts }}</div>
+
+                <div class="card-note">مجموع پاسخ‌های کاربران</div>
+            </div>
+
+            <!-- Active Forum Users -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">groups</span>
+                    </span>
+
+                    <span class="dashboard-card-caption">مشارکت</span>
+                </div>
+
+                <div class="card-label">کاربران فعال انجمن</div>
+                <div class="card-value">{{ active_forum_users }}</div>
+
+                <div class="card-note">
+                    کاربران دارای حداقل یک پرسش یا پاسخ
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Orders and Content -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>وضعیت سفارش‌ها و محتوا</h2>
+                <p>مواردی که نیازمند بررسی و پیگیری هستند</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid dashboard-grid-secondary">
+
+            <!-- Pending Orders -->
+            <div class="dashboard-card dashboard-card-warning">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">hourglass_top</span>
+                    </span>
+                </div>
+
+                <div class="card-label">در انتظار پرداخت</div>
+                <div class="card-value">{{ pending_orders_count }}</div>
+            </div>
+
+            <!-- Cancelled Orders -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">cancel</span>
+                    </span>
+                </div>
+
+                <div class="card-label">سفارش‌های لغوشده</div>
+                <div class="card-value">{{ cancelled_orders_count }}</div>
+            </div>
+
+            <!-- Out of Stock -->
+            <div class="dashboard-card dashboard-card-danger">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">inventory_2</span>
+                    </span>
+                </div>
+
+                <div class="card-label">کتاب‌های ناموجود</div>
+                <div class="card-value">{{ out_of_stock }}</div>
+            </div>
+
+            <!-- Pending Reviews -->
+            <div class="dashboard-card dashboard-card-warning">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">rate_review</span>
+                    </span>
+                </div>
+
+                <div class="card-label">نظرات تأییدنشده</div>
+                <div class="card-value">{{ pending_reviews }}</div>
+            </div>
+
+            <!-- Pending Topics -->
+            <div class="dashboard-card dashboard-card-warning">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">forum</span>
+                    </span>
+                </div>
+
+                <div class="card-label">پرسش‌های تأییدنشده انجمن</div>
+                <div class="card-value">{{ pending_topics }}</div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Quick Links -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>دسترسی سریع</h2>
+                <p>دسترسی مستقیم به بخش‌های پرکاربرد مدیریت</p>
+            </div>
+        </div>
+
+        <div class="dashboard-links">
+
+            <a href="{% url 'admin:orders_order_changelist' %}"
+               class="dashboard-link">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <span>مدیریت سفارش‌ها</span>
+                <span class="material-symbols-outlined dashboard-link-arrow">arrow_back</span>
+            </a>
+
+            <a href="{% url 'admin:books_book_changelist' %}"
+               class="dashboard-link">
+                <span class="material-symbols-outlined">menu_book</span>
+                <span>مدیریت کتاب‌ها</span>
+                <span class="material-symbols-outlined dashboard-link-arrow">arrow_back</span>
+            </a>
+
+            <a href="{% url 'admin:books_bookreview_changelist' %}"
+               class="dashboard-link">
+                <span class="material-symbols-outlined">reviews</span>
+                <span>بررسی نظرات کتاب</span>
+                <span class="material-symbols-outlined dashboard-link-arrow">arrow_back</span>
+            </a>
+
+            <a href="{% url 'admin:forum_topic_changelist' %}"
+               class="dashboard-link">
+                <span class="material-symbols-outlined">forum</span>
+                <span>مدیریت پرسش‌های انجمن</span>
+                <span class="material-symbols-outlined dashboard-link-arrow">arrow_back</span>
+            </a>
+
+            <a href="{% url 'admin:forum_post_changelist' %}"
+               class="dashboard-link">
+                <span class="material-symbols-outlined">question_answer</span>
+                <span>مدیریت پاسخ‌های انجمن</span>
+                <span class="material-symbols-outlined dashboard-link-arrow">arrow_back</span>
+            </a>
+
+            <a href="{% url 'admin:accounts_user_changelist' %}"
+               class="dashboard-link">
+                <span class="material-symbols-outlined">manage_accounts</span>
+                <span>مدیریت کاربران</span>
+                <span class="material-symbols-outlined dashboard-link-arrow">arrow_back</span>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- Recent Orders -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>آخرین سفارش‌ها</h2>
+                <p>آخرین سفارش‌های ثبت‌شده در فروشگاه</p>
+            </div>
+
+            <a href="{% url 'admin:orders_order_changelist' %}"
+               class="dashboard-view-all">
+                مشاهده همه
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+        </div>
+
+        <div class="dashboard-table-wrap">
+
+            <table class="dashboard-table">
+
+                <thead>
+                    <tr>
+                        <th>شناسه</th>
+                        <th>مشتری</th>
+                        <th>شماره تماس</th>
+                        <th>مبلغ</th>
+                        <th>وضعیت</th>
+                        <th>تاریخ</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for order in recent_orders %}
+                        <tr>
+
+                            <td>
+                                <a class="dashboard-order-id"
+                                   href="{% url 'admin:orders_order_change' order.pk %}">
+                                    #{{ order.id }}
+                                </a>
+                            </td>
+
+                            <td class="dashboard-customer">
+                                {{ order.full_name }}
+                            </td>
+
+                            <td>{{ order.phone }}</td>
+
+                            <td class="dashboard-amount">
+                                {{ order.total_amount }} تومان
+                            </td>
+
+                            <td>
+                                <span class="dashboard-status
+                                    {% if order.status == 'paid' %}
+                                        status-paid
+                                    {% elif order.status == 'pending' %}
+                                        status-pending
+                                    {% elif order.status == 'cancelled' %}
+                                        status-cancelled
+                                    {% endif %}
+                                ">
+                                    {{ order.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>{{ order.created_at_jalali }}</td>
+
+                        </tr>
+
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="dashboard-empty">
+                                <span class="material-symbols-outlined">inbox</span>
+                                <span>هنوز سفارشی ثبت نشده است.</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

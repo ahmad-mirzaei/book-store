@@ -1,81 +1,415 @@
+
 from django.contrib import admin
-from .models import Category, Book, BookImage, BookReview, BookRating
-from django.contrib.admin.helpers import ActionForm
-from django import forms
-from django.contrib.admin import ActionLocation
+from django.utils.html import format_html
+
+from unfold.admin import ModelAdmin, TabularInline
+
+from .models import (
+    Category,
+    Book,
+    BookImage,
+    BookReview,
+    BookRating,
+)
 
 
-class PersianActionForm(ActionForm):
-    action = forms.ChoiceField(label="", choices=[], required=False,)
+# ==================================================
+# تنظیمات عمومی
+# ==================================================
+
+LOW_STOCK_THRESHOLD = 5
+
+
+# ==================================================
+# Category Admin
+# ==================================================
 
 @admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
-    list_display = ("name",)
-    search_fields = ("name",)
-    
-class BookImageInline(admin.TabularInline):
-    model = BookImage
-    extra = 1
+class CategoryAdmin(ModelAdmin):
 
+    actions = ["delete_selected"]
+    actions_on_top = True
+    actions_on_bottom = True
+    actions_selection_counter = True
+    
+    list_display = (
+        "name",
+    )
+
+    search_fields = (
+        "name",
+    )
+
+    ordering = (
+        "name",
+    )
+
+    list_per_page = 20
+
+
+# ==================================================
+# Book Images Inline
+# ==================================================
+
+class BookImageInline(TabularInline):
+    
+    actions = ["delete_selected"]
+    actions_on_top = True
+    actions_on_bottom = True
+    actions_selection_counter = True
+    
+    model = BookImage
+
+    extra = 1
+    tab = True
+
+    verbose_name = "تصویر کتاب"
+    verbose_name_plural = "تصاویر تکمیلی کتاب"
+
+
+# ==================================================
+# Book Admin
+# ==================================================
 
 @admin.register(Book)
-class BookAdmin(admin.ModelAdmin):
+class BookAdmin(ModelAdmin):
+    
+
+    actions = ["delete_selected"]
+    actions_on_top = True
+    actions_on_bottom = True
+    actions_selection_counter = True
+    list_disable_select_all = False
+    
     list_display = (
+        "cover_preview",
         "title",
         "author",
         "category",
-        "edition",
         "price",
+        "edition",
+        "weight",
+        "pages",
+        "stock",
+        "stock_status",
+        "is_active",
+        "created_at",
+    )
+
+    list_display_links = (
+        "cover_preview",
+        "title",
+    )
+
+    list_filter = (
+        "category",
+        "is_active",
+        "created_at",
+    )
+
+    search_fields = (
+        "title",
+        "author",
+    )
+
+    list_editable = (
+        "price",
+        "edition",
         "weight",
         "pages",
         "stock",
         "is_active",
+    )
+
+    readonly_fields = (
+        "cover_preview",
         "created_at",
-        "updated_at",)
-    list_filter = ("category", "is_active")
-    search_fields = ("title", "author")
-    list_editable = ("edition","price", "weight", "pages", "stock", "is_active")
-    inlines = [BookImageInline]
-    
-    def get_action_choices(
-        self,
-        request,
-        default_choices=None,
-        action_location=ActionLocation.CHANGE_LIST
-    ):
-        return super().get_action_choices(
-            request,
-            default_choices=default_choices,
-            action_location=action_location
+        "updated_at",
+    )
+
+    fieldsets = (
+        (
+            "اطلاعات اصلی کتاب",
+            {
+                "fields": (
+                    "title",
+                    "author",
+                    "category",
+                    "description",
+                ),
+            },
+        ),
+        (
+            "مشخصات و قیمت",
+            {
+                "fields": (
+                    "price",
+                    "weight",
+                    "pages",
+                    "edition",
+                ),
+            },
+        ),
+        (
+            "تصویر و موجودی",
+            {
+                "fields": (
+                    "cover",
+                    "cover_preview",
+                    "stock",
+                    "is_active",
+                ),
+            },
+        ),
+        (
+            "اطلاعات سیستمی",
+            {
+                "classes": ("collapse",),
+                "fields": (
+                    "created_at",
+                    "updated_at",
+                ),
+            },
+        ),
+    )
+
+    inlines = (
+        BookImageInline,
+    )
+
+    list_select_related = (
+        "category",
+    )
+
+    ordering = (
+        "-created_at",
+    )
+
+    list_per_page = 20
+
+    save_on_top = True
+
+    # ----------------------------------------------
+    # پیش نمایش جلد
+    # ----------------------------------------------
+
+    @admin.display(description="جلد کتاب")
+    def cover_preview(self, obj):
+
+        if obj and obj.cover:
+
+            return format_html(
+                '<img src="{}" '
+                'style="width:48px;height:64px;'
+                'object-fit:cover;border-radius:7px;'
+                'border:1px solid #E5E7EB;" />',
+                obj.cover.url,
+            )
+
+        return format_html(
+            '<span style="color:#929EAC;font-size:11px;">'
+            'بدون تصویر'
+            '</span>'
+        )
+
+    # ----------------------------------------------
+    # وضعیت موجودی
+    # ----------------------------------------------
+
+    @admin.display(description="وضعیت موجودی")
+    def stock_status(self, obj):
+
+        if obj.stock <= 0:
+            label = "ناموجود"
+            background = "#FEE2E2"
+            color = "#991B1B"
+
+        elif obj.stock <= LOW_STOCK_THRESHOLD:
+            label = "موجودی کم"
+            background = "#FFF4D6"
+            color = "#9A6700"
+
+        else:
+            label = "موجود"
+            background = "#DCFCE7"
+            color = "#166534"
+
+        return format_html(
+            '<span style="background:{};color:{};'
+            'padding:5px 11px;border-radius:20px;'
+            'font-size:11px;font-weight:700;'
+            'white-space:nowrap;">{}</span>',
+            background,
+            color,
+            label,
+        )
+
+    # ----------------------------------------------
+    # وضعیت انتشار
+    # ----------------------------------------------
+
+    @admin.display(description="وضعیت انتشار")
+    def publication_status(self, obj):
+
+        if obj.is_active:
+            label = "منتشر شده"
+            background = "#DCFCE7"
+            color = "#166534"
+
+        else:
+            label = "پیش‌نویس"
+            background = "#F1F5F9"
+            color = "#475569"
+
+        return format_html(
+            '<span style="background:{};color:{};'
+            'padding:5px 11px;border-radius:20px;'
+            'font-size:11px;font-weight:700;">{}</span>',
+            background,
+            color,
+            label,
         )
 
 
-admin.site.site_header = "خوش آمدید"
-admin.site.site_title = "پنل مدیریت"
-admin.site.index_title = "به پنل مدیریت خوش آمدید"
-
+# ==================================================
+# Book Review Admin
+# ==================================================
 
 @admin.register(BookReview)
-class BookReviewAdmin(admin.ModelAdmin):
+class BookReviewAdmin(ModelAdmin):
+    
+    actions = ["delete_selected"]
+    actions_on_top = True
+    actions_on_bottom = True
+    actions_selection_counter = True
+    
     list_display = (
+        "id",
         "book",
         "user",
-        "rating",
+        "parent_display",
+        "message_preview",
         "is_approved",
         "created_at",
     )
-    list_filter = ("is_approved", "rating", "created_at")
-    search_fields = ("book__title", "user__username", "comment")
-    list_editable = ("is_approved",)
-    readonly_fields = ("created_at",)
 
+    list_display_links = (
+        "id",
+        "book",
+    )
+
+    list_filter = (
+        "is_approved",
+        "created_at",
+        "book",
+    )
+
+    search_fields = (
+        "book__title",
+        "user__phone",
+        "user__full_name",
+        "comment",
+    )
+
+    list_editable = (
+        "is_approved",
+    )
+
+    readonly_fields = (
+        "created_at",
+    )
+
+    list_select_related = (
+        "book",
+        "user",
+        "parent",
+    )
+
+    date_hierarchy = "created_at"
+
+    ordering = (
+        "-created_at",
+    )
+
+    list_per_page = 30
+
+    save_on_top = True
+
+    @admin.display(description="نوع پیام")
+    def parent_display(self, obj):
+
+        if obj.parent_id:
+            return f"پاسخ به پیام شماره {obj.parent_id}"
+
+        return "نظر یا پرسش اصلی"
+
+    @admin.display(description="متن پیام")
+    def message_preview(self, obj):
+
+        content = obj.comment or ""
+
+        if len(content) > 60:
+            content = content[:60] + "..."
+
+        return content
+
+
+# ==================================================
+# Book Rating Admin
+# ==================================================
 
 @admin.register(BookRating)
-class BookRatingAdmin(admin.ModelAdmin):
-    list_display = ("book", "user", "rating", "created_at", "updated_at")
-    list_filter = ("rating", "created_at")
-    search_fields = ("book__title", "user__username")
+class BookRatingAdmin(ModelAdmin):
 
+    actions = ["delete_selected"]
+    actions_on_top = True
+    actions_on_bottom = True
+    actions_selection_counter = True
 
+    list_display = (
+        "book",
+        "user",
+        "rating_display",
+        "created_at",
+        "updated_at",
+    )
 
+    list_filter = (
+        "rating",
+        "created_at",
+    )
 
+    search_fields = (
+        "book__title",
+        "user__phone",
+        "user__full_name",
+    )
+
+    readonly_fields = (
+        "created_at",
+        "updated_at",
+    )
+
+    list_select_related = (
+        "book",
+        "user",
+    )
+
+    ordering = (
+        "-created_at",
+    )
+
+    list_per_page = 30
+
+    @admin.display(description="امتیاز")
+    def rating_display(self, obj):
+
+        stars = "★" * obj.rating
+
+        return format_html(
+            '<span style="color:#B99550;'
+            'font-size:15px;font-weight:800;">'
+            '{}'
+            '</span>',
+            stars,
+        )
