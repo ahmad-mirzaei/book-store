@@ -5,11 +5,12 @@ document.addEventListener("DOMContentLoaded", function () {
         "#changelist-actions-wrapper"
     );
 
+    const changelist = document.querySelector("#changelist");
+    const changelistForm = document.querySelector("#changelist-form");
     const toolbar = document.querySelector("#toolbar");
     const filterButton = document.querySelector(".filter-open-button");
-    const changelist = document.querySelector("#changelist");
 
-    if (!actionsWrapper || !toolbar || !filterButton || !changelist) {
+    if (!actionsWrapper || !changelist || !changelistForm || !toolbar) {
         return;
     }
 
@@ -18,11 +19,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!container || !toolsRow) return;
 
-    // جلوگیری از اجرای دوباره
     if (container.dataset.customized === "true") return;
     container.dataset.customized = "true";
 
-    // حذف کلاس‌های موقعیت قبلی
+    // حفظ ارتباط کنترل‌های عملیات با فرم اصلی
+    if (changelistForm.id) {
+        container.querySelectorAll(
+            "input, select, button, textarea"
+        ).forEach(function (element) {
+            element.setAttribute("form", changelistForm.id);
+        });
+    }
+
+    // حذف موقعیت قبلی
     container.classList.remove(
         "hidden",
         "fixed",
@@ -31,25 +40,28 @@ document.addEventListener("DOMContentLoaded", function () {
         "z-50"
     );
 
-    // انتقال نوار عملیات به ردیف ابزارها
-    toolsRow.insertBefore(container, filterButton);
+    // قرار دادن عملیات بین جستجو و فیلتر
+    if (filterButton && filterButton.parentElement === toolsRow) {
+        toolsRow.insertBefore(container, filterButton);
+    } else {
+        toolsRow.insertBefore(container, toolbar.nextSibling);
+    }
 
-    // کلاس اختصاصی طراحی
+    // کلاس‌های اختصاصی
+    toolsRow.classList.add("admin-tools-row");
     container.classList.add("admin-bulk-actions");
 
-    // کنترل نمایش بر اساس تعداد موارد انتخاب‌شده
+    // کنترل نمایش عملیات
     function updateActionsVisibility() {
-
-        const selected = document.querySelectorAll(
+        const selected = changelistForm.querySelectorAll(
             "input.action-select:checked"
         ).length;
 
         container.style.display = selected > 0 ? "flex" : "none";
     }
 
-    // تشخیص انتخاب تکی و انتخاب همه
+    // انتخاب تکی و انتخاب همه
     document.addEventListener("change", function (event) {
-
         if (
             event.target.matches(
                 'input.action-select, #action-toggle, .action-select-all'
@@ -57,21 +69,16 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
             requestAnimationFrame(updateActionsVisibility);
         }
-
     });
 
-    // تشخیص تغییر وضعیت checkboxها
-    const observer = new MutationObserver(function () {
-        updateActionsVisibility();
-    });
+    // بررسی تغییرات checkboxها
+    const observer = new MutationObserver(updateActionsVisibility);
 
-    observer.observe(changelist, {
+    observer.observe(changelistForm, {
         subtree: true,
         attributes: true,
         attributeFilter: ["checked"]
     });
 
-    // وضعیت اولیه
     updateActionsVisibility();
-
 });
