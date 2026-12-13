@@ -1,0 +1,368 @@
+
+/* ==============================
+   Support Ticket List
+============================== */
+
+.support-page {
+    color: #263445;
+    font-family: inherit;
+}
+
+/* Header */
+
+.support-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.support-eyebrow {
+    display: inline-block;
+    color: #B18A42;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.support-header h1 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #172B45;
+    margin-bottom: 9px;
+}
+
+.support-header p {
+    color: #7A8796;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Create button */
+
+.support-create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border-radius: 9px;
+    background: #172B45;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s ease;
+    white-space: nowrap;
+}
+
+.support-create-btn span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.support-create-btn:hover {
+    background: #29496D;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Summary */
+
+.support-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: fit-content;
+    min-width: 220px;
+    padding: 17px 22px;
+    margin-bottom: 25px;
+    background: #fff;
+    border: 1px solid #E8ECF1;
+    border-radius: 12px;
+}
+
+.support-summary-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #F5F0E5;
+    color: #A9823C;
+    font-size: 21px;
+}
+
+.support-summary div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.support-summary span {
+    font-size: 12px;
+    color: #7A8796;
+}
+
+.support-summary strong {
+    color: #172B45;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* Main card */
+
+.support-list-card {
+    background: #fff;
+    border: 1px solid #E8ECF1;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.support-list-heading {
+    padding: 23px 25px;
+    border-bottom: 1px solid #EEF1F4;
+}
+
+.support-list-heading h2 {
+    color: #172B45;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.support-list-heading p {
+    color: #929CAA;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Table */
+
+.support-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.support-table thead {
+    background: #F8F9FB;
+}
+
+.support-table th {
+    padding: 16px 13px;
+    color: #687789;
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #EAEFF3;
+}
+
+.support-table td {
+    padding: 17px 13px;
+    font-size: 12px;
+    color: #536174;
+    border-bottom: 1px solid #F0F2F5;
+}
+
+.support-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.support-table tbody tr {
+    transition: background .2s ease;
+}
+
+.support-table tbody tr:hover {
+    background: #FAFBFD;
+}
+
+.support-ticket-number {
+    direction: ltr;
+    display: inline-block;
+    color: #A17D38;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.support-subject {
+    color: #263445;
+    font-weight: 700;
+}
+
+.support-date {
+    direction: ltr;
+    display: table-cell;
+    font-size: 11px !important;
+    color: #7D8997 !important;
+}
+
+/* Status badges */
+
+.support-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.support-status-new {
+    background: #EAF2FC;
+    color: #3974AD;
+}
+
+.support-status-in_progress {
+    background: #FFF4DD;
+    color: #A97820;
+}
+
+.support-status-answered {
+    background: #E8F5ED;
+    color: #398357;
+}
+
+.support-status-waiting_user {
+    background: #F1EDFA;
+    color: #7956A6;
+}
+
+.support-status-closed {
+    background: #F0F1F3;
+    color: #737D89;
+}
+
+/* View button */
+
+.support-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border: 1px solid #D9E1E9;
+    border-radius: 7px;
+    color: #29496D;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.support-view-btn:hover {
+    color: #fff;
+    background: #172B45;
+    border-color: #172B45;
+}
+
+/* Empty state */
+
+.support-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.support-empty-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F5F0E5;
+    color: #A9823C;
+    font-size: 27px;
+}
+
+.support-empty h3 {
+    color: #172B45;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.support-empty p {
+    color: #8793A1;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* Back link */
+
+.support-back-link {
+    margin-top: 23px;
+}
+
+.support-back-link a {
+    color: #758395;
+    font-size: 12px;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.support-back-link a:hover {
+    color: #172B45;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .support-page {
+        padding-top: 30px !important;
+    }
+
+    .support-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .support-header h1 {
+        font-size: 22px;
+    }
+
+    .support-create-btn {
+        width: 100%;
+    }
+
+    .support-summary {
+        width: 100%;
+    }
+
+    .support-list-heading {
+        padding: 19px;
+    }
+
+    .support-table th,
+    .support-table td {
+        padding: 13px 11px;
+    }
+}
+
+
+/* Gold borders - Ticket List */
+
+.support-summary,
+.support-list-card {
+    border: 1px solid rgba(198, 160, 82, 0.45);
+}
+
+.support-table th,
+.support-table td {
+    border-color: rgba(198, 160, 82, 0.18);
+}
+
+.support-ticket-number {
+    border: 1px solid rgba(198, 160, 82, 0.35);
+}
+
+.support-status {
+    border: 1px solid rgba(198, 160, 82, 0.25);
+}
+
+.support-empty {
+    border: 1px dashed rgba(198, 160, 82, 0.5);
+}

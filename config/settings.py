@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     'payments',
     'accounts',
     'config.project_apps.PersianAxesConfig',
+    "support.apps.SupportConfig",
 
 ]
 
@@ -231,6 +232,7 @@ AXES_LOCKOUT_CALLABLE = "accounts.views.lockout_view"
 
 
 
+
 UNFOLD = {
     # هویت پنل
     "SITE_TITLE": "پنل مدیریت",
@@ -246,11 +248,14 @@ UNFOLD = {
     "SHOW_BACK_BUTTON": True,
     "SHOW_UI_WARNINGS": False,
 
+    # حالت روشن برای کل پنل
+    "THEME": "light",
+
     # ظاهر
     "BORDER_RADIUS": "12px",
 
-    # رنگ اصلی: سرمه‌ای
     "COLORS": {
+        # رنگ اصلی سرمه‌ای
         "primary": {
             "50": "oklch(97% 0.02 250)",
             "100": "oklch(93% 0.04 250)",
@@ -264,19 +269,33 @@ UNFOLD = {
             "900": "oklch(20% 0.06 250)",
             "950": "oklch(15% 0.04 250)",
         },
+
+        # پس‌زمینه روشن
+        "base": {
+            "50": "oklch(99% 0.003 250)",
+            "100": "oklch(97% 0.005 250)",
+            "200": "oklch(94% 0.008 250)",
+            "300": "oklch(89% 0.012 250)",
+            "400": "oklch(75% 0.015 250)",
+            "500": "oklch(60% 0.015 250)",
+            "600": "oklch(47% 0.018 250)",
+            "700": "oklch(37% 0.02 250)",
+            "800": "oklch(27% 0.02 250)",
+            "900": "oklch(20% 0.02 250)",
+            "950": "oklch(14% 0.02 250)",
+        },
     },
 
     "SIDEBAR": {
         "show_search": True,
         "show_all_applications": True,
     },
-    
+
     "CHANGEFORM": {
-    "show_actions": True,
-        },
-    
+        "show_actions": True,
+    },
+
     "SCRIPTS": [
-    lambda request: static("js/admin_actions.js"),
+        lambda request: static("js/admin_actions.js"),
     ],
-    
 }

@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% load jformat %}
+
+{% block title %}تیکت‌های پشتیبانی{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'support/css/ticket_list.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 support-page" dir="rtl">
+
+    <!-- سربرگ -->
+    <div class="support-header">
+        <div>
+            <span class="support-eyebrow">CUSTOMER SUPPORT</span>
+            <h1>پشتیبانی و تیکت‌ها</h1>
+            <p>درخواست‌ها و پیام‌های پشتیبانی خود را مدیریت کنید.</p>
+        </div>
+
+        <a href="{% url 'support:ticket_create' %}" class="support-create-btn">
+            <span>＋</span>
+            ثبت تیکت جدید
+        </a>
+    </div>
+
+    <!-- خلاصه -->
+    <div class="support-summary">
+        <div class="support-summary-icon">✉</div>
+        <div>
+            <span>تعداد کل تیکت‌ها</span>
+            <strong>{{ tickets|length }}</strong>
+        </div>
+    </div>
+
+    <!-- فهرست تیکت‌ها -->
+    <div class="support-list-card">
+
+        <div class="support-list-heading">
+            <div>
+                <h2>درخواست‌های من</h2>
+                <p>فهرست درخواست‌های ثبت‌شده شما</p>
+            </div>
+        </div>
+
+        {% if tickets %}
+            <div class="table-responsive">
+                <table class="support-table">
+                    <thead>
+                        <tr>
+                            <th>شماره تیکت</th>
+                            <th>موضوع</th>
+                            <th>دسته‌بندی</th>
+                            <th>وضعیت</th>
+                            <th>آخرین بروزرسانی</th>
+                            <th>جزئیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ticket in tickets %}
+                        <tr>
+                            <td>
+                                <span class="support-ticket-number">
+                                    {{ ticket.ticket_number }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong class="support-subject">
+                                    {{ ticket.subject }}
+                                </strong>
+                            </td>
+
+                            <td>{{ ticket.get_category_display }}</td>
+
+                            <td>
+                                <span class="support-status support-status-{{ ticket.status }}">
+                                    {{ ticket.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td class="support-date">
+                                {{ ticket.updated_at|jformat:"%Y/%m/%d - %H:%M" }}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'support:ticket_detail' ticket.ticket_number %}"
+                                    class="support-view-btn">
+                                    مشاهده
+                                    <span>←</span>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+            <div class="support-empty">
+                <div class="support-empty-icon">✉</div>
+                <h3>هنوز تیکتی ثبت نکرده‌اید</h3>
+                <p>اگر سؤال یا مشکلی دارید، می‌توانید درخواست جدیدی ثبت کنید.</p>
+                <a href="{% url 'support:ticket_create' %}" class="support-create-btn">
+                    ثبت اولین تیکت
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="support-back-link">
+        <a href="{% url 'accounts:edit_profile' %}">
+            ← بازگشت به پروفایل کاربری
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

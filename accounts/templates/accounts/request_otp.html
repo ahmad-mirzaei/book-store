@@ -1,17 +1,61 @@
+
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}دریافت کد تأیید{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/otp_request.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="container auth-container">
-    <h2>ورود / ثبت‌نام</h2>
+<section class="otp-page">
 
-    <form method="post">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.GET.next }}">
-        {{ form.as_p }}
+    <div class="otp-card">
 
-        <button type="submit" class="btn btn-primary">
-            دریافت کد تأیید
-        </button>
-    </form>
-</div>
+        <div class="otp-brand">
+            <img src="{% static 'images/community-logo.svg' %}" alt="لوگوی فروشگاه">
+            <span>پایتون، فراتر از کد</span>
+        </div>
+
+        <div class="otp-heading">
+            <h1>ورود / ثبت‌نام</h1>
+            <p>شماره موبایل خود را وارد کنید تا کد تأیید برایتان ارسال شود.</p>
+        </div>
+
+        <form method="post" class="otp-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+            {% for field in form %}
+                <div class="otp-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="otp-error">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="otp-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="otp-submit">
+                دریافت کد تأیید
+            </button>
+        </form>
+
+        <div class="otp-footer">
+            با وارد کردن شماره موبایل، فرایند ورود یا ثبت‌نام شما آغاز می‌شود.
+        </div>
+
+    </div>
+
+</section>
 {% endblock %}

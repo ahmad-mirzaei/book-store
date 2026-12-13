@@ -1,0 +1,626 @@
+/* =================================
+   Support Ticket Detail
+================================= */
+
+.support-detail-page {
+    color: #263445;
+}
+
+/* Header */
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.detail-eyebrow {
+    display: inline-block;
+    color: #B18A43;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 9px;
+}
+
+.detail-header h1 {
+    color: #172B45;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.detail-header p {
+    color: #7B8794;
+    font-size: 13px;
+    margin: 0;
+}
+
+.detail-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 1px solid #E1E5EA;
+    border-radius: 10px;
+    color: #526174;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s ease;
+}
+
+.detail-back-btn:hover {
+    background: #172B45;
+    border-color: #172B45;
+    color: #fff;
+}
+
+/* Ticket Information */
+
+.detail-ticket-card,
+.detail-conversation,
+.detail-reply-card {
+    background: #fff;
+    border: 1px solid #E9EDF1;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(23, 43, 69, .04);
+}
+
+.detail-ticket-card {
+    padding: 25px 28px;
+    margin-bottom: 30px;
+}
+
+.detail-ticket-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #EEF0F3;
+}
+
+.detail-ticket-label {
+    display: block;
+    color: #929DA9;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.detail-ticket-top h2 {
+    color: #172B45;
+    font-size: 19px;
+    font-weight: 750;
+    margin: 0;
+}
+
+/* Status */
+
+.detail-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.detail-status-new {
+    background: #EAF2FF;
+    color: #3769B0;
+}
+
+.detail-status-in_progress {
+    background: #FFF4DE;
+    color: #A8781E;
+}
+
+.detail-status-answered {
+    background: #E7F6ED;
+    color: #27804C;
+}
+
+.detail-status-waiting_user {
+    background: #F1ECFF;
+    color: #7553B4;
+}
+
+.detail-status-closed {
+    background: #EEF0F2;
+    color: #697582;
+}
+
+/* Meta */
+
+.detail-ticket-meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding-top: 22px;
+}
+
+.detail-ticket-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-ticket-meta span {
+    color: #929DA9;
+    font-size: 11px;
+}
+
+.detail-ticket-meta strong {
+    color: #344357;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* Conversation */
+
+.detail-conversation {
+    padding: 27px;
+    margin-bottom: 25px;
+}
+
+.detail-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.detail-section-heading h2 {
+    color: #172B45;
+    font-size: 17px;
+    font-weight: 750;
+    margin: 0 0 7px;
+}
+
+.detail-section-heading p {
+    color: #929DA9;
+    font-size: 12px;
+    margin: 0;
+}
+
+.detail-message-count {
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: #F3F5F7;
+    color: #657386;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.detail-message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 90%;
+}
+
+.detail-message-user {
+    align-self: flex-start;
+}
+
+.detail-message-support {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.detail-message-other {
+    align-self: flex-start;
+}
+
+/* Message Avatar */
+
+.detail-message-avatar {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #F0F3F7;
+    color: #526174;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.detail-message-user .detail-message-avatar {
+    background: #EAF0F8;
+    color: #31577F;
+}
+
+.detail-message-support .detail-message-avatar {
+    background: #F7F1E5;
+    color: #A17B37;
+}
+
+/* Message Content */
+
+.detail-message-content {
+    min-width: 0;
+    padding: 14px 17px;
+    border: 1px solid #E9EDF1;
+    border-radius: 12px;
+    background: #FAFBFC;
+}
+
+.detail-message-support .detail-message-content {
+    background: #FFFCF5;
+    border-color: #F0E7D5;
+}
+
+.detail-message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 11px;
+}
+
+.detail-message-header strong {
+    color: #344357;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.detail-message-header span {
+    color: #9AA4AF;
+    font-size: 10px;
+}
+
+.detail-message-text {
+    color: #526174;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+/* Empty Conversation */
+
+.detail-empty {
+    padding: 40px 15px;
+    text-align: center;
+}
+
+.detail-empty div {
+    color: #C6A052;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.detail-empty h3 {
+    color: #344357;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.detail-empty p {
+    color: #929DA9;
+    font-size: 12px;
+}
+
+/* Reply Card */
+
+.detail-reply-card {
+    padding: 27px;
+}
+
+.detail-reply-card .detail-section-heading {
+    margin-bottom: 20px;
+}
+
+.detail-reply-field textarea {
+    display: block;
+    width: 100%;
+    min-height: 140px;
+    padding: 14px 16px;
+    border: 1px solid #E0E5EA;
+    border-radius: 10px;
+    outline: none;
+    resize: vertical;
+    background: #FBFCFD;
+    color: #263445;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.9;
+    transition: .2s ease;
+}
+
+.detail-reply-field textarea:focus {
+    border-color: #C6A052;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, .12);
+}
+
+.detail-reply-field textarea::placeholder {
+    color: #AAB2BC;
+}
+
+.detail-error {
+    color: #C0392B;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.detail-reply-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.detail-reply-actions > span {
+    color: #929DA9;
+    font-size: 11px;
+}
+
+.detail-send-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #172B45;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.detail-send-btn:hover {
+    background: #263F60;
+    transform: translateY(-2px);
+}
+
+/* Closed Ticket */
+
+.detail-closed-notice {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 23px;
+    border: 1px solid #E4E8EC;
+    border-radius: 13px;
+    background: #F7F8F9;
+}
+
+.detail-closed-notice > span {
+    font-size: 24px;
+}
+
+.detail-closed-notice strong {
+    display: block;
+    color: #526174;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.detail-closed-notice p {
+    color: #929DA9;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .detail-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .detail-header h1 {
+        font-size: 23px;
+    }
+
+    .detail-ticket-meta {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-message {
+        max-width: 100%;
+    }
+
+    .detail-conversation,
+    .detail-reply-card {
+        padding: 20px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .detail-ticket-card {
+        padding: 20px 16px;
+    }
+
+    .detail-ticket-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .detail-ticket-top h2 {
+        font-size: 16px;
+    }
+
+    .detail-ticket-meta {
+        gap: 18px 12px;
+    }
+
+    .detail-message {
+        gap: 8px;
+    }
+
+    .detail-message-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .detail-message-content {
+        padding: 12px;
+    }
+
+    .detail-message-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .detail-reply-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .detail-send-btn {
+        width: 100%;
+    }
+}
+
+/* Compact layout overrides */
+
+.support-detail-page {
+    max-width: 1050px;
+    padding-top: 35px !important;
+    padding-bottom: 35px !important;
+}
+
+.detail-header {
+    margin-bottom: 20px;
+}
+
+.detail-header h1 {
+    font-size: 23px;
+}
+
+.detail-ticket-card {
+    padding: 18px 22px;
+    margin-bottom: 20px;
+}
+
+.detail-ticket-top {
+    padding-bottom: 15px;
+}
+
+.detail-ticket-top h2 {
+    font-size: 16px;
+}
+
+.detail-ticket-meta {
+    padding-top: 15px;
+    gap: 14px;
+}
+
+.detail-ticket-meta div {
+    gap: 5px;
+}
+
+.detail-conversation {
+    padding: 20px 22px;
+    margin-bottom: 18px;
+}
+
+.detail-section-heading {
+    margin-bottom: 17px;
+}
+
+.detail-section-heading h2 {
+    font-size: 15px;
+}
+
+.detail-message-list {
+    gap: 14px;
+}
+
+.detail-message {
+    gap: 9px;
+}
+
+.detail-message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+}
+
+.detail-message-content {
+    padding: 10px 13px;
+    border-radius: 10px;
+}
+
+.detail-message-header {
+    margin-bottom: 7px;
+}
+
+.detail-message-text {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.detail-reply-card {
+    padding: 20px 22px;
+}
+
+.detail-reply-field textarea {
+    min-height: 110px;
+    padding: 11px 13px;
+}
+
+.detail-reply-actions {
+    margin-top: 12px;
+}
+
+.detail-send-btn {
+    padding: 10px 18px;
+}
+
+@media (max-width: 576px) {
+    .detail-ticket-meta {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-conversation,
+    .detail-reply-card {
+        padding: 16px 13px;
+    }
+}
+
+
+/* Gold borders */
+
+.detail-ticket-card,
+.detail-conversation,
+.detail-reply-card {
+    border: 1px solid rgba(198, 160, 82, 0.45);
+}
+
+.detail-message-content {
+    border: 1px solid rgba(198, 160, 82, 0.35);
+}
+
+.detail-message-support .detail-message-content {
+    border-color: rgba(198, 160, 82, 0.65);
+}
+
+.detail-reply-field textarea {
+    border: 1px solid rgba(198, 160, 82, 0.5);
+}
+
+.detail-closed-notice {
+    border: 1px solid rgba(198, 160, 82, 0.45);
+}

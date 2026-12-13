@@ -1,0 +1,231 @@
+/* صفحه اصلی */
+.ticket-admin-page {
+    direction: rtl;
+    color: #263445;
+}
+/* سربرگ */
+.ticket-page-header {
+    background: #fff;
+    border: 1px solid #DCE3EB;
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+}
+
+.ticket-page-header h1 {
+    font-size: 23px;
+    font-weight: 800;
+    color: #172B45;
+    margin: 0 0 8px;
+}
+
+.ticket-page-header p {
+    color: #718096;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* کارت‌های فرم */
+.ticket-admin-page .module {
+    background: #fff !important;
+    border: 1px solid #DCE3EB !important;
+    border-radius: 13px !important;
+    overflow: hidden;
+    margin-bottom: 22px !important;
+    box-shadow: 0 2px 8px rgba(30, 50, 75, .035);
+}
+
+.ticket-admin-page .module h2 {
+    background: #F3F6FA !important;
+    color: #263445 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    padding: 15px 20px !important;
+    border-bottom: 1px solid #E5EAF0;
+}
+
+/* فیلدهای فرم */
+.ticket-admin-page .form-row {
+    padding: 16px 20px !important;
+    border-bottom: 1px solid #F0F2F5 !important;
+}
+
+.ticket-admin-page label {
+    color: #34445A !important;
+    font-weight: 700 !important;
+}
+
+/* بخش پیام‌ها */
+.ticket-admin-page .inline-group {
+    border-radius: 14px !important;
+}
+
+.ticket-admin-page .inline-related {
+    background: #F8FAFC !important;
+    border: 1px solid #E0E7EF !important;
+    border-radius: 12px !important;
+    margin: 14px !important;
+    padding: 16px !important;
+}
+
+.ticket-admin-page .inline-related h3 {
+    background: transparent !important;
+    color: #172B45 !important;
+    font-weight: 800 !important;
+    border-bottom: 1px solid #E5EAF0;
+    padding: 8px 0 14px !important;
+}
+
+.ticket-admin-page .inline-related .form-row {
+    background: transparent !important;
+    border: 0 !important;
+}
+
+/* متن پیام */
+.ticket-admin-page textarea {
+    min-height: 120px;
+    line-height: 1.9;
+}
+
+/* دکمه ذخیره */
+.ticket-admin-page .submit-row {
+    background: #fff !important;
+    border: 1px solid #DCE3EB !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+}
+
+/* واکنش‌گرایی */
+@media (max-width: 768px) {
+    .ticket-page-header {
+        padding: 17px;
+    }
+
+    .ticket-page-header h1 {
+        font-size: 19px;
+    }
+
+    .ticket-admin-page .inline-related {
+        margin: 8px !important;
+        padding: 10px !important;
+    }
+}
+
+
+
+.ticket-page-header {
+    outline: 3px solid #C6A052 !important;
+}
+
+
+/* تاریخچه مکالمات */
+
+.ticket-admin-page .ticket-message {
+    padding: 18px 20px;
+    margin: 12px 0;
+    border-radius: 12px;
+    border: 1px solid #DCE3EB;
+    max-width: 900px;
+}
+
+.ticket-message--user {
+    background: #F3F5F8;
+    border-right: 4px solid #94A3B8;
+}
+
+.ticket-message--staff {
+    background: #EDF5FC;
+    border-right: 4px solid #3776AB;
+}
+
+.ticket-message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #263445;
+}
+
+.ticket-message-header strong {
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.ticket-message-header span {
+    font-size: 12px;
+    color: #718096;
+}
+
+.ticket-message-body {
+    color: #34445A;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ticket-empty {
+    padding: 22px;
+    background: #F8FAFC;
+    border: 1px dashed #AAB7C6;
+    border-radius: 10px;
+    color: #64748B;
+    text-align: center;
+}
+
+
+.ticket-reply-panel {
+    margin-top: 28px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E1E7EF;
+    border-radius: 12px;
+}
+
+.ticket-reply-panel h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #172B45;
+    margin: 0 0 20px;
+}
+
+.ticket-reply-field label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #263445;
+}
+
+.ticket-reply-field textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 12px;
+    border: 1px solid #AAB7C6;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #263445;
+    resize: vertical;
+}
+
+.ticket-reply-field textarea:focus {
+    outline: none;
+    border-color: #3776AB;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, 0.13);
+}
+
+.ticket-reply-button {
+    margin-top: 16px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #172B45;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ticket-reply-button:hover {
+    background: #24466D;
+}

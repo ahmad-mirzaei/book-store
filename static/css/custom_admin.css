@@ -3,6 +3,25 @@
    راست‌چین کردن پنل مدیریت Unfold
 ========================================= */
 
+@font-face {
+    font-family: "Estedad";
+    src: url("../fonts/Estedad/Estedad.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* فقط متن‌ها و کنترل‌های متنی */
+body,
+body button,
+body input,
+body select,
+body textarea,
+body table {
+    font-family: "Estedad", sans-serif !important;
+}
+
+
 html[dir="rtl"],
 body {
     direction: rtl;
@@ -351,4 +370,163 @@ a[href="/admin/forum/"] {
         max-width: 100% !important;
         flex-basis: 100% !important;
     }
+}
+
+
+
+/* =========================================
+   Modern Light Theme - Unfold Admin
+========================================= */
+
+/* پس‌زمینه کلی پنل */
+
+html,
+body {
+    background-color: #F4F6F9 !important;
+    color: #263445 !important;
+}
+
+/* محتوای اصلی */
+
+#content,
+#content-main {
+    background-color: #F4F6F9 !important;
+}
+
+/* ناحیه اصلی صفحات */
+
+main,
+main > div {
+    background-color: #F4F6F9;
+}
+
+/* کارت‌ها و بخش‌های سفید */
+
+.bg-white,
+[class*="bg-base-100"] {
+    background-color: #FFFFFF !important;
+}
+
+/* کارت‌ها و پنل‌ها */
+
+#content-main .border,
+.dashboard-card,
+.dashboard-table-wrap {
+    border-color: #E5EAF0 !important;
+}
+
+/* فیلدهای فرم */
+
+#content-main input:not([type="checkbox"]):not([type="radio"]),
+#content-main select,
+#content-main textarea {
+    background-color: #FFFFFF !important;
+    color: #263445 !important;
+    border: 1px solid #DCE3EB !important;
+    border-radius: 9px !important;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+/* حالت فوکوس */
+
+#content-main input:focus,
+#content-main select:focus,
+#content-main textarea:focus {
+    border-color: #3776AB !important;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, .12) !important;
+    outline: none !important;
+}
+
+/* جدول‌ها */
+
+#content-main table {
+    background-color: #FFFFFF;
+}
+
+#content-main table thead th {
+    background-color: #F1F4F8 !important;
+    color: #34445A !important;
+}
+
+#content-main table tbody tr:hover {
+    background-color: #F7F9FC !important;
+}
+
+/* سایدبار */
+
+#nav-sidebar {
+    background-color: #FFFFFF !important;
+    border-left: 1px solid #E5EAF0 !important;
+}
+
+/* سربرگ */
+
+#header {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E5EAF0 !important;
+}
+
+/* کارت‌های داشبورد */
+
+.dashboard-card {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(30, 50, 75, .035);
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 8px 22px rgba(30, 50, 75, .08);
+}
+
+/* رنگ متن‌های کم‌رنگ */
+
+#content-main .text-gray-500,
+#content-main .text-base-500 {
+    color: #64748B !important;
+}
+
+/* برچسب‌های فرم */
+
+#content-main label {
+    color: #34445A;
+    font-weight: 600;
+}
+
+/* دکمه‌ها */
+
+#content-main button {
+    border-radius: 8px;
+}
+
+/* فاصله‌گذاری بخش‌های فرم */
+
+#content-main .border-b {
+    border-color: #E5EAF0 !important;
+}
+
+
+/* حاشیه واضح‌تر فیلدها در حالت عادی */
+
+#content-main input:not([type="checkbox"]):not([type="radio"]),
+#content-main select,
+#content-main textarea {
+    border: 1px solid #AAB7C6 !important;
+    background-color: #FFFFFF !important;
+    color: #263445 !important;
+}
+
+/* حالت قرار گرفتن نشانگر روی فیلد */
+
+#content-main input:hover,
+#content-main select:hover,
+#content-main textarea:hover {
+    border-color: #71849A !important;
+}
+
+/* حالت انتخاب و فوکوس */
+
+#content-main input:focus,
+#content-main select:focus,
+#content-main textarea:focus {
+    border-color: #3776AB !important;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, 0.13) !important;
 }

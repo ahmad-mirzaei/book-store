@@ -1,0 +1,137 @@
+
+.otp-page {
+    direction: rtl;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 440px;
+    padding: 35px 16px 45px;
+    background: #f4f6f9;
+}
+
+.otp-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 28px 34px;
+    background: #fff;
+    border: 1px solid #e8ebf0;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(23, 43, 69, .07);
+}
+
+.otp-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 22px;
+    color: #172b45;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.otp-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.otp-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.otp-heading h1 {
+    color: #172b45;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.otp-heading p {
+    color: #84909f;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.otp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.otp-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #34445a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.otp-field input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid #dfe4eb;
+    border-radius: 10px;
+    background: #fafbfd;
+    color: #263445;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+.otp-field input:focus {
+    border-color: #c6a052;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, .13);
+}
+
+.otp-error {
+    margin-top: 7px;
+    color: #c0392b;
+    font-size: 12px;
+}
+
+.otp-submit {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 10px;
+    background: #172b45;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.otp-submit:hover {
+    background: #243f60;
+    transform: translateY(-1px);
+}
+
+.otp-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #edf0f3;
+    text-align: center;
+    color: #929ba7;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+@media (max-width: 480px) {
+    .otp-page {
+        min-height: auto;
+        padding: 25px 14px 35px;
+    }
+
+    .otp-card {
+        padding: 25px 21px;
+    }
+}

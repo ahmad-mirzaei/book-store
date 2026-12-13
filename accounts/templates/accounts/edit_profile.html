@@ -58,7 +58,11 @@
                         <span>▤</span>
                         سفارش‌های من
                     </a>
-                    
+                    <a href="{% url 'support:ticket_list' %}"
+                        class="profile-side-link">
+                            <span>✉</span>
+                                تیکت‌های پشتیبانی
+                    </a>
                     <a href="{% url 'accounts:change_password' %}"
                     class="profile-side-link active">
                         <span>🔒</span>

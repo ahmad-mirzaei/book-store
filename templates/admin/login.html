@@ -1,0 +1,53 @@
+
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin_login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-auth-container">
+
+    <h2>ورود به پنل مدیریت</h2>
+
+    <div class="admin-auth-brand">
+        <img src="{% static 'images/community-logo.svg' %}" alt="Python">
+        <p>پایتون، فراتر از کد</p>
+    </div>
+
+    {% if form.errors %}
+        <div class="admin-auth-error">
+            نام کاربری یا رمز عبور صحیح نیست.
+        </div>
+    {% endif %}
+
+    <form action="{{ app_path }}" method="post" id="login-form">
+        {% csrf_token %}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div class="admin-auth-field">
+            <label for="{{ form.username.id_for_label }}">نام کاربری</label>
+            {{ form.username }}
+        </div>
+
+        <div class="admin-auth-field">
+            <label for="{{ form.password.id_for_label }}">رمز عبور</label>
+            {{ form.password }}
+        </div>
+
+        <button type="submit" class="admin-auth-button">
+            ورود
+        </button>
+    </form>
+
+    <p class="admin-auth-footer">
+        دسترسی محدود به مدیران و پشتیبانان سایت
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+
+{% block title %}جزئیات تیکت {{ ticket.ticket_number }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'support/css/ticket_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 support-detail-page" dir="rtl">
+
+    <!-- Header -->
+    <div class="detail-header">
+        <div>
+            <span class="detail-eyebrow">CUSTOMER SUPPORT</span>
+            <h1>جزئیات تیکت</h1>
+            <p>مشاهده و پیگیری مکالمات با تیم پشتیبانی</p>
+        </div>
+
+        <a href="{% url 'support:ticket_list' %}" class="detail-back-btn">
+            <span>→</span>
+            بازگشت به تیکت‌ها
+        </a>
+    </div>
+
+    <!-- Ticket Information -->
+    <div class="detail-ticket-card">
+
+        <div class="detail-ticket-top">
+            <div>
+                <span class="detail-ticket-label">موضوع درخواست</span>
+                <h2>{{ ticket.subject }}</h2>
+            </div>
+
+            <span class="detail-status detail-status-{{ ticket.status }}">
+                {{ ticket.get_status_display }}
+            </span>
+        </div>
+
+        <div class="detail-ticket-meta">
+
+            <div>
+                <span>شماره تیکت</span>
+                <strong>{{ ticket.ticket_number }}</strong>
+            </div>
+
+            <div>
+                <span>دسته‌بندی</span>
+                <strong>{{ ticket.get_category_display }}</strong>
+            </div>
+
+            <div>
+                <span>تاریخ ثبت</span>
+                <strong>{{ ticket.created_at|jformat:"%Y/%m/%d - %H:%M" }}</strong>
+            </div>
+
+            <div>
+                <span>آخرین بروزرسانی</span>
+                <strong>{{ ticket.updated_at|jformat:"%Y/%m/%d - %H:%M" }}</strong>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Conversation -->
+    <div class="detail-conversation">
+
+        <div class="detail-section-heading">
+            <div>
+                <h2>تاریخچه مکالمات</h2>
+                <p>تمام پیام‌های ردوبدل‌شده در این درخواست</p>
+            </div>
+
+            <span class="detail-message-count">
+                {{ ticket.messages.count }} پیام
+            </span>
+        </div>
+
+        <div class="detail-message-list">
+
+            {% for message in ticket.messages.all %}
+
+                <div class="detail-message
+                    {% if message.sender_id == request.user.id %}
+                        detail-message-user
+                    {% elif message.sender.is_staff %}
+                        detail-message-support
+                    {% else %}
+                        detail-message-other
+                    {% endif %}">
+
+                    <div class="detail-message-avatar">
+                        {% if message.sender_id == request.user.id %}
+                            ش
+                        {% elif message.sender.is_staff %}
+                            پ
+                        {% else %}
+                            ک
+                        {% endif %}
+                    </div>
+
+                    <div class="detail-message-content">
+
+                        <div class="detail-message-header">
+                            <strong>
+                                {% if message.sender_id == request.user.id %}
+                                    شما
+                                {% elif message.sender.is_staff %}
+                                    {{ message.sender.full_name|default:message.sender.phone }}
+                                {% else %}
+                                    پشتیبانی
+                                {% endif %}
+                            </strong>
+
+                            <span>
+                                {{ message.created_at|jformat:"%Y/%m/%d - %H:%M" }}
+                            </span>
+                        </div>
+
+                        <div class="detail-message-text">
+                            {{ message.message|linebreaksbr }}
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="detail-empty">
+                    <div>✉</div>
+                    <h3>هنوز پیامی ثبت نشده است</h3>
+                    <p>پیام‌های این تیکت در این قسمت نمایش داده می‌شوند.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+    <!-- Reply Form -->
+    {% if ticket.status != "closed" %}
+
+        <div class="detail-reply-card">
+
+            <div class="detail-section-heading">
+                <div>
+                    <h2>ارسال پیام جدید</h2>
+                    <p>پیام خود را برای تیم پشتیبانی بنویسید.</p>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="detail-reply-field">
+                    {{ reply_form.message }}
+
+                    {% for error in reply_form.message.errors %}
+                        <div class="detail-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="detail-reply-actions">
+                    <span>پاسخ شما در تاریخچه همین تیکت ثبت می‌شود.</span>
+
+                    <button type="submit" class="detail-send-btn">
+                        ارسال پیام
+                        <span>←</span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+    {% else %}
+
+        <div class="detail-closed-notice">
+            <span>🔒</span>
+            <div>
+                <strong>این تیکت بسته شده است.</strong>
+                <p>امکان ارسال پیام جدید در این درخواست وجود ندارد.</p>
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

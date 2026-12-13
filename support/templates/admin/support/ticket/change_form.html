@@ -1,0 +1,66 @@
+
+{% extends "admin/change_form.html" %}
+{% load static i18n %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet"
+          href="{% static 'support/css/ticket_admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ticket-admin-page">
+
+    <div class="ticket-page-header">
+        <h1>
+            {% if original %}
+                مدیریت تیکت {{ original.ticket_number }}
+            {% else %}
+                ایجاد تیکت جدید
+            {% endif %}
+        </h1>
+
+        <p>مشاهده اطلاعات تیکت و مدیریت مکالمات پشتیبانی</p>
+    </div>
+
+    {{ block.super }}
+
+    {% if original and original.status != "closed" %}
+        <div class="ticket-reply-panel">
+
+            <h2>ارسال پاسخ به کاربر</h2>
+
+            <form method="post"
+                  action="{% url 'admin:support_ticket_reply' original.pk %}">
+
+                {% csrf_token %}
+
+                <div class="ticket-reply-field">
+                    <label for="{{ reply_form.message.id_for_label }}">
+                        {{ reply_form.message.label }}
+                    </label>
+
+                    {{ reply_form.message }}
+
+                    {% for error in reply_form.message.errors %}
+                        <div class="text-danger small mt-2">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="ticket-reply-button">
+                    ثبت و ارسال پاسخ
+                </button>
+
+            </form>
+
+        </div>
+    {% elif original %}
+        <div class="ticket-empty">
+            این تیکت بسته شده است. برای پاسخ ابتدا آن را بازگشایی کنید.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

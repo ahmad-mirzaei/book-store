@@ -1,26 +1,72 @@
+
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}ورود به حساب کاربری | پایتون، فراتر از کد{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/login.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="container auth-container">
-    <h2>ورود به حساب کاربری</h2>
+<section class="auth-page">
 
-    <form method="post">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.GET.next }}">
-        {{ form.as_p }}
+    <div class="auth-card">
 
-        <button type="submit" class="btn btn-primary">
-            ورود
-        </button>
-    </form>
-    <p class="text-center mt-3">
-    <a href="{% url 'accounts:password_reset' %}">رمز عبورم را فراموش کرده‌ام</a>
-    </p>
-    <p class="text-center mt-3">
-        حساب کاربری نداری؟
-        <a href="{% url 'accounts:request_otp' %}?next={{ request.GET.next|urlencode }}">
-            ثبت‌نام
-        </a>
-    </p>
-</div>
+        <div class="auth-brand">
+            <img src="{% static 'images/community-logo.svg' %}" alt="لوگوی پایتون">
+            <span>پایتون، فراتر از کد</span>
+        </div>
+
+        <div class="auth-heading">
+            <h1>خوش آمدید</h1>
+            <p>برای ورود به حساب کاربری خود اطلاعات را وارد کنید.</p>
+        </div>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+            {% for field in form %}
+                <div class="auth-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="auth-error">
+                            {% for error in field.errors %}
+                                <span>{{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-error auth-general-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="auth-submit-btn">
+                ورود به حساب کاربری
+            </button>
+        </form>
+
+        <div class="auth-links">
+            <a href="{% url 'accounts:password_reset' %}">
+                رمز عبورم را فراموش کرده‌ام
+            </a>
+
+            <div class="auth-register">
+                حساب کاربری نداری؟
+                <a href="{% url 'accounts:request_otp' %}?next={{ request.GET.next|urlencode }}">
+                    ثبت‌نام کن
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
 {% endblock %}

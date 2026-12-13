@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ثبت تیکت پشتیبانی{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'support/css/ticket_create.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 support-create-page" dir="rtl">
+
+    <div class="create-header">
+        <div>
+            <span class="create-eyebrow">CUSTOMER SUPPORT</span>
+            <h1>ثبت تیکت جدید</h1>
+            <p>درخواست یا مشکل خود را برای تیم پشتیبانی ارسال کنید.</p>
+        </div>
+
+        <a href="{% url 'support:ticket_list' %}" class="create-back-btn">
+            بازگشت به تیکت‌ها
+            <span>←</span>
+        </a>
+    </div>
+
+    <div class="create-layout">
+
+        <div class="create-form-card">
+
+            <div class="create-card-heading">
+                <div class="create-heading-icon">✉</div>
+                <div>
+                    <h2>اطلاعات درخواست</h2>
+                    <p>لطفاً اطلاعات زیر را با دقت تکمیل کنید.</p>
+                </div>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="create-field">
+                    <label for="{{ form.subject.id_for_label }}">
+                        {{ form.subject.label }}
+                    </label>
+                    {{ form.subject }}
+                    {% for error in form.subject.errors %}
+                        <div class="create-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="create-field">
+                    <label for="{{ form.category.id_for_label }}">
+                        {{ form.category.label }}
+                    </label>
+                    {{ form.category }}
+                    {% for error in form.category.errors %}
+                        <div class="create-error">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="create-field">
+                    <label for="{{ form.message.id_for_label }}">
+                        {{ form.message.label }}
+                    </label>
+                    {{ form.message }}
+                    {% for error in form.message.errors %}
+                        <div class="create-error">{{ error }}</div>
+                    {% endfor %}
+                    <small>حداقل ۱۰ کاراکتر وارد کنید.</small>
+                </div>
+
+                <div class="create-actions">
+                    <button type="submit" class="create-submit-btn">
+                        ارسال تیکت
+                        <span>←</span>
+                    </button>
+
+                    <a href="{% url 'support:ticket_list' %}" class="create-cancel-btn">
+                        انصراف
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+        <aside class="create-info-card">
+            <div class="create-info-icon">ⓘ</div>
+            <h3>راهنمای ثبت درخواست</h3>
+
+            <ul>
+                <li>موضوع درخواست را کوتاه و واضح بنویسید.</li>
+                <li>دسته‌بندی مناسب را انتخاب کنید.</li>
+                <li>مشکل خود را با جزئیات کافی توضیح دهید.</li>
+                <li>پس از ثبت، پاسخ پشتیبانی را در همین بخش دریافت می‌کنید.</li>
+            </ul>
+
+            <div class="create-info-footer">
+                تیم پشتیبانی در کنار شماست.
+            </div>
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+
+@font-face {
+    font-family: "Estedad";
+    src: url("../fonts/Estedad/Estedad.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* صفحه اصلی */
+body {
+    direction: rtl !important;
+    font-family: "Estedad", sans-serif !important;
+    background: #F4F1E9 !important;
+}
+
+/* حذف سایدبار */
+#page > .group.relative,
+#nav-sidebar,
+#nav-sidebar-inner {
+    display: none !important;
+}
+
+/* حذف هدر Unfold */
+#main > div:first-child {
+    display: none !important;
+}
+
+/* آزاد کردن فضای صفحه */
+#page,
+#main,
+#content {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #F4F1E9 !important;
+}
+
+/* مرکزچین کردن فرم */
+#main > div:last-child {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 100vh !important;
+    padding: 24px !important;
+    box-sizing: border-box !important;
+}
+
+/* کارت ورود */
+.admin-auth-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    min-width: 0 !important;
+    margin: auto !important;
+    padding: 32px !important;
+    box-sizing: border-box !important;
+
+    background: #fff !important;
+    border: 1px solid #E8E3D8 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 28px rgba(23, 43, 69, .08) !important;
+}
+
+/* عنوان */
+.admin-auth-container h2 {
+    margin: 0 0 24px !important;
+    color: #172B45 !important;
+    font-size: 23px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+}
+
+/* برند */
+.admin-auth-brand {
+    text-align: center !important;
+    margin-bottom: 28px !important;
+}
+
+.admin-auth-brand img {
+    width: 65px !important;
+    height: 65px !important;
+    object-fit: contain !important;
+}
+
+.admin-auth-brand p {
+    margin-top: 10px !important;
+    color: #64748B !important;
+    font-size: 14px !important;
+}
+
+/* فیلدها */
+.admin-auth-field {
+    margin-bottom: 20px !important;
+}
+
+.admin-auth-field label {
+    display: block !important;
+    margin-bottom: 9px !important;
+    color: #263445 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+.admin-auth-field input {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 12px !important;
+    border: 1px solid #D9DEE5 !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    color: #263445 !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+}
+
+.admin-auth-field input:focus {
+    outline: none !important;
+    border-color: #C6A052 !important;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, .15) !important;
+}
+
+/* دکمه ورود */
+.admin-auth-button {
+    display: block !important;
+    width: 100% !important;
+    padding: 12px !important;
+    margin-top: 26px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: #172B45 !important;
+    color: #fff !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+.admin-auth-button:hover {
+    background: #263F5F !important;
+}
+
+/* خطا */
+.errornote {
+    margin-bottom: 18px !important;
+    padding: 12px !important;
+    border-radius: 8px !important;
+    font-family: inherit !important;
+}
+
+/* توضیح پایین کارت */
+.admin-auth-footer {
+    margin: 24px 0 0 !important;
+    padding-top: 18px !important;
+    border-top: 1px solid #EAECEF !important;
+    color: #7B8491 !important;
+    font-size: 12px !important;
+    text-align: center !important;
+}
+
+@media (max-width: 480px) {
+    .admin-auth-container {
+        padding: 24px !important;
+    }
+}
+
+
+.admin-auth-brand {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+}
+
+.admin-auth-brand img {
+    display: block !important;
+    margin: 0 auto 10px !important;
+}
