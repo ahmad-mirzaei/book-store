@@ -1,5 +1,5 @@
 /* =========================================
-   اسکرول مستقل کد پاسخ‌ها
+   1. اسکرول مستقل کد پاسخ‌ها
 ========================================= */
 
 .scrollable-code-wrapper {
@@ -37,32 +37,98 @@
 }
 
 
-/* =====================================================
-   ارتفاع و اسکرول توضیحات سؤال و پاسخ
-===================================================== */
+/* =========================================
+   2. اسکرول توضیحات سؤال و پاسخ
+========================================= */
 
 /* توضیحات سؤال */
 .detail-topic-content {
+    display: block;
     max-height: 500px !important;
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
 }
 
 /* توضیحات پاسخ */
-.detail-post-content {
-    max-height: 350px !important;
-    overflow-y: auto;
-    overflow-x: hidden;
-}
-
-/* =====================================================
-   اسکرول توضیحات اختیاری پاسخ
-===================================================== */
-
 .forum-detail .scroll-content-wrapper .detail-post-content {
     display: block;
     max-height: 500px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     min-height: 0;
+}
+
+
+
+/* =========================================
+   3. دکمه ارسال و پیام‌های کنار آن
+========================================= */
+
+.detail-submit-row {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    align-items: center;
+    justify-content: start;
+    gap: 12px;
+}
+
+/* دکمه ارسال */
+.detail-submit-btn {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* پیام خطا و موفقیت */
+.reply-error-message,
+#reply-form-message {
+    grid-column: 2;
+    grid-row: 1;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.reply-error-message {
+    color: #b42318;
+    background: #fff0ef;
+    border: 1px solid #f3c4c0;
+}
+
+.reply-error-message ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#reply-form-message {
+    color: #187044;
+    background: #edf9f1;
+    border: 1px solid #b9e5c8;
+}
+
+#reply-form-message:empty,
+.reply-error-message[hidden] {
+    display: none !important;
+}
+
+/* نمایش مناسب در صفحه‌های کوچک */
+@media (max-width: 576px) {
+    .detail-submit-row {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-submit-btn {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .reply-error-message,
+    #reply-form-message {
+        grid-column: 1;
+        grid-row: 2;
+    }
 }

@@ -20,6 +20,7 @@ from django.db.models import (
 from django.db.models.functions import Coalesce
 from django.contrib.auth import get_user_model
 from accounts.models import User
+from django.template.loader import render_to_string
 
 User = get_user_model()
 
@@ -327,57 +328,108 @@ def topic_detail(request, slug, reply_form=None):
         "reply_form": reply_form if reply_form is not None else PostForm(),
         "leaderboard": leaderboard,
         "stats": stats,
+        "reply_form_invalid": reply_form is not None and not reply_form.is_valid(),
     })
 
 
 
 @login_required
 def create_post(request, slug):
-    """ثبت پاسخ؛ پاسخ مدیر مستقیم منتشر می‌شود."""
+    """ثبت پاسخ با پشتیبانی از AJAX و ارسال معمولی فرم."""
 
     if request.method != "POST":
         return redirect("forum:topic_detail", slug=slug)
 
+    is_ajax = (
+        request.headers.get("X-Requested-With") == "XMLHttpRequest"
+    )
+
     topic = get_object_or_404(Topic, slug=slug)
 
     if not topic.is_approved:
-        messages.error(
-            request,
+        error_message = (
             "تا زمانی که سؤال تأیید نشده، امکان پاسخ‌دادن وجود ندارد."
         )
+
+        if is_ajax:
+            return JsonResponse({
+                "success": False,
+                "message": error_message,
+            }, status=403)
+
+        messages.error(request, error_message)
         return redirect("forum:topic_detail", slug=slug)
 
     if topic.is_closed:
-        messages.error(
-            request,
-            "این موضوع بسته شده و امکان پاسخ‌دادن ندارد."
+        error_message = (
+            "این موضوع بسته شده و امکان پاسخ‌دادن وجود ندارد."
         )
+
+        if is_ajax:
+            return JsonResponse({
+                "success": False,
+                "message": error_message,
+            }, status=403)
+
+        messages.error(request, error_message)
         return redirect("forum:topic_detail", slug=slug)
 
     form = PostForm(request.POST)
 
     if not form.is_valid():
+
+        if is_ajax:
+            return JsonResponse({
+                "success": False,
+                "errors": {
+                    field: errors
+                    for field, errors in form.errors.items()
+                },
+                "message": (
+                    form.non_field_errors()[0]
+                    if form.non_field_errors()
+                    else "لطفاً خطاهای فرم را برطرف کنید."
+                ),
+            }, status=400)
+
         return topic_detail(request, slug, reply_form=form)
 
     post = form.save(commit=False)
     post.topic = topic
     post.author = request.user
-
-    # پاسخ مدیر بدون نیاز به تأیید منتشر می‌شود.
     post.is_approved = request.user.is_staff
-
     post.save()
 
     if post.is_approved:
-        messages.success(
-            request,
-            "پاسخ شما با موفقیت در انجمن منتشر شد."
-        )
+        success_message = "پاسخ شما با موفقیت در انجمن منتشر شد."
     else:
-        messages.success(
-            request,
+        success_message = (
             "پاسخ شما ثبت شد و پس از تأیید مدیر در انجمن نمایش داده می‌شود."
         )
+
+    if is_ajax:
+
+        post_html = ""
+
+        if post.is_approved:
+            post_html = render_to_string(
+                "forum/partials/post_card.html",
+                {
+                    "post": post,
+                    "topic": topic,
+                    "user": request.user,
+                },
+                request=request,
+            )
+
+        return JsonResponse({
+            "success": True,
+            "message": success_message,
+            "approved": post.is_approved,
+            "post_html": post_html,
+        })
+
+    messages.success(request, success_message)
 
     return redirect("forum:topic_detail", slug=slug)
 
@@ -468,7 +520,6 @@ def vote_topic(request, topic_id):
 
     except IntegrityError:
         return respond("ثبت رأی انجام نشد.", False, 409)
-
 
 
 
