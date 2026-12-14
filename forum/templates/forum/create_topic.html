@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}ایجاد موضوع جدید{% endblock %}
@@ -23,39 +22,78 @@
                         </div>
                     {% endif %}
 
+                    <!-- دسته‌بندی -->
                     <div class="mb-4">
-                        <label class="form-label">دسته‌بندی موضوع</label>
+                        <label for="{{ form.category.id_for_label }}" class="form-label">
+                            دسته‌بندی موضوع
+                        </label>
+
                         {{ form.category }}
+
                         {% if form.category.errors %}
                             <div class="field-errors">{{ form.category.errors }}</div>
                         {% endif %}
+
                         <small class="form-help">
                             دسته‌بندی مناسب را برای موضوع خود انتخاب کنید.
                         </small>
                     </div>
 
+                    <!-- عنوان -->
                     <div class="mb-4">
-                        <label class="form-label">عنوان موضوع</label>
+                        <label for="{{ form.title.id_for_label }}" class="form-label">
+                            عنوان موضوع
+                        </label>
+
                         {{ form.title }}
+
                         {% if form.title.errors %}
                             <div class="field-errors">{{ form.title.errors }}</div>
                         {% endif %}
+
                         <small class="form-help">
                             عنوانی کوتاه و دقیق برای موضوع انتخاب کنید.
                         </small>
                     </div>
 
+                    <!-- کد نمونه -->
                     <div class="mb-4">
-                        <label class="form-label">متن پرسش یا موضوع</label>
-                        {{ form.content }}
-                        {% if form.content.errors %}
-                            <div class="field-errors">{{ form.content.errors }}</div>
+                        <label for="{{ form.code.id_for_label }}" class="form-label">
+                            کد نمونه
+                            <span class="optional-label">(اختیاری)</span>
+                        </label>
+
+                        {{ form.code }}
+
+                        {% if form.code.errors %}
+                            <div class="field-errors">{{ form.code.errors }}</div>
                         {% endif %}
+
                         <small class="form-help">
-                            جزئیات موضوع یا سؤال خود را با توضیحات کافی بنویسید.
+                            اگر برای توضیح سؤال خود کد پایتون دارید، اینجا قرار دهید.
+                            تورفتگی‌ها و فاصله‌های کد حفظ می‌شوند.
                         </small>
                     </div>
 
+                    <!-- توضیحات سؤال -->
+                    <div class="mb-4">
+                        <label for="{{ form.content.id_for_label }}" class="form-label">
+                            توضیحات سؤال
+                            <span class="optional-label">(اختیاری)</span>
+                        </label>
+
+                        {{ form.content }}
+
+                        {% if form.content.errors %}
+                            <div class="field-errors">{{ form.content.errors }}</div>
+                        {% endif %}
+
+                        <small class="form-help">
+                            سؤال یا مشکل خود را با جزئیات توضیح دهید.
+                        </small>
+                    </div>
+
+                    <!-- دکمه‌ها -->
                     <div class="topic-create-actions">
                         <button type="submit" class="topic-submit-btn">
                             ثبت موضوع
@@ -72,4 +110,24 @@
         </div>
     </div>
 </div>
+
+<!-- درج چهار فاصله با Tab در فیلد کد -->
+<script>
+document.addEventListener("keydown", function (event) {
+
+    const el = event.target;
+
+    if (!el.matches("textarea.code-input")) return;
+    if (event.key !== "Tab") return;
+
+    event.preventDefault();
+
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+
+    el.setRangeText("    ", start, end, "end");
+
+});
+</script>
+
 {% endblock %}

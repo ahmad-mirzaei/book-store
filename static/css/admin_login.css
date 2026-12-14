@@ -180,3 +180,24 @@ body {
     display: block !important;
     margin: 0 auto 10px !important;
 }
+
+
+html body #main .admin-auth-error {
+    color: #dc2626 !important;
+    background: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 8px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 18px !important;
+    font-family: "Estedad", sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+}
+
+/* چپ‌چین کردن فیلدهای ورود ادمین */
+.admin-auth-container input[type="text"],
+.admin-auth-container input[type="password"] {
+    direction: ltr !important;
+    text-align: left !important;
+}

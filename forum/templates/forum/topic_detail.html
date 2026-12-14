@@ -1,24 +1,24 @@
-
 {% extends "base.html" %}
+{% load static %}
 {% load jformat %}
 
 {% block content %}
 
+<link rel="stylesheet" href="{% static 'forum/css/topic_detail.css' %}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
 
 <div class="container py-5 forum-detail">
 
     <div class="row g-4 topic-detail-layout">
 
-        <!-- ستون کناری سمت راست -->
+        <!-- ستون کناری -->
         <aside class="col-lg-4 topic-sidebar forum-detail-sidebar">
             {% include "forum/partials/sidebar_widgets.html" %}
         </aside>
 
-        <!-- محتوای اصلی سمت چپ -->
+        <!-- محتوای اصلی -->
         <main class="col-lg-8 topic-detail-main">
 
-            <!-- سربرگ سؤال -->
             <div class="detail-page-heading mb-4">
                 <a href="{% url 'forum:topic_list' %}" class="detail-back-link">
                     ← بازگشت به انجمن
@@ -30,6 +30,7 @@
             <article class="forum-card topic-card detail-topic-card mb-5">
 
                 <div class="detail-topic-header">
+
                     <div class="detail-topic-header-top">
                         <span class="forum-label">سؤال</span>
 
@@ -44,7 +45,6 @@
 
                     <h1>{{ topic.title }}</h1>
 
-                    <!-- اطلاعات نویسنده و سؤال -->
                     <div class="detail-topic-author">
 
                         <div class="forum-author-info">
@@ -67,7 +67,6 @@
 
                         <div class="detail-topic-meta">
 
-                            <!-- تاریخ سؤال -->
                             <span>
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <rect x="3" y="5" width="18" height="16" rx="2"/>
@@ -76,7 +75,6 @@
                                 {{ topic.created_at|jformat:"%Y/%m/%d" }}
                             </span>
 
-                            <!-- ساعت سؤال -->
                             <span>
                                 <svg viewBox="0 0 24 24" aria-hidden="true">
                                     <circle cx="12" cy="12" r="9"/>
@@ -86,7 +84,6 @@
                             </span>
 
                         </div>
-
                     </div>
                 </div>
 
@@ -95,22 +92,40 @@
                     <div class="topic-layout">
 
                         <div class="topic-main">
-                            <div class="topic-content detail-topic-content">
-                                {{ topic.content|linebreaks }}
-                            </div>
 
+                            <!-- متن سؤال با اسکرول -->
+                            {% if topic.content %}
+                                <div class="scroll-content-wrapper">
+                                    <div class="topic-content detail-topic-content scrollable-text">
+                                        {{ topic.content|linebreaks }}
+                                    </div>
+
+                                    <div class="scroll-hint">
+                                        ↓ برای ادامه، اسکرول کنید
+                                    </div>
+                                </div>
+                            {% endif %}
+
+                            <!-- کد سؤال -->
                             {% if topic.code %}
-                                <div class="python-code mt-4">
-                                    <pre class="line-numbers"><code class="language-python nohighlight">{{ topic.code }}</code></pre>
+                                <div class="python-code mt-4 scrollable-code-wrapper">
+
+                                    <div class="scrollable-code">
+                                        <pre class="line-numbers"><code class="language-python nohighlight">{{ topic.code }}</code></pre>
+                                    </div>
+
                                     <button type="button" class="copy-code btn btn-sm btn-outline-secondary">
                                         کپی کد
                                     </button>
+
                                 </div>
                             {% endif %}
+
                         </div>
 
                         <!-- رأی سؤال -->
                         <div class="vote-panel detail-vote-panel">
+
                             <div class="vote-score" data-vote-score>
                                 {{ topic.score|stringformat:"+d" }}
                             </div>
@@ -134,14 +149,13 @@
 
                     </div>
 
-                    <!-- پیام رأی سؤال -->
                     <div class="vote-message" role="status" aria-live="polite"></div>
 
                 </div>
 
             </article>
 
-            <!-- بخش پاسخ‌ها -->
+            <!-- پاسخ‌ها -->
             <section class="detail-answers-section">
 
                 <div class="detail-section-heading">
@@ -149,19 +163,21 @@
                         <span class="detail-eyebrow">DISCUSSION</span>
                         <h2>پاسخ‌ها</h2>
                     </div>
+
                     <span class="detail-answer-count">
                         {{ posts|length }} پاسخ
                     </span>
                 </div>
 
                 {% for post in posts %}
+
                     <article class="forum-card post-card detail-post-card mb-4
                         {% if post.is_accepted %}accepted-post{% endif %}">
 
                         {% if post.is_accepted %}
                             <div class="accepted-post-banner">
                                 <span>✓</span>
-                                این پاسخ پذیرفته‌ شده
+                                این پاسخ پذیرفته شده
                             </div>
                         {% endif %}
 
@@ -171,26 +187,41 @@
 
                                 <div class="post-main">
 
+                                    <!-- کد پاسخ -->
                                     {% if post.code %}
-                                        <div class="python-code mt-2">
-                                            <pre class="line-numbers"><code class="language-python nohighlight">{{ post.code }}</code></pre>
+                                        <div class="python-code mt-2 scrollable-code-wrapper">
+
+                                            <div class="scrollable-code">
+                                                <pre class="line-numbers"><code class="language-python nohighlight">{{ post.code }}</code></pre>
+                                            </div>
+
                                             <button type="button" class="copy-code btn btn-sm btn-outline-secondary">
                                                 کپی کد
                                             </button>
+
                                         </div>
                                     {% endif %}
 
+                                    <!-- متن پاسخ با اسکرول مستقل -->
                                     {% if post.content %}
-                                        <div class="post-content detail-post-content mt-3">
-                                            {{ post.content|linebreaks }}
+                                        <div class="scroll-content-wrapper mt-3">
+                                            <div class="post-content detail-post-content scrollable-text">
+                                                {{ post.content|linebreaks }}
+                                            </div>
+
+                                            <div class="scroll-hint">
+                                                ↓ برای ادامه، اسکرول کنید
+                                            </div>
                                         </div>
                                     {% endif %}
 
+                                    <!-- پذیرفتن پاسخ -->
                                     {% if user.is_authenticated and user.id == topic.author_id and not topic.is_solved and not topic.is_closed and not post.is_accepted %}
                                         <form method="post"
                                               action="{% url 'forum:accept_post' post.id %}"
                                               class="mt-4">
                                             {% csrf_token %}
+
                                             <button type="submit" class="btn accept-answer-btn">
                                                 ✓ پذیرفتن این پاسخ
                                             </button>
@@ -201,11 +232,12 @@
 
                                 <!-- رأی پاسخ -->
                                 <div class="vote-panel detail-vote-panel">
+
                                     <div class="vote-score" data-vote-score>
                                         {{ post.score|stringformat:"+d" }}
                                     </div>
 
-                                    {% if user.is_authenticated and user.id != post.author_id and not topic.is_closed %}
+                                    {% if user.is_authenticated and user.id != post.author_id and not post.author.is_staff and not topic.is_closed %}
                                         <form method="post"
                                               action="{% url 'forum:vote_post' post.id %}"
                                               class="ajax-vote-form">
@@ -224,16 +256,17 @@
 
                             </div>
 
-                            <!-- پیام رأی پاسخ -->
                             <div class="vote-message" role="status" aria-live="polite"></div>
 
                         </div>
 
+                        <!-- اطلاعات نویسنده پاسخ -->
                         <div class="forum-card-footer detail-post-footer">
 
                             <div class="detail-topic-author">
 
                                 <div class="forum-author-info">
+
                                     {% if post.author.profile_image %}
                                         <img
                                             src="{{ post.author.profile_image.url }}"
@@ -246,12 +279,23 @@
                                         </div>
                                     {% endif %}
 
-                                    <span>
-                                        {{ post.author.full_name|default:post.author.phone }}
-                                    </span>
+                                    <div class="post-author-name">
+
+                                        <span>
+                                            {{ post.author.full_name|default:post.author.phone }}
+                                        </span>
+
+                                        {% if post.author.is_staff %}
+                                            <span class="admin-author-badge">
+                                                <i class="bi bi-patch-check-fill"></i>
+                                                پاسخ تخصصی
+                                            </span>
+                                        {% endif %}
+
+                                    </div>
+
                                 </div>
 
-                                <!-- تاریخ و ساعت پاسخ -->
                                 <div class="detail-topic-meta">
 
                                     <span>
@@ -279,11 +323,13 @@
                     </article>
 
                 {% empty %}
+
                     <div class="detail-empty-answers">
                         <div>💬</div>
                         <h5>هنوز پاسخی ثبت نشده است</h5>
                         <p>می‌توانی اولین نفری باشی که به این سؤال پاسخ می‌دهد.</p>
                     </div>
+
                 {% endfor %}
 
             </section>
@@ -313,6 +359,7 @@
                                 <label for="{{ reply_form.code.id_for_label }}">
                                     کد پایتون
                                 </label>
+
                                 {{ reply_form.code }}
 
                                 {% for error in reply_form.code.errors %}
@@ -325,6 +372,7 @@
                                     توضیحات پاسخ
                                     <small>(اختیاری)</small>
                                 </label>
+
                                 {{ reply_form.content }}
 
                                 {% for error in reply_form.content.errors %}
@@ -387,15 +435,43 @@ Prism.hooks.add("wrap", function (env) {
 });
 </script>
 
+<!-- درج چهار فاصله با Tab در تمام فیلدهای کد -->
 <script>
-document.querySelectorAll(".code-input").forEach(function (el) {
-    el.addEventListener("keydown", function (e) {
-        if (e.key === "Tab") {
-            e.preventDefault();
-            el.setRangeText("    ", el.selectionStart, el.selectionEnd, "end");
-        }
-    });
+document.addEventListener("keydown", function (event) {
+
+    const el = event.target;
+
+    if (!el.matches("textarea.code-input")) return;
+    if (event.key !== "Tab") return;
+
+    event.preventDefault();
+
+    const start = el.selectionStart;
+    const end = el.selectionEnd;
+
+    el.setRangeText("    ", start, end, "end");
+
 });
+</script>
+
+<!-- تشخیص خودکار متن‌های نیازمند اسکرول -->
+<script>
+function checkScrollableText() {
+    document.querySelectorAll(".scroll-content-wrapper").forEach(function (wrapper) {
+        const content = wrapper.querySelector(".scrollable-text");
+
+        if (!content) return;
+
+        const hasOverflow =
+            content.scrollHeight > content.clientHeight + 2;
+
+        wrapper.classList.toggle("has-overflow", hasOverflow);
+    });
+}
+
+document.addEventListener("DOMContentLoaded", checkScrollableText);
+window.addEventListener("load", checkScrollableText);
+window.addEventListener("resize", checkScrollableText);
 </script>
 
 {% endblock %}

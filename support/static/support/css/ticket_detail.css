@@ -624,3 +624,79 @@
 .detail-closed-notice {
     border: 1px solid rgba(198, 160, 82, 0.45);
 }
+
+
+.detail-message-avatar i {
+    font-size: 25px;
+}
+
+/* نمایش پیام پشتیبانی در همان سمت پیام کاربر */
+.detail-message-support {
+    flex-direction: row;
+    direction: rtl;
+}
+
+.detail-message-support .detail-message-content {
+    text-align: right;
+    direction: rtl;
+}
+
+/* قرار گرفتن پیام پشتیبانی در همان سمت پیام کاربر */
+.detail-message-support {
+    align-self: flex-start !important;
+    flex-direction: row !important;
+    direction: rtl !important;
+}
+
+/* حفظ ظاهر و اندازه باکس پیام */
+.detail-message-support .detail-message-content {
+    flex: 0 1 auto;
+    text-align: right;
+    direction: rtl;
+}
+
+.detail-message-support .detail-message-content {
+    background: #F7F3E9;
+    border-color: #E8DCC2;
+}
+
+
+/* محدود کردن تاریخچه مکالمات */
+.detail-message-list {
+    height: 345px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 15px;
+    scroll-behavior: smooth;
+}
+
+.detail-message-list::-webkit-scrollbar-thumb {
+    background: #C6A052;
+    border-radius: 10px;
+}
+
+.detail-message-list::-webkit-scrollbar-track {
+    background: #F1F1F1;
+}
+
+
+.detail-message-list {
+    overflow-y: scroll !important;
+    scrollbar-width: auto;
+    scrollbar-color: #172B45 #F1F1F1;
+}
+
+.detail-message-list::-webkit-scrollbar {
+    display: block !important;
+    width: 10px;
+}
+
+.detail-message-list::-webkit-scrollbar-thumb {
+    background-color: #172B45;
+    border-radius: 10px;
+}
+
+.detail-message-list::-webkit-scrollbar-track {
+    background-color: #F1F1F1;
+}
+

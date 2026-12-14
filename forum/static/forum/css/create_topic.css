@@ -1,0 +1,33 @@
+/* =====================================================
+   فیلد کد پایتون در فرم ایجاد موضوع
+===================================================== */
+
+.topic-create-page .code-input {
+    direction: ltr;
+    text-align: left;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre;
+    overflow-x: auto;
+    background: #202b38;
+    color: #e8edf2;
+    border: 1px solid #34465a;
+    border-radius: 10px;
+    padding: 15px;
+    resize: vertical;
+}
+
+.topic-create-page .code-input:focus {
+    background: #202b38;
+    color: #e8edf2;
+    border-color: #C6A052;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, 0.15);
+}
+
+/* برچسب اختیاری */
+.topic-create-page .optional-label {
+    color: #8995a3;
+    font-size: 12px;
+    font-weight: normal;
+}

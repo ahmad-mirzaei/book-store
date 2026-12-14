@@ -366,3 +366,42 @@
 .support-empty {
     border: 1px dashed rgba(198, 160, 82, 0.5);
 }
+
+/* محدوده اسکرول فهرست تیکت‌ها */
+.support-list-card .table-responsive {
+    max-height: 400px;
+    overflow-y: scroll !important;
+    overflow-x: auto;
+    scrollbar-width: auto;
+    scrollbar-color: #172B45 #F1F1F1;
+}
+
+/* اسکرول در Chrome و Edge */
+.support-list-card .table-responsive::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.support-list-card .table-responsive::-webkit-scrollbar-thumb {
+    background-color: #172B45;
+    border-radius: 10px;
+}
+
+.support-list-card .table-responsive::-webkit-scrollbar-track {
+    background-color: #F1F1F1;
+}
+
+/* ثابت ماندن عنوان ستون‌ها هنگام اسکرول */
+.support-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #172B45;
+    color: #FFFFFF;
+}
+
+/* جلوگیری از شفاف شدن عنوان‌ها */
+.support-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}

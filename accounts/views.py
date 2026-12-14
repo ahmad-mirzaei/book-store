@@ -403,9 +403,14 @@ def password_reset_confirm_view(request):
 
 
 def lockout_view(request, credentials=None, *args, **kwargs):
+    is_admin = request.path.startswith("/admin/")
+
     return render(
         request,
         "accounts/lockout.html",
+        {
+            "is_admin": is_admin,
+        },
         status=429
     )
 

@@ -8,6 +8,7 @@
     <div class="row justify-content-center">
         <div class="col-md-6 col-lg-5">
             <div class="card shadow-sm border-0 text-center p-4">
+
                 <div class="mb-3">
                     <span class="fs-1 text-danger">🔒</span>
                 </div>
@@ -23,9 +24,16 @@
                     لطفاً ۳۰ دقیقه صبر کنید و دوباره تلاش کنید.
                 </p>
 
-                <a href="{% url 'accounts:login' %}" class="btn btn-primary mt-3">
-                    بازگشت به صفحه ورود
-                </a>
+                {% if is_admin %}
+                    <a href="/admin/login/" class="btn btn-primary mt-3">
+                        بازگشت به صفحه ورود ادمین
+                    </a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="btn btn-primary mt-3">
+                        بازگشت به صفحه ورود
+                    </a>
+                {% endif %}
+
             </div>
         </div>
     </div>

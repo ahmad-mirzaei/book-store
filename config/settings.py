@@ -229,6 +229,7 @@ AXES_USERNAME_FORM_FIELD = "phone"
 
 AXES_LOCKOUT_CALLABLE = "accounts.views.lockout_view"
 
+AXES_USERNAME_CALLABLE = "config.axes.get_axes_username"
 
 
 

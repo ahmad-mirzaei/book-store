@@ -1401,6 +1401,7 @@ body:has(.topic-create-page) main {
         gap: 14px;
     }
 
+
     .detail-topic-content,
     .detail-post-content {
         font-size: 14px;

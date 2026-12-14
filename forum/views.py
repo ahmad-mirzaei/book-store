@@ -330,9 +330,10 @@ def topic_detail(request, slug, reply_form=None):
     })
 
 
+
 @login_required
 def create_post(request, slug):
-    """ثبت پاسخ مستقیم به سؤال در انتظار تأیید مدیر"""
+    """ثبت پاسخ؛ پاسخ مدیر مستقیم منتشر می‌شود."""
 
     if request.method != "POST":
         return redirect("forum:topic_detail", slug=slug)
@@ -356,20 +357,30 @@ def create_post(request, slug):
     form = PostForm(request.POST)
 
     if not form.is_valid():
-        # صفحه را با فرم پرشده و خطاها دوباره نشان بده تا کد کاربر از بین نرود
         return topic_detail(request, slug, reply_form=form)
 
     post = form.save(commit=False)
     post.topic = topic
     post.author = request.user
+
+    # پاسخ مدیر بدون نیاز به تأیید منتشر می‌شود.
+    post.is_approved = request.user.is_staff
+
     post.save()
 
-    messages.success(
-        request,
-        "پاسخ شما ثبت شد و پس از تأیید مدیر در انجمن نمایش داده می‌شود."
-    )
+    if post.is_approved:
+        messages.success(
+            request,
+            "پاسخ شما با موفقیت در انجمن منتشر شد."
+        )
+    else:
+        messages.success(
+            request,
+            "پاسخ شما ثبت شد و پس از تأیید مدیر در انجمن نمایش داده می‌شود."
+        )
 
     return redirect("forum:topic_detail", slug=slug)
+
 
 
 @login_required
@@ -460,6 +471,7 @@ def vote_topic(request, topic_id):
 
 
 
+
 @login_required
 @require_POST
 def vote_post(request, post_id):
@@ -487,15 +499,21 @@ def vote_post(request, post_id):
                 {"success": False, "message": "نوع رأی معتبر نیست."},
                 status=400
             )
+
         messages.error(request, "نوع رأی معتبر نیست.")
-        return redirect(request.META.get("HTTP_REFERER", "forum:topic_list"))
+        return redirect(
+            request.META.get("HTTP_REFERER", "forum:topic_list")
+        )
 
     new_value = form.cleaned_data["value"]
 
     try:
         with transaction.atomic():
             post = get_object_or_404(
-                Post.objects.select_for_update().select_related("topic"),
+                Post.objects.select_for_update().select_related(
+                    "topic",
+                    "author"
+                ),
                 id=post_id,
                 is_approved=True,
                 topic__is_approved=True,
@@ -504,7 +522,19 @@ def vote_post(request, post_id):
             topic = post.topic
 
             if topic.is_closed:
-                return respond("این سؤال بسته شده است.", False, 403)
+                return respond(
+                    "این سؤال بسته شده است.",
+                    False,
+                    403
+                )
+
+            # پاسخ‌های تخصصی مدیریت مشمول رأی کاربران نیستند.
+            if post.author.is_staff:
+                return respond(
+                    "پاسخ‌های تخصصی تیم مدیریت مشمول رأی کاربران نیستند.",
+                    False,
+                    403
+                )
 
             if post.author_id == request.user.id:
                 return respond(
@@ -516,7 +546,10 @@ def vote_post(request, post_id):
             vote, created = Vote.objects.get_or_create(
                 user=request.user,
                 post=post,
-                defaults={"topic": None, "value": new_value},
+                defaults={
+                    "topic": None,
+                    "value": new_value
+                },
             )
 
             if created:
@@ -535,6 +568,7 @@ def vote_post(request, post_id):
 
             else:
                 post.refresh_from_db(fields=["score"])
+
                 return respond(
                     "شما قبلاً به این پاسخ رأی داده‌اید و امکان تغییر آن وجود ندارد.",
                     False,
@@ -544,11 +578,19 @@ def vote_post(request, post_id):
 
             post.refresh_from_db(fields=["score"])
 
-        return respond(message, True, 200, post.score)
+        return respond(
+            message,
+            True,
+            200,
+            post.score
+        )
 
     except IntegrityError:
-        return respond("ثبت رأی انجام نشد.", False, 409)
-
+        return respond(
+            "ثبت رأی انجام نشد.",
+            False,
+            409
+        )
 
 
 

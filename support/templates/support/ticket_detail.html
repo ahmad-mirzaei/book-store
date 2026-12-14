@@ -82,26 +82,28 @@
         <div class="detail-message-list">
 
             {% for message in ticket.messages.all %}
-
+                
                 <div class="detail-message
                     {% if message.sender_id == request.user.id %}
                         detail-message-user
                     {% elif message.sender.is_staff %}
-                        detail-message-support
+                        detail-message-support 
                     {% else %}
                         detail-message-other
                     {% endif %}">
 
+
                     <div class="detail-message-avatar">
                         {% if message.sender_id == request.user.id %}
-                            ش
-                        {% elif message.sender.is_staff %}
-                            پ
-                        {% else %}
-                            ک
+                            <i class="bi bi-person-fill"></i>
+                        {% elif message.sender.is_staff %} 
+                            <i class="bi bi-headset"></i>
+                        {% else %} 
+                            <i class="bi bi-person-fill"></i> 
                         {% endif %}
                     </div>
 
+                    
                     <div class="detail-message-content">
 
                         <div class="detail-message-header">
