@@ -1,61 +1,96 @@
-
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}دریافت کد تأیید{% endblock %}
+{% block title %}ورود / ثبت‌نام{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'accounts/css/otp_request.css' %}">
 {% endblock %}
 
 {% block content %}
+
 <section class="otp-page">
 
     <div class="otp-card">
 
+        <!-- لوگو -->
         <div class="otp-brand">
-            <img src="{% static 'images/community-logo.svg' %}" alt="لوگوی فروشگاه">
+            <div class="otp-logo">
+                <img src="{% static 'images/community-logo.svg' %}"
+                        alt="لوگوی پایتون، فراتر از کد">
+            </div>
             <span>پایتون، فراتر از کد</span>
         </div>
 
+        <!-- عنوان -->
         <div class="otp-heading">
+            <span class="otp-badge">
+                <i class="bi bi-shield-lock"></i>
+                ورود امن
+            </span>
+
             <h1>ورود / ثبت‌نام</h1>
-            <p>شماره موبایل خود را وارد کنید تا کد تأیید برایتان ارسال شود.</p>
+
+            <p>
+                برای ورود به حساب کاربری یا ساخت حساب جدید،
+                شماره موبایل خود را وارد کنید.
+            </p>
         </div>
 
+        <!-- فرم -->
         <form method="post" class="otp-form">
             {% csrf_token %}
+
             <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+            {% if form.non_field_errors %}
+                <div class="otp-error otp-general-error">
+                    <i class="bi bi-exclamation-circle"></i>
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
 
             {% for field in form %}
                 <div class="otp-field">
-                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                    {{ field }}
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    <div class="otp-input-wrapper">
+                        {{ field }}
+                    </div>
+
+                    {% if field.help_text %}
+                        <small class="otp-help">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
 
                     {% if field.errors %}
                         <div class="otp-error">
                             {{ field.errors }}
                         </div>
                     {% endif %}
+
                 </div>
             {% endfor %}
 
-            {% if form.non_field_errors %}
-                <div class="otp-error">
-                    {{ form.non_field_errors }}
-                </div>
-            {% endif %}
-
             <button type="submit" class="otp-submit">
-                دریافت کد تأیید
+                <span>دریافت کد تأیید</span>
+                <i class="bi bi-arrow-left"></i>
             </button>
+
         </form>
 
+        <!-- توضیحات پایین -->
         <div class="otp-footer">
-            با وارد کردن شماره موبایل، فرایند ورود یا ثبت‌نام شما آغاز می‌شود.
+            <i class="bi bi-shield-check"></i>
+            ورود به حساب کاربری با تأیید شماره موبایل انجام می‌شود.
         </div>
 
     </div>
 
 </section>
+
 {% endblock %}

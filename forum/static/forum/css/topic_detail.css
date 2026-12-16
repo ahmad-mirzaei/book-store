@@ -1,5 +1,6 @@
+
 /* =========================================
-   1. اسکرول مستقل کد پاسخ‌ها
+   1. اسکرول مستقل کد سؤال و پاسخ‌ها
 ========================================= */
 
 .scrollable-code-wrapper {
@@ -13,6 +14,7 @@
     overflow-y: auto;
     overflow-x: auto;
     border-radius: 10px;
+
     scrollbar-width: thin;
     scrollbar-color: #172B45 #E5E9EF;
 }
@@ -38,30 +40,61 @@
 
 
 /* =========================================
-   2. اسکرول توضیحات سؤال و پاسخ
+   2. اسکرول توضیحات سؤال
 ========================================= */
 
-/* توضیحات سؤال */
 .detail-topic-content {
     display: block;
     max-height: 500px !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
-}
 
-/* توضیحات پاسخ */
-.forum-detail .scroll-content-wrapper .detail-post-content {
-    display: block;
-    max-height: 500px !important;
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    min-height: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #172B45 #E5E9EF;
 }
-
 
 
 /* =========================================
-   3. دکمه ارسال و پیام‌های کنار آن
+   3. اسکرول توضیحات پاسخ‌ها
+========================================= */
+
+.forum-detail .scroll-content-wrapper .detail-post-content {
+    display: block;
+    min-height: 0;
+    max-height: 500px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #172B45 #E5E9EF;
+}
+
+
+/* =========================================
+   4. ظاهر اسکرول توضیحات
+========================================= */
+
+.detail-topic-content::-webkit-scrollbar,
+.detail-post-content::-webkit-scrollbar {
+    width: 9px;
+}
+
+.detail-topic-content::-webkit-scrollbar-thumb,
+.detail-post-content::-webkit-scrollbar-thumb {
+    background: #172B45;
+    border-radius: 10px;
+}
+
+.detail-topic-content::-webkit-scrollbar-track,
+.detail-post-content::-webkit-scrollbar-track {
+    background: #E5E9EF;
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   5. دکمه ارسال و پیام‌های کنار آن
 ========================================= */
 
 .detail-submit-row {
@@ -83,15 +116,19 @@
 #reply-form-message {
     grid-column: 2;
     grid-row: 1;
+
     width: fit-content;
     max-width: 100%;
+
     margin: 0;
     padding: 9px 13px;
+
     border-radius: 8px;
     font-size: 13px;
     line-height: 1.7;
 }
 
+/* پیام خطا */
 .reply-error-message {
     color: #b42318;
     background: #fff0ef;
@@ -104,19 +141,84 @@
     margin: 0;
 }
 
+/* پیام موفقیت */
 #reply-form-message {
     color: #187044;
     background: #edf9f1;
     border: 1px solid #b9e5c8;
 }
 
+/* مخفی کردن پیام خالی */
 #reply-form-message:empty,
 .reply-error-message[hidden] {
     display: none !important;
 }
 
-/* نمایش مناسب در صفحه‌های کوچک */
+
+/* =========================================
+   6. بنر SVG در فضای خالی بالای سؤال
+========================================= */
+
+/* مرجع موقعیت بنر */
+.topic-detail-main {
+    position: relative;
+}
+
+/* جایگاه بنر */
+.topic-detail-banner {
+    position: absolute;
+
+    top: -50px;
+    left: -80px;
+    right: auto;
+    width: calc(100% + 15px);
+    height: 120px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* تصویر SVG */
+.topic-detail-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* قرار گرفتن عنوان و کارت سؤال روی لایه بنر */
+.detail-page-heading,
+.detail-topic-card {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================
+   7. نمایش در صفحه‌های کوچک
+========================================= */
+
+@media (max-width: 991px) {
+
+    /* مخفی کردن بنر در نمایشگرهای کوچک */
+    .topic-detail-banner {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   8. چیدمان دکمه و پیام‌ها در موبایل
+========================================= */
+
 @media (max-width: 576px) {
+
     .detail-submit-row {
         grid-template-columns: 1fr;
     }
@@ -132,3 +234,6 @@
         grid-row: 2;
     }
 }
+
+
+

@@ -1,137 +1,290 @@
+/* =========================================
+   صفحه دریافت کد تأیید پیامکی
+========================================= */
 
 .otp-page {
     direction: rtl;
+    width: 100%;
+    min-height: 650px;
+    padding: 65px 15px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    min-height: 440px;
-    padding: 35px 16px 45px;
-    background: #f4f6f9;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(198, 160, 82, 0.09), transparent 30%),
+        radial-gradient(circle at 85% 80%, rgba(55, 118, 171, 0.07), transparent 30%),
+        #F7F8FA;
+    box-sizing: border-box;
 }
+
+.otp-page *,
+.otp-page *::before,
+.otp-page *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   کارت اصلی
+========================================= */
 
 .otp-card {
     width: 100%;
-    max-width: 430px;
-    padding: 28px 34px;
-    background: #fff;
-    border: 1px solid #e8ebf0;
-    border-radius: 18px;
-    box-shadow: 0 10px 35px rgba(23, 43, 69, .07);
+    max-width: 455px;
+    padding: 38px 38px 27px;
+    background: #FFFFFF;
+    border: 1px solid #E8EBEF;
+    border-radius: 22px;
+    box-shadow: 0 15px 50px rgba(23, 43, 69, 0.09);
 }
+
+/* =========================================
+   لوگو و برند
+========================================= */
 
 .otp-brand {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 7px;
-    margin-bottom: 22px;
-    color: #172b45;
-    font-size: 14px;
-    font-weight: 700;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
 }
 
-.otp-brand img {
-    width: 65px;
-    height: 65px;
+.otp-logo {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F7F3E9;
+    border-radius: 15px;
+    padding: 7px;
+}
+
+.otp-logo img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
 }
 
+.otp-brand span {
+    color: #172B45;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* =========================================
+   عنوان صفحه
+========================================= */
+
 .otp-heading {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
+}
+
+.otp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    margin-bottom: 14px;
+    color: #A17C35;
+    background: #FAF5E9;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.otp-badge i {
+    font-size: 13px;
 }
 
 .otp-heading h1 {
-    color: #172b45;
-    font-size: 23px;
+    color: #172B45;
+    font-size: 24px;
     font-weight: 800;
-    margin-bottom: 9px;
+    margin: 0 0 12px;
 }
 
 .otp-heading p {
-    color: #84909f;
+    color: #818995;
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 2;
     margin: 0;
 }
 
-.otp-form {
-    display: flex;
-    flex-direction: column;
-    gap: 17px;
+/* =========================================
+   فرم و فیلدها
+========================================= */
+
+.otp-field {
+    margin-bottom: 23px;
 }
 
 .otp-field label {
     display: block;
     margin-bottom: 9px;
-    color: #34445a;
+    color: #263445;
     font-size: 13px;
     font-weight: 700;
 }
 
-.otp-field input {
+.otp-input-wrapper input,
+.otp-input-wrapper select,
+.otp-input-wrapper textarea {
+    display: block;
     width: 100%;
-    height: 49px;
-    padding: 0 14px;
-    border: 1px solid #dfe4eb;
-    border-radius: 10px;
-    background: #fafbfd;
+    min-height: 51px;
+    padding: 11px 15px;
+    margin: 0;
     color: #263445;
+    background: #FAFBFC;
+    border: 1px solid #E2E6EB;
+    border-radius: 11px;
+    outline: none;
     font-family: inherit;
     font-size: 14px;
-    outline: none;
-    transition: .2s;
+    transition: all 0.2s ease;
 }
 
-.otp-field input:focus {
-    border-color: #c6a052;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(198, 160, 82, .13);
+.otp-input-wrapper input {
+    direction: ltr;
+    text-align: left;
 }
 
-.otp-error {
-    margin-top: 7px;
-    color: #c0392b;
+.otp-input-wrapper input:focus,
+.otp-input-wrapper select:focus,
+.otp-input-wrapper textarea:focus {
+    background: #FFFFFF;
+    border-color: #C6A052;
+    box-shadow: 0 0 0 4px rgba(198, 160, 82, 0.12);
+}
+
+.otp-input-wrapper input::placeholder {
+    color: #ADB3BB;
     font-size: 12px;
 }
 
+.otp-help {
+    display: block;
+    margin-top: 8px;
+    color: #9299A2;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   خطاهای فرم
+========================================= */
+
+.otp-error {
+    color: #C0392B;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 8px;
+}
+
+.otp-error ul {
+    padding-right: 18px;
+    margin: 0;
+}
+
+.otp-general-error {
+    padding: 12px 14px;
+    margin-bottom: 20px;
+    background: #FFF3F2;
+    border: 1px solid #F5D1CD;
+    border-radius: 10px;
+}
+
+/* =========================================
+   دکمه دریافت کد
+========================================= */
+
 .otp-submit {
     width: 100%;
-    min-height: 49px;
-    margin-top: 4px;
+    min-height: 52px;
+    padding: 12px 18px;
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #FFFFFF;
+    background: linear-gradient(110deg, #172B45, #294967);
     border: none;
-    border-radius: 10px;
-    background: #172b45;
-    color: #fff;
+    border-radius: 11px;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: .2s;
+    transition: all 0.25s ease;
+}
+
+.otp-submit i {
+    color: #E7BD62;
+    font-size: 17px;
 }
 
 .otp-submit:hover {
-    background: #243f60;
-    transform: translateY(-1px);
+    background: linear-gradient(110deg, #223D5D, #345979);
+    box-shadow: 0 7px 18px rgba(23, 43, 69, 0.18);
+    transform: translateY(-2px);
 }
+
+.otp-submit:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   توضیحات پایین کارت
+========================================= */
 
 .otp-footer {
-    margin-top: 20px;
-    padding-top: 15px;
-    border-top: 1px solid #edf0f3;
-    text-align: center;
-    color: #929ba7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding-top: 20px;
+    margin-top: 25px;
+    border-top: 1px solid #EEF0F2;
+    color: #9299A2;
     font-size: 11px;
     line-height: 1.9;
+    text-align: center;
 }
 
-@media (max-width: 480px) {
+.otp-footer i {
+    flex-shrink: 0;
+    color: #729A79;
+    font-size: 15px;
+}
+
+/* =========================================
+   واکنش‌گرایی موبایل
+========================================= */
+
+@media (max-width: 576px) {
+
     .otp-page {
         min-height: auto;
-        padding: 25px 14px 35px;
+        padding: 35px 15px;
     }
 
     .otp-card {
-        padding: 25px 21px;
+        padding: 30px 21px 23px;
+        border-radius: 17px;
+    }
+
+    .otp-heading h1 {
+        font-size: 21px;
+    }
+
+    .otp-brand {
+        margin-bottom: 27px;
+    }
+
+    .otp-logo {
+        width: 52px;
+        height: 52px;
     }
 }

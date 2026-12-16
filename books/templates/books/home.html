@@ -1,6 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}پایتون، فراتر از کد | یادگیری و برنامه‌نویسی{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
 
 {% block content %}
 
@@ -32,6 +37,7 @@
                     <a href="#books" class="hero-secondary-btn">
                         مشاهده کتاب‌ها
                     </a>
+
                     <a href="#rewards" class="home-btn home-btn-rewards">
                         جایزه بگیر
                     </a>
@@ -42,32 +48,41 @@
     </section>
 
 
-    <!-- Forum Section -->
-    <section class="home-forum-section">
-        <div class="container">
+<!-- Forum Section -->
+<section class="home-forum-section">
+    <div class="container">
 
-            <div class="forum-intro-card">
+        <div class="forum-intro-card">
 
-                <div class="forum-intro-icon">⌨</div>
+            <div class="forum-intro-main">
 
+                
                 <div class="forum-intro-content">
                     <span>یادگیری با مشارکت</span>
+                    
                     <h2>در انجمن برنامه‌نویسی همراه شو</h2>
+                    
                     <p>
                         سؤال بپرس، به دیگران کمک کن و تجربه‌هایت را
                         با جامعه علاقه‌مندان برنامه‌نویسی به اشتراک بگذار.
                     </p>
                 </div>
-
-                <a href="{% url 'forum:topic_list' %}" class="forum-intro-btn">
-                    مشاهده انجمن
-                    <span>←</span>
-                </a>
-
+                
             </div>
+            
+            <div class="forum-intro-image">
+                <img src="{% static 'images/python-beyond-code-bulbs.svg' %}"
+                        alt="پایتون، فراتر از کد">
+            </div>
+            <a href="{% url 'forum:topic_list' %}" class="forum-intro-btn">
+                مشاهده انجمن
+                <span>←</span>
+            </a>
 
         </div>
-    </section>
+
+    </div>
+</section>
 
 
     <!-- Rewards Section -->
@@ -134,99 +149,101 @@
     </section>
 
 
-    
     <!-- Books Section -->
-<section class="home-books-section" id="books">
-    <div class="container">
+    <section class="home-books-section" id="books">
+        <div class="container">
 
-        <div class="section-heading">
-            <div>
-                <span>کتاب‌های منتخب</span>
-                <h2>کتابخانه پایتون</h2>
-                <p>منابعی برای یادگیری و عمیق‌تر شدن در برنامه‌نویسی</p>
+            <div class="section-heading">
+                <div>
+                    <span>کتاب‌های منتخب</span>
+                    <h2>کتابخانه پایتون</h2>
+                    <p>منابعی برای یادگیری و عمیق‌تر شدن در برنامه‌نویسی</p>
+                </div>
             </div>
-        </div>
 
-        <div class="row g-5 justify-content-center"
-                style="--bs-gutter-x: 5.5rem; --bs-gutter-y: 3rem;">
+            <div class="row g-5 justify-content-center"
+                 style="--bs-gutter-x: 5.5rem; --bs-gutter-y: 3rem;">
 
-            {% for book in books %}
+                {% for book in books %}
 
-                <div class="col-sm-6 col-lg-4 col-xl-3">
+                    <div class="col-sm-6 col-lg-4 col-xl-3">
 
-                    <div class="home-book-card h-100">
+                        <div class="home-book-card h-100">
 
-                        <div class="home-book-image">
-                            {% if book.cover %}
-                                <img src="{{ book.cover.url }}"
-                                        alt="{{ book.title }}">
-                            {% else %}
-                                <div class="home-no-book-image">
-                                    تصویری موجود نیست
-                                </div>
-                            {% endif %}
-                        </div>
-
-                        <div class="home-book-body">
-
-                            <h5>{{ book.title }}</h5>
-
-                            <p class="home-book-author">
-                                {{ book.author }}
-                            </p>
-
-                            <div class="home-book-price">
-                                {{ book.price }} تومان
+                            <div class="home-book-image">
+                                {% if book.cover %}
+                                    <img src="{{ book.cover.url }}"
+                                         alt="{{ book.title }}">
+                                {% else %}
+                                    <div class="home-no-book-image">
+                                        تصویری موجود نیست
+                                    </div>
+                                {% endif %}
                             </div>
 
-                            {% if book.stock > 0 %}
-                                <span class="home-stock available">
-                                    موجود
-                                </span>
-                            {% else %}
-                                <span class="home-stock unavailable">
-                                    ناموجود
-                                </span>
-                            {% endif %}
+                            <div class="home-book-body">
 
-                            <a href="{% url 'book_detail' book.id %}"
-                                class="home-book-btn">
-                                مشاهده کتاب
-                            </a>
+                                <h5>{{ book.title }}</h5>
+
+                                <p class="home-book-author">
+                                    {{ book.author }}
+                                </p>
+
+                                <div class="home-book-price">
+                                    {{ book.price }} تومان
+                                </div>
+
+                                {% if book.stock > 0 %}
+                                    <span class="home-stock available">
+                                        موجود
+                                    </span>
+                                {% else %}
+                                    <span class="home-stock unavailable">
+                                        ناموجود
+                                    </span>
+                                {% endif %}
+
+                                <a href="{% url 'book_detail' book.id %}"
+                                   class="home-book-btn">
+                                    مشاهده کتاب
+                                </a>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
+                {% empty %}
 
-            {% empty %}
-
-                <div class="col-12">
-                    <div class="home-books-empty">
-                        در حال حاضر کتابی برای نمایش وجود ندارد.
+                    <div class="col-12">
+                        <div class="home-books-empty">
+                            در حال حاضر کتابی برای نمایش وجود ندارد.
+                        </div>
                     </div>
-                </div>
 
-            {% endfor %}
+                {% endfor %}
+
+            </div>
 
         </div>
-
-    </div>
-</section>
+    </section>
 
 
     <!-- Appreciation Section -->
     <section class="home-thanks-section">
         <div class="container">
+
             <div class="home-thanks-card">
                 <span>سپاس از همراهی شما</span>
+
                 <p>
                     هر خرید شما، قدمی ارزشمند در حمایت از مسیر و تلاش من است.
                     سپاسگزارم که با اعتماد و همراهی‌تان،
                     به من انگیزه ادامه دادن می‌دهید.
                 </p>
             </div>
+
         </div>
     </section>
 

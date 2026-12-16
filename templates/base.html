@@ -75,7 +75,13 @@
                         انجمن برنامه نویسی
                     </a>
                 </li>
-                
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'exercises:exercise_list' %}">
+                        تمرین ها
+                    </a>
+                </li>
+
                 <li class="nav-item">
                         <a class="nav-link" href="{% url 'about_contact' %}">
                         درباره ما | تماس با ما
@@ -93,34 +99,33 @@
                     </a>
                 </li>
 
-
                 {% if user.is_authenticated %}
+                <li class="nav-item user-nav-item">
+                    <a class="nav-link user-profile-link"
+                        href="{% url 'accounts:edit_profile' %}">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:edit_profile' %}">
+                        <span class="user-name">
                             {{ user.full_name|default:user.phone }}
-                            <span class="ms-1">⚙</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <form method="post" action="{% url 'accounts:logout' %}">
-                            {% csrf_token %}
-                            <button type="submit" class="nav-link logout-btn">
-                                خروج از حساب
-                            </button>
-                        </form>
-                    </li>
+                        </span>
 
-                {% else %}
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:login' %}">
-                            ورود | ثبت‌نام
-                        </a>
-                    </li>
-
-                {% endif %}
-
+                        <span class="ms-1">⚙</span>
+                    </a>
+                </li>
+                <li class="nav-item user-nav-item">
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link logout-btn">
+                            خروج از حساب
+                        </button>
+                    </form>
+                </li>
+            {% else %}
+                <li class="nav-item user-nav-item">
+                    <a class="nav-link" href="{% url 'accounts:login' %}">
+                        ورود | ثبت‌نام
+                    </a>
+                </li>
+            {% endif %}
             </ul>
         </div>
 

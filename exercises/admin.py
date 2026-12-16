@@ -1,0 +1,164 @@
+
+from django.contrib import admin
+from django.utils import timezone
+from unfold.admin import ModelAdmin
+
+from .models import (
+    ExerciseCategory,
+    Exercise,
+    ExerciseSubmission,
+)
+
+
+@admin.register(ExerciseCategory)
+class ExerciseCategoryAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'name',
+        'level',
+        'is_active',
+    )
+
+    list_filter = (
+        'level',
+        'is_active',
+    )
+
+    search_fields = (
+        'name',
+    )
+
+    prepopulated_fields = {
+        'slug': ('name',),
+    }
+
+
+@admin.register(Exercise)
+class ExerciseAdmin(ModelAdmin):
+    def has_add_permission(self, request):
+        return True
+
+    list_display = (
+        'title',
+        'category',
+        'points',
+        'is_published',
+        'created_at',
+    )
+
+    list_filter = (
+        'category',
+        'is_published',
+    )
+
+    search_fields = (
+        'title',
+        'statement',
+    )
+
+    prepopulated_fields = {
+        'slug': ('title',),
+    }
+
+    list_editable = (
+        'points',
+        'is_published',
+    )
+    
+
+
+
+
+@admin.register(ExerciseSubmission)
+class ExerciseSubmissionAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'exercise',
+        'user',
+        'status',
+        'awarded_points',
+        'reviewed_by',
+        'created_at',
+    )
+
+    list_filter = (
+        'status',
+        'created_at',
+    )
+
+    search_fields = (
+        'exercise__title',
+        'user__phone',
+        'user__full_name',
+    )
+
+    readonly_fields = (
+        'exercise',
+        'user',
+        'code',
+        'explanation',
+        'awarded_points',
+        'reviewed_by',
+        'reviewed_at',
+        'created_at',
+        'updated_at',
+    )
+
+    fields = (
+        'exercise',
+        'user',
+        'code',
+        'explanation',
+        'status',
+        'awarded_points',
+        'reviewed_by',
+        'reviewed_at',
+        'created_at',
+        'updated_at',
+    )
+
+    actions = None
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        if obj and obj.status == 'approved':
+            return False
+
+        return super().has_delete_permission(request, obj)
+
+    def get_readonly_fields(self, request, obj=None):
+        readonly = list(super().get_readonly_fields(request, obj))
+
+        if obj and obj.status == 'approved':
+            readonly.append('status')
+
+        return readonly
+
+    
+    def save_model(self, request, obj, form, change):
+
+        if not request.user.is_staff and not request.user.is_superuser:
+            raise PermissionError('دسترسی غیرمجاز')
+
+        if change:
+            old_obj = ExerciseSubmission.objects.get(pk=obj.pk)
+
+            if old_obj.status == 'approved':
+                raise PermissionError(
+                    'پاسخ تأییدشده قابل تغییر نیست.'
+                )
+
+            if obj.status == 'approved':
+                from .services import approve_submission
+
+                approve_submission(obj.pk, request.user)
+                obj.refresh_from_db()
+                return
+
+            obj.awarded_points = 0
+            obj.reviewed_by = None
+            obj.reviewed_at = None
+
+        super().save_model(request, obj, form, change)

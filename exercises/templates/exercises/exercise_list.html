@@ -1,0 +1,451 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'exercises/css/exercise_list.css' %}">
+{% endblock %}
+
+{% block title %}تمرین‌های برنامه‌نویسی{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 exercise-list-page">
+
+    <div class="row g-4 exercise-layout">
+
+        <!-- سایدبار اختصاصی تمرین‌ها -->
+        <aside class="col-lg-4 exercise-sidebar">
+
+            <!-- راهنمای سیستم تمرین‌ها -->
+            <section class="leaderboard-rewards exercise-guide-card mb-4">
+
+                <div class="rewards-header">
+                    <span>📘</span>
+                    <h4>راهنمای سیستم تمرین‌ها</h4>
+                    <p>با حل تمرین‌ها امتیاز بگیر و به سطح‌های بالاتر برو.</p>
+                </div>
+
+                <div class="reward-item">
+                    <span class="reward-title">۱۰۰ امتیاز</span>
+                    <span class="reward-hover-number">
+                        از مقدماتی؛ باز شدن سطح متوسط
+                    </span>
+                </div>
+
+                <div class="reward-item">
+                    <span class="reward-title">۲۰۰ امتیاز</span>
+                    <span class="reward-hover-number">
+                        از متوسط؛ باز شدن سطح پیشرفته
+                    </span>
+                </div>
+
+                <div class="reward-item">
+                    <span class="reward-title">۳۰۰ امتیاز</span>
+                    <span class="reward-hover-number">
+                        از پیشرفته؛ فعال شدن جایزه نهایی
+                    </span>
+                </div>
+
+                <p class="rewards-note">
+                    امتیاز هر سطح جداگانه محاسبه می‌شود.
+                    فقط پاسخ‌های تأییدشده توسط مدیر امتیاز دارند.
+                </p>
+
+            </section>
+
+
+<!-- جدول ۱۰ کاربر برتر در حل تمرین‌ها -->
+<section class="exercise-top-solvers-card mb-4">
+
+    <div class="exercise-top-solvers-header">
+        <div class="exercise-top-solvers-icon">🏆</div>
+
+        <div>
+            <h4>برترین حل‌کنندگان</h4>
+            <p>۱۰ کاربر برتر از نظر تعداد تمرین حل‌شده</p>
+        </div>
+    </div>
+
+    <div class="exercise-top-solvers-list">
+
+        {% for solver in top_exercise_solvers %}
+
+            <div class="exercise-top-solver">
+
+                <div class="solver-rank rank-{{ forloop.counter }}">
+                    {{ forloop.counter }}
+                </div>
+
+                <div class="solver-avatar">
+
+                    {% if solver.user__profile_image %}
+                        <img
+                            src="{% get_media_prefix %}{{ solver.user__profile_image }}"
+                            alt="{{ solver.user__full_name }}"
+                        >
+                    {% else %}
+                        {{ solver.user__full_name|default:"ک"|slice:":1" }}
+                    {% endif %}
+
+                </div>
+
+                <div class="solver-info">
+                    <strong>
+                        {{ solver.user__full_name|default:"کاربر" }}
+                    </strong>
+                </div>
+
+                <div class="solver-result">
+                    <strong>{{ solver.solved_count }}</strong>
+                    <span>تمرین حل کرده</span>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="no-exercise-solvers">
+                هنوز تمرین تأییدشده‌ای ثبت نشده است.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+            <!-- آمار اختصاصی تمرین‌ها -->
+            <section class="exercise-stats-card">
+
+                <div class="exercise-stats-header">
+                    <div class="exercise-stats-icon">📊</div>
+
+                    <div>
+                        <h4>آمار تمرین‌ها</h4>
+                        <p>نمای کلی فعالیت در مسیر یادگیری</p>
+                    </div>
+                </div>
+
+                <div class="exercise-stats-grid">
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">📚</span>
+                        <div>
+                            <span>کل تمرین‌ها</span>
+                            <strong>{{ exercise_stats.total }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">🟢</span>
+                        <div>
+                            <span>مقدماتی</span>
+                            <strong>{{ exercise_stats.beginner }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">🟡</span>
+                        <div>
+                            <span>متوسط</span>
+                            <strong>{{ exercise_stats.intermediate }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">🔴</span>
+                        <div>
+                            <span>پیشرفته</span>
+                            <strong>{{ exercise_stats.advanced }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">💬</span>
+                        <div>
+                            <span>پاسخ‌های ارسالی</span>
+                            <strong>{{ submission_stats.total }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">✓</span>
+                        <div>
+                            <span>پاسخ‌های تأییدشده</span>
+                            <strong>{{ submission_stats.approved }}</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+        <!-- محتوای اصلی -->
+        <main class="col-lg-8 exercise-main">
+
+            <!-- معرفی بخش تمرین -->
+            <section class="exercise-hero">
+                <div>
+                    <span class="exercise-hero-label">
+                        یادگیری و رقابت
+                    </span>
+
+                    <h1>تمرین‌های برنامه‌نویسی</h1>
+
+                    <p>
+                        مهارت حل مسئله خود را با تمرین‌های متنوع
+                        تقویت کنید و امتیاز کسب کنید.
+                    </p>
+                </div>
+            </section>
+
+            <!-- کارت پیشرفت سطح‌ها -->
+            <section class="exercise-progress-card mb-4">
+
+                <div class="exercise-progress-header">
+                    <h5>پیشرفت و امتیازهای من</h5>
+                    <span>مسیر یادگیری برنامه‌نویسی</span>
+                </div>
+
+                {% for item in progress_levels %}
+                    <div class="exercise-progress-item">
+
+                        <div class="exercise-progress-info">
+                            <strong>{{ item.title }}</strong>
+
+                            <span>
+                                {{ item.score }} از {{ item.threshold }} امتیاز
+                            </span>
+                        </div>
+
+                        <div class="exercise-progress-track">
+                            <div
+                                class="exercise-progress-bar level-{{ item.level }}"
+                                style="width: {{ item.percentage }}%;">
+                            </div>
+                        </div>
+
+                        <div class="exercise-progress-footer">
+                            <span>{{ item.percentage }}٪ تکمیل‌شده</span>
+
+                            {% if item.remaining > 0 %}
+                                <span>
+                                    {{ item.remaining }} امتیاز تا تکمیل سطح
+                                </span>
+                            {% else %}
+                                <span>هدف این سطح تکمیل شد</span>
+                            {% endif %}
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+                {% if not request.user.is_authenticated %}
+                    <div class="exercise-progress-login">
+                        برای ثبت امتیازها و ذخیره پیشرفت خود،
+                        <a href="{% url 'accounts:login' %}">وارد حساب کاربری</a>
+                        شوید.
+                    </div>
+                {% endif %}
+
+            </section>
+
+            <!-- فیلتر سطح تمرین -->
+            <section class="exercise-filter-card">
+
+                <h5>سطح تمرین‌ها</h5>
+
+                <div class="exercise-filter-list">
+
+                    {% for category in categories %}
+                        <a href="?level={{ category.level }}"
+                           class="exercise-filter-link {% if selected_level == category.level %}active{% endif %}">
+                            {{ category.name }}
+                        </a>
+                    {% endfor %}
+
+                </div>
+            </section>
+            
+            <form method="get" class="exercise-number-search">
+
+                <input
+                    type="hidden"
+                    name="level"
+                    value="{{ selected_level }}"
+                >
+
+                <div class="exercise-search-content">
+
+                    <div class="exercise-search-icon">
+                        <i class="bi bi-search"></i>
+                    </div>
+
+                    <div class="exercise-search-input">
+                        <label for="exercise-number-input">
+                            جست‌وجو با شماره تمرین
+                        </label>
+
+                        <input
+                            type="number"
+                            id="exercise-number-input"
+                            name="exercise_number"
+                            min="1"
+                            step="1"
+                            placeholder="شماره تمرین را وارد کنید..."
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">
+                        جست‌وجوی تمرین
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+
+                </div>
+
+                <small>
+                    شماره تمرین موردنظر را در سطح انتخاب‌شده وارد کنید.
+                </small>
+
+            </form>
+
+            <!-- عنوان فهرست -->
+            <div class="exercise-section-heading">
+                <h4>فهرست تمرین‌ها</h4>
+                <span>{{ page_obj.paginator.count }} تمرین</span>
+            </div>
+
+
+
+
+            <!-- کارت تمرین‌ها -->
+            {% for exercise in exercises %}
+
+                <article class="exercise-card
+                    {% if not exercise.can_access %}exercise-card-locked{% endif %}">
+
+                    <div class="exercise-card-header">
+
+                        <span class="exercise-number">
+                            تمرین {{ exercise.exercise_number }}
+                        </span>
+
+                        <span class="exercise-level-badge level-{{ exercise.category.level }}">
+                            {{ exercise.category.name }}
+                        </span>
+
+                        <span class="exercise-points">
+                            <i class="bi bi-trophy"></i>
+                            {{ exercise.points }} امتیاز
+                        </span>
+
+                    </div>
+
+                    <h5>
+                        <a href="{% url 'exercises:exercise_detail' exercise.slug %}">
+                            {{ exercise.title }}
+                        </a>
+                    </h5>
+
+                    {% if exercise.can_access %}
+
+                        <p class="exercise-description">
+                            {{ exercise.statement|striptags|truncatechars:180 }}
+                        </p>
+
+                    {% else %}
+
+                        <div class="exercise-locked-message">
+                            <i class="bi bi-lock-fill"></i>
+                            <span>
+                                این تمرین قفل است. برای دسترسی باید امتیاز لازم
+                                از سطح قبلی را کسب کنید.
+                            </span>
+                        </div>
+
+                    {% endif %}
+
+                    <div class="exercise-card-footer">
+
+                        <div class="exercise-card-meta">
+
+                            <span>
+                                <i class="bi bi-calendar3"></i>
+                                {{ exercise.created_at|jformat:"%Y/%m/%d" }}
+                            </span>
+
+                            <span>
+                                <i class="bi bi-chat-dots"></i>
+                                {{ exercise.submissions.count }} پاسخ
+                            </span>
+
+                        </div>
+
+                        <a href="{% url 'exercises:exercise_detail' exercise.slug %}"
+                           class="btn-exercise-view">
+
+                            {% if exercise.can_access %}
+                                <i class="bi bi-arrow-left-circle"></i>
+                                مشاهده تمرین
+                            {% else %}
+                                <i class="bi bi-lock-fill"></i>
+                                مشاهده وضعیت قفل
+                            {% endif %}
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="exercise-empty-state">
+                    <i class="bi bi-journal-x"></i>
+                    <h5>تمرینی پیدا نشد</h5>
+                    <p>
+                        در این سطح هنوز تمرینی منتشر نشده است.
+                    </p>
+                </div>
+
+            {% endfor %}
+
+            <!-- صفحه‌بندی -->
+            {% if page_obj.has_other_pages %}
+
+                <nav class="exercise-pagination">
+
+                    {% if page_obj.has_previous %}
+                        <a href="?level={{ selected_level }}&page={{ page_obj.previous_page_number }}">
+                            قبلی
+                        </a>
+                    {% endif %}
+
+                    <span>
+                        صفحه {{ page_obj.number }}
+                        از {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+                        <a href="?level={{ selected_level }}&page={{ page_obj.next_page_number }}">
+                            بعدی
+                        </a>
+                    {% endif %}
+
+                </nav>
+
+            {% endif %}
+
+        </main>
+
+    </div>
+
+</div>
+
+{% endblock %}

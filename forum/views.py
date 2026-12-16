@@ -1,75 +1,103 @@
+
 import uuid
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import IntegrityError, transaction
-from django.http import Http404
-from django.shortcuts import render, redirect, get_object_or_404
-from django.utils.text import slugify
-from django.views.decorators.http import require_POST
-from django.http import JsonResponse
-from .forms import TopicForm, PostForm, VoteForm, TopicSearchForm
-from .models import Topic, Post, Vote, Notification
-
 from django.db.models import (
-    Count, Sum, Value, IntegerField,
-    OuterRef, Subquery, Q, F,
+    Count,
+    Sum,
+    Value,
+    IntegerField,
+    OuterRef,
+    Subquery,
+    Q,
+    F,
     ExpressionWrapper,
 )
 from django.db.models.functions import Coalesce
-from django.contrib.auth import get_user_model
-from accounts.models import User
+from django.http import Http404, JsonResponse
+from django.shortcuts import render, redirect, get_object_or_404
 from django.template.loader import render_to_string
+from django.views.decorators.http import require_POST
+
+from .forms import TopicForm, PostForm, VoteForm, TopicSearchForm
+from .models import Topic, Post, Vote, Notification
+
+from django.contrib.auth import get_user_model
+from exercises.models import ExerciseSubmission
 
 User = get_user_model()
 
 
 
-def topic_list(request):
-    """نمایش فهرست موضوعات، ۱۰ کاربر برتر و آمار انجمن"""
+# =====================================================
+# ابزارهای مشترک انجمن
+# =====================================================
 
-    # فهرست موضوعات همراه با تعداد پاسخ‌های تأییدشده
-    topics = Topic.objects.filter(
-        is_approved=True
-    ).select_related(
-        "category", "author"
-    ).annotate(
-        reply_count=Count(
-            "posts",
-            filter=Q(posts__is_approved=True)
-        )
-    ).order_by("-created_at")
+def is_admin(user):
+    """تشخیص مدیر و سوپرادمین"""
+    return user.is_authenticated and (
+        user.is_staff or user.is_superuser
+    )
 
-    paginator = Paginator(topics, 10)
-    page_obj = paginator.get_page(request.GET.get("page"))
 
-    # امتیاز طرح سؤال
+
+def get_forum_sidebar_data():
+    """
+    محاسبه جدول ۱۰ عضو برتر و آمار انجمن.
+
+    امتیاز تمرین‌های تأییدشده نیز به امتیاز کلی اضافه می‌شود.
+    مدیران در رقابت امتیازی شرکت نمی‌کنند.
+    رأی مدیران به محتوای اعضای عادی همچنان محاسبه می‌شود.
+    """
+
+
+    # -------------------------------------------------
+    # امتیاز سؤال‌های تأییدشده اعضای عادی
+    # -------------------------------------------------
+
     topic_points = Topic.objects.filter(
         author=OuterRef("pk"),
         is_approved=True,
-    ).order_by().values("author").annotate(
+    ).order_by().values(
+        "author"
+    ).annotate(
         total=Count("id")
     ).values("total")
 
-    # امتیاز پاسخ دادن
+    # -------------------------------------------------
+    # امتیاز پاسخ‌های تأییدشده اعضای عادی
+    # -------------------------------------------------
+
     post_points = Post.objects.filter(
         author=OuterRef("pk"),
         is_approved=True,
-    ).order_by().values("author").annotate(
+    ).order_by().values(
+        "author"
+    ).annotate(
         total=Count("id")
     ).values("total")
 
-    # امتیاز پاسخ پذیرفته‌شده
+    # -------------------------------------------------
+    # امتیاز پاسخ‌های پذیرفته‌شده
+    # -------------------------------------------------
+
     accepted_points = Post.objects.filter(
         author=OuterRef("pk"),
         is_approved=True,
         is_accepted=True,
-    ).order_by().values("author").annotate(
+    ).order_by().values(
+        "author"
+    ).annotate(
         total=Count("id")
     ).values("total")
 
-    # امتیاز رأی‌های دریافتی برای سؤال‌ها
+    # -------------------------------------------------
+    # امتیاز رأی‌های دریافتی سؤال‌ها
+    # -------------------------------------------------
+
     topic_likes = Vote.objects.filter(
         topic__author=OuterRef("pk"),
         topic__is_approved=True,
@@ -79,7 +107,10 @@ def topic_list(request):
         total=Sum("value")
     ).values("total")
 
-    # امتیاز رأی‌های دریافتی برای پاسخ‌ها
+    # -------------------------------------------------
+    # امتیاز رأی‌های دریافتی پاسخ‌ها
+    # -------------------------------------------------
+
     post_likes = Vote.objects.filter(
         post__author=OuterRef("pk"),
         post__is_approved=True,
@@ -89,8 +120,28 @@ def topic_list(request):
         total=Sum("value")
     ).values("total")
 
-    # جدول ۱۰ کاربر برتر
-    leaderboard = User.objects.annotate(
+    # -------------------------------------------------
+    # امتیاز تمرین‌های تأییدشده
+    # استفاده از awarded_points ذخیره‌شده
+    # -------------------------------------------------
+
+    exercise_points = ExerciseSubmission.objects.filter(
+        user=OuterRef("pk"),
+        status="approved",
+    ).order_by().values(
+        "user"
+    ).annotate(
+        total=Sum("awarded_points")
+    ).values("total")
+
+    # -------------------------------------------------
+    # جدول ۱۰ عضو برتر
+    # -------------------------------------------------
+
+    leaderboard = User.objects.filter(
+        is_staff=False,
+        is_superuser=False,
+    ).annotate(
         topic_points=Coalesce(
             Subquery(topic_points),
             Value(0),
@@ -116,13 +167,19 @@ def topic_list(request):
             Value(0),
             output_field=IntegerField(),
         ),
+        exercise_points=Coalesce(
+            Subquery(exercise_points),
+            Value(0),
+            output_field=IntegerField(),
+        ),
     ).annotate(
         total_points=ExpressionWrapper(
             F("topic_points")
             + F("post_points") * 2
             + F("accepted_points") * 3
             + F("topic_likes")
-            + F("post_likes"),
+            + F("post_likes")
+            + F("exercise_points"),
             output_field=IntegerField(),
         )
     ).filter(
@@ -132,24 +189,70 @@ def topic_list(request):
         "id",
     )[:10]
 
-    # آمار انجمن
+    # -------------------------------------------------
+    # آمار انجمن، بدون فعالیت مدیران
+    # -------------------------------------------------
+
     stats = {
         "total_topics": Topic.objects.filter(
-            is_approved=True
+            is_approved=True,
+            author__is_staff=False,
+            author__is_superuser=False,
         ).count(),
 
         "total_posts": Post.objects.filter(
-            is_approved=True
+            is_approved=True,
+            author__is_staff=False,
+            author__is_superuser=False,
         ).count(),
 
         "total_accepted_posts": Post.objects.filter(
             is_approved=True,
             is_accepted=True,
+            author__is_staff=False,
+            author__is_superuser=False,
         ).count(),
 
-        "total_users": User.objects.count(),
+        "total_users": User.objects.filter(
+            is_staff=False,
+            is_superuser=False,
+        ).count(),
     }
-    
+
+    return {
+        "leaderboard": leaderboard,
+        "stats": stats,
+    }
+
+
+# =====================================================
+# فهرست موضوعات انجمن
+# =====================================================
+
+def topic_list(request):
+    """نمایش فهرست موضوعات، ۱۰ عضو برتر و آمار انجمن"""
+
+    topics = Topic.objects.filter(
+        is_approved=True
+    ).select_related(
+        "category",
+        "author",
+    ).annotate(
+        reply_count=Count(
+            "posts",
+            filter=Q(posts__is_approved=True)
+        )
+    ).order_by(
+        "-created_at"
+    )
+
+    paginator = Paginator(topics, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    sidebar_data = get_forum_sidebar_data()
+    leaderboard = sidebar_data["leaderboard"]
+    stats = sidebar_data["stats"]
+
     return render(request, "forum/topic_list.html", {
         "page_obj": page_obj,
         "search_form": TopicSearchForm(),
@@ -158,6 +261,9 @@ def topic_list(request):
     })
 
 
+# =====================================================
+# ایجاد سؤال
+# =====================================================
 
 @login_required
 def create_topic(request):
@@ -169,7 +275,6 @@ def create_topic(request):
         if form.is_valid():
             topic = form.save(commit=False)
             topic.author = request.user
-
             topic.save()
 
             messages.success(
@@ -177,7 +282,10 @@ def create_topic(request):
                 "سؤال شما ثبت شد و پس از تأیید مدیر در انجمن نمایش داده می‌شود."
             )
 
-            return redirect("forum:topic_detail", slug=topic.slug)
+            return redirect(
+                "forum:topic_detail",
+                slug=topic.slug
+            )
 
     else:
         form = TopicForm()
@@ -187,11 +295,18 @@ def create_topic(request):
     })
 
 
+# =====================================================
+# جزئیات سؤال
+# =====================================================
+
 def topic_detail(request, slug, reply_form=None):
     """نمایش جزئیات سؤال، پاسخ‌ها، رتبه‌بندی و آمار انجمن"""
 
     topic = get_object_or_404(
-        Topic.objects.select_related("category", "author"),
+        Topic.objects.select_related(
+            "category",
+            "author",
+        ),
         slug=slug,
     )
 
@@ -199,7 +314,7 @@ def topic_detail(request, slug, reply_form=None):
         if not request.user.is_authenticated:
             raise Http404
 
-        if request.user != topic.author and not request.user.is_staff:
+        if request.user != topic.author and not is_admin(request.user):
             raise Http404
 
     posts = topic.posts.filter(
@@ -213,138 +328,54 @@ def topic_detail(request, slug, reply_form=None):
     )
 
     paginator = Paginator(posts, 10)
-    posts_page = paginator.get_page(request.GET.get("posts_page"))
+    posts_page = paginator.get_page(
+        request.GET.get("posts_page")
+    )
 
-    # امتیاز طرح سؤال
-    topic_points = Topic.objects.filter(
-        author=OuterRef("pk"),
-        is_approved=True,
-    ).order_by().values("author").annotate(
-        total=Count("id")
-    ).values("total")
-
-    # امتیاز پاسخ دادن
-    post_points = Post.objects.filter(
-        author=OuterRef("pk"),
-        is_approved=True,
-    ).order_by().values("author").annotate(
-        total=Count("id")
-    ).values("total")
-
-    # امتیاز پاسخ پذیرفته‌شده
-    accepted_points = Post.objects.filter(
-        author=OuterRef("pk"),
-        is_approved=True,
-        is_accepted=True,
-    ).order_by().values("author").annotate(
-        total=Count("id")
-    ).values("total")
-
-    # امتیاز رأی‌های دریافتی برای سؤال‌ها
-    topic_likes = Vote.objects.filter(
-        topic__author=OuterRef("pk"),
-        topic__is_approved=True,
-    ).order_by().values(
-        "topic__author"
-    ).annotate(
-        total=Sum("value")
-    ).values("total")
-
-    # امتیاز رأی‌های دریافتی برای پاسخ‌ها
-    post_likes = Vote.objects.filter(
-        post__author=OuterRef("pk"),
-        post__is_approved=True,
-    ).order_by().values(
-        "post__author"
-    ).annotate(
-        total=Sum("value")
-    ).values("total")
-
-    # جدول ۱۰ عضو برتر
-    leaderboard = User.objects.annotate(
-        topic_points=Coalesce(
-            Subquery(topic_points),
-            Value(0),
-            output_field=IntegerField(),
-        ),
-        post_points=Coalesce(
-            Subquery(post_points),
-            Value(0),
-            output_field=IntegerField(),
-        ),
-        accepted_points=Coalesce(
-            Subquery(accepted_points),
-            Value(0),
-            output_field=IntegerField(),
-        ),
-        topic_likes=Coalesce(
-            Subquery(topic_likes),
-            Value(0),
-            output_field=IntegerField(),
-        ),
-        post_likes=Coalesce(
-            Subquery(post_likes),
-            Value(0),
-            output_field=IntegerField(),
-        ),
-    ).annotate(
-        total_points=ExpressionWrapper(
-            F("topic_points")
-            + F("post_points") * 2
-            + F("accepted_points") * 3
-            + F("topic_likes")
-            + F("post_likes"),
-            output_field=IntegerField(),
-        )
-    ).filter(
-        total_points__gt=0
-    ).order_by(
-        "-total_points",
-        "id",
-    )[:10]
-
-    # آمار انجمن
-    stats = {
-        "total_topics": Topic.objects.filter(
-            is_approved=True
-        ).count(),
-
-        "total_posts": Post.objects.filter(
-            is_approved=True
-        ).count(),
-
-        "total_accepted_posts": Post.objects.filter(
-            is_approved=True,
-            is_accepted=True,
-        ).count(),
-
-        "total_users": User.objects.count(),
-    }
+    sidebar_data = get_forum_sidebar_data()
+    leaderboard = sidebar_data["leaderboard"]
+    stats = sidebar_data["stats"]
 
     return render(request, "forum/topic_detail.html", {
         "topic": topic,
         "posts": posts_page,
         "posts_page": posts_page,
-        "reply_form": reply_form if reply_form is not None else PostForm(),
+        "reply_form": (
+            reply_form
+            if reply_form is not None
+            else PostForm()
+        ),
         "leaderboard": leaderboard,
         "stats": stats,
-        "reply_form_invalid": reply_form is not None and not reply_form.is_valid(),
+        "reply_form_invalid": (
+            reply_form is not None and not reply_form.is_valid()
+        ),
     })
 
 
+# =====================================================
+# ایجاد پاسخ
+# =====================================================
 
 @login_required
 def create_post(request, slug):
-    """ثبت پاسخ با پشتیبانی از AJAX و ارسال معمولی فرم."""
+    """ثبت پاسخ با پشتیبانی از AJAX و ارسال معمولی فرم"""
 
     if request.method != "POST":
-        return redirect("forum:topic_detail", slug=slug)
+        return redirect(
+            "forum:topic_detail",
+            slug=slug
+        )
 
     is_ajax = (
-        request.headers.get("X-Requested-With") == "XMLHttpRequest"
+        request.headers.get("X-Requested-With")
+        == "XMLHttpRequest"
     )
 
-    topic = get_object_or_404(Topic, slug=slug)
+    topic = get_object_or_404(
+        Topic,
+        slug=slug
+    )
 
     if not topic.is_approved:
         error_message = (
@@ -358,7 +389,10 @@ def create_post(request, slug):
             }, status=403)
 
         messages.error(request, error_message)
-        return redirect("forum:topic_detail", slug=slug)
+        return redirect(
+            "forum:topic_detail",
+            slug=slug
+        )
 
     if topic.is_closed:
         error_message = (
@@ -372,7 +406,10 @@ def create_post(request, slug):
             }, status=403)
 
         messages.error(request, error_message)
-        return redirect("forum:topic_detail", slug=slug)
+        return redirect(
+            "forum:topic_detail",
+            slug=slug
+        )
 
     form = PostForm(request.POST)
 
@@ -392,16 +429,25 @@ def create_post(request, slug):
                 ),
             }, status=400)
 
-        return topic_detail(request, slug, reply_form=form)
+        return topic_detail(
+            request,
+            slug,
+            reply_form=form
+        )
 
     post = form.save(commit=False)
     post.topic = topic
     post.author = request.user
-    post.is_approved = request.user.is_staff
+
+    # پاسخ مدیران با توجه به وضعیت مدیریتی تأیید می‌شود.
+    post.is_approved = is_admin(request.user)
+
     post.save()
 
     if post.is_approved:
-        success_message = "پاسخ شما با موفقیت در انجمن منتشر شد."
+        success_message = (
+            "پاسخ شما با موفقیت در انجمن منتشر شد."
+        )
     else:
         success_message = (
             "پاسخ شما ثبت شد و پس از تأیید مدیر در انجمن نمایش داده می‌شود."
@@ -429,54 +475,101 @@ def create_post(request, slug):
             "post_html": post_html,
         })
 
-    messages.success(request, success_message)
+    messages.success(
+        request,
+        success_message
+    )
 
-    return redirect("forum:topic_detail", slug=slug)
+    return redirect(
+        "forum:topic_detail",
+        slug=slug
+    )
 
 
+# =====================================================
+# رأی به سؤال
+# =====================================================
 
 @login_required
 @require_POST
 def vote_topic(request, topic_id):
-    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
+    """ثبت رأی مثبت یا منفی برای سؤال اعضا"""
+
+    is_ajax = (
+        request.headers.get("X-Requested-With")
+        == "XMLHttpRequest"
+    )
 
     def respond(message, success=True, status=200, score=None):
+
         if is_ajax:
-            data = {"success": success, "message": message}
+            data = {
+                "success": success,
+                "message": message,
+            }
+
             if score is not None:
                 data["score"] = score
-            return JsonResponse(data, status=status)
+
+            return JsonResponse(
+                data,
+                status=status
+            )
 
         if success:
             messages.success(request, message)
         else:
             messages.error(request, message)
 
-        return redirect("forum:topic_detail", slug=topic.slug)
+        return redirect(
+            "forum:topic_detail",
+            slug=topic.slug
+        )
 
     form = VoteForm(request.POST)
 
     if not form.is_valid():
+
         if is_ajax:
-            return JsonResponse(
-                {"success": False, "message": "نوع رأی معتبر نیست."},
-                status=400
-            )
-        messages.error(request, "نوع رأی معتبر نیست.")
+            return JsonResponse({
+                "success": False,
+                "message": "نوع رأی معتبر نیست.",
+            }, status=400)
+
+        messages.error(
+            request,
+            "نوع رأی معتبر نیست."
+        )
+
         return redirect("forum:topic_list")
 
     new_value = form.cleaned_data["value"]
 
     try:
         with transaction.atomic():
+
             topic = get_object_or_404(
-                Topic.objects.select_for_update(),
+                Topic.objects.select_for_update().select_related(
+                    "author"
+                ),
                 id=topic_id,
                 is_approved=True,
             )
 
             if topic.is_closed:
-                return respond("این سؤال بسته شده است.", False, 403)
+                return respond(
+                    "این سؤال بسته شده است.",
+                    False,
+                    403
+                )
+
+            # محتوای مدیران مشمول رأی نیست.
+            if is_admin(topic.author):
+                return respond(
+                    "امکان رأی‌دادن به سؤال‌های مدیران وجود ندارد.",
+                    False,
+                    403
+                )
 
             if topic.author_id == request.user.id:
                 return respond(
@@ -488,25 +581,17 @@ def vote_topic(request, topic_id):
             vote, created = Vote.objects.get_or_create(
                 user=request.user,
                 topic=topic,
-                defaults={"post": None, "value": new_value},
+                defaults={
+                    "post": None,
+                    "value": new_value,
+                },
             )
 
-            if created:
-                Topic.objects.filter(pk=topic.pk).update(
-                    score=F("score") + new_value
+            if not created:
+                topic.refresh_from_db(
+                    fields=["score"]
                 )
 
-                Notification.objects.create(
-                    recipient=topic.author,
-                    actor=request.user,
-                    notification_type="new_vote",
-                    topic=topic,
-                )
-
-                message = "رأی شما ثبت شد."
-
-            else:
-                topic.refresh_from_db(fields=["score"])
                 return respond(
                     "شما قبلاً به این سؤال رأی داده‌اید و امکان تغییر آن وجود ندارد.",
                     False,
@@ -514,56 +599,110 @@ def vote_topic(request, topic_id):
                     topic.score
                 )
 
-            topic.refresh_from_db(fields=["score"])
+            # رأی ادمین نیز برای عضو ثبت و محاسبه می‌شود.
+            Topic.objects.filter(
+                pk=topic.pk
+            ).update(
+                score=F("score") + new_value
+            )
 
-        return respond(message, True, 200, topic.score)
+            Notification.objects.create(
+                recipient=topic.author,
+                actor=request.user,
+                notification_type="new_vote",
+                topic=topic,
+            )
+
+            topic.refresh_from_db(
+                fields=["score"]
+            )
+
+        return respond(
+            "رأی شما ثبت شد.",
+            True,
+            200,
+            topic.score
+        )
 
     except IntegrityError:
-        return respond("ثبت رأی انجام نشد.", False, 409)
+        return respond(
+            "ثبت رأی انجام نشد.",
+            False,
+            409
+        )
 
 
+# =====================================================
+# رأی به پاسخ
+# =====================================================
 
 @login_required
 @require_POST
 def vote_post(request, post_id):
-    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
+    """ثبت رأی مثبت یا منفی برای پاسخ اعضا"""
+
+    is_ajax = (
+        request.headers.get("X-Requested-With")
+        == "XMLHttpRequest"
+    )
 
     def respond(message, success=True, status=200, score=None):
+
         if is_ajax:
-            data = {"success": success, "message": message}
+            data = {
+                "success": success,
+                "message": message,
+            }
+
             if score is not None:
                 data["score"] = score
-            return JsonResponse(data, status=status)
+
+            return JsonResponse(
+                data,
+                status=status
+            )
 
         if success:
             messages.success(request, message)
         else:
             messages.error(request, message)
 
-        return redirect("forum:topic_detail", slug=topic.slug)
+        return redirect(
+            "forum:topic_detail",
+            slug=topic.slug
+        )
 
     form = VoteForm(request.POST)
 
     if not form.is_valid():
-        if is_ajax:
-            return JsonResponse(
-                {"success": False, "message": "نوع رأی معتبر نیست."},
-                status=400
-            )
 
-        messages.error(request, "نوع رأی معتبر نیست.")
+        if is_ajax:
+            return JsonResponse({
+                "success": False,
+                "message": "نوع رأی معتبر نیست.",
+            }, status=400)
+
+        messages.error(
+            request,
+            "نوع رأی معتبر نیست."
+        )
+
         return redirect(
-            request.META.get("HTTP_REFERER", "forum:topic_list")
+            request.META.get(
+                "HTTP_REFERER",
+                "forum:topic_list"
+            )
         )
 
     new_value = form.cleaned_data["value"]
 
     try:
         with transaction.atomic():
+
             post = get_object_or_404(
                 Post.objects.select_for_update().select_related(
                     "topic",
-                    "author"
+                    "author",
                 ),
                 id=post_id,
                 is_approved=True,
@@ -579,10 +718,10 @@ def vote_post(request, post_id):
                     403
                 )
 
-            # پاسخ‌های تخصصی مدیریت مشمول رأی کاربران نیستند.
-            if post.author.is_staff:
+            # پاسخ مدیران مشمول رأی نیست.
+            if is_admin(post.author):
                 return respond(
-                    "پاسخ‌های تخصصی تیم مدیریت مشمول رأی کاربران نیستند.",
+                    "امکان رأی‌دادن به پاسخ‌های مدیران وجود ندارد.",
                     False,
                     403
                 )
@@ -599,26 +738,14 @@ def vote_post(request, post_id):
                 post=post,
                 defaults={
                     "topic": None,
-                    "value": new_value
+                    "value": new_value,
                 },
             )
 
-            if created:
-                Post.objects.filter(pk=post.pk).update(
-                    score=F("score") + new_value
+            if not created:
+                post.refresh_from_db(
+                    fields=["score"]
                 )
-
-                Notification.objects.create(
-                    recipient=post.author,
-                    actor=request.user,
-                    notification_type="new_vote",
-                    topic=topic,
-                )
-
-                message = "رأی شما ثبت شد."
-
-            else:
-                post.refresh_from_db(fields=["score"])
 
                 return respond(
                     "شما قبلاً به این پاسخ رأی داده‌اید و امکان تغییر آن وجود ندارد.",
@@ -627,10 +754,26 @@ def vote_post(request, post_id):
                     post.score
                 )
 
-            post.refresh_from_db(fields=["score"])
+            # رأی ادمین نیز برای عضو ثبت و محاسبه می‌شود.
+            Post.objects.filter(
+                pk=post.pk
+            ).update(
+                score=F("score") + new_value
+            )
+
+            Notification.objects.create(
+                recipient=post.author,
+                actor=request.user,
+                notification_type="new_vote",
+                topic=topic,
+            )
+
+            post.refresh_from_db(
+                fields=["score"]
+            )
 
         return respond(
-            message,
+            "رأی شما ثبت شد.",
             True,
             200,
             post.score
@@ -644,37 +787,56 @@ def vote_post(request, post_id):
         )
 
 
+# =====================================================
+# جست‌وجوی موضوعات
+# =====================================================
 
 def search_topics(request):
     """جست‌وجوی موضوعات تأییدشده"""
 
-    form = TopicSearchForm(request.GET or None)
+    form = TopicSearchForm(
+        request.GET or None
+    )
 
     topics = Topic.objects.filter(
         is_approved=True
     ).select_related(
-        "category", "author"
+        "category",
+        "author",
     )
 
     if form.is_valid():
+
         query = form.cleaned_data["query"]
 
         if query:
             topics = topics.filter(
-                Q(title__icontains=query) |
-                Q(content__icontains=query)
+                Q(title__icontains=query)
+                | Q(content__icontains=query)
             )
 
-    topics = topics.order_by("-created_at")
+    topics = topics.order_by(
+        "-created_at"
+    )
 
-    paginator = Paginator(topics, 15)
-    page_obj = paginator.get_page(request.GET.get("page"))
+    paginator = Paginator(
+        topics,
+        15
+    )
+
+    page_obj = paginator.get_page(
+        request.GET.get("page")
+    )
 
     return render(request, "forum/topic_list.html", {
         "page_obj": page_obj,
         "search_form": form,
     })
 
+
+# =====================================================
+# علامت‌گذاری اعلان به‌عنوان خوانده‌شده
+# =====================================================
 
 @login_required
 @require_POST
@@ -688,19 +850,29 @@ def mark_notification_read(request, notification_id):
     )
 
     notification.is_read = True
-    notification.save(update_fields=["is_read"])
+
+    notification.save(
+        update_fields=["is_read"]
+    )
 
     if notification.topic:
-        return redirect("forum:topic_detail", slug=notification.topic.slug)
+        return redirect(
+            "forum:topic_detail",
+            slug=notification.topic.slug
+        )
 
     if notification.post:
         return redirect(
             "forum:topic_detail",
-            slug=notification.post.topic.slug,
+            slug=notification.post.topic.slug
         )
 
     return redirect("forum:topic_list")
 
+
+# =====================================================
+# پذیرفتن پاسخ
+# =====================================================
 
 @login_required
 @require_POST
@@ -708,7 +880,10 @@ def accept_post(request, post_id):
     """پذیرفتن پاسخ توسط نویسنده سؤال"""
 
     post = get_object_or_404(
-        Post.objects.select_related("topic", "author"),
+        Post.objects.select_related(
+            "topic",
+            "author",
+        ),
         id=post_id,
         is_approved=True,
         topic__is_approved=True,
@@ -721,24 +896,44 @@ def accept_post(request, post_id):
             request,
             "فقط نویسنده سؤال می‌تواند پاسخ را بپذیرد."
         )
-        return redirect("forum:topic_detail", slug=topic.slug)
+
+        return redirect(
+            "forum:topic_detail",
+            slug=topic.slug
+        )
 
     if topic.is_closed or topic.is_solved:
-        messages.error(request, "این موضوع بسته یا حل‌شده است.")
-        return redirect("forum:topic_detail", slug=topic.slug)
+        messages.error(
+            request,
+            "این موضوع بسته یا حل‌شده است."
+        )
+
+        return redirect(
+            "forum:topic_detail",
+            slug=topic.slug
+        )
 
     try:
         with transaction.atomic():
+
             Post.objects.filter(
                 topic=topic,
                 is_accepted=True,
-            ).update(is_accepted=False)
+            ).update(
+                is_accepted=False
+            )
 
             post.is_accepted = True
-            post.save(update_fields=["is_accepted"])
+
+            post.save(
+                update_fields=["is_accepted"]
+            )
 
             topic.is_solved = True
-            topic.save(update_fields=["is_solved"])
+
+            topic.save(
+                update_fields=["is_solved"]
+            )
 
             if post.author_id != request.user.id:
                 Notification.objects.create(
@@ -749,9 +944,18 @@ def accept_post(request, post_id):
                     post=post,
                 )
 
-        messages.success(request, "این پاسخ پذیرفته شد.")
+        messages.success(
+            request,
+            "این پاسخ پذیرفته شد."
+        )
 
     except IntegrityError:
-        messages.error(request, "پذیرفتن پاسخ انجام نشد.")
+        messages.error(
+            request,
+            "پذیرفتن پاسخ انجام نشد."
+        )
 
-    return redirect("forum:topic_detail", slug=topic.slug)
+    return redirect(
+        "forum:topic_detail",
+        slug=topic.slug
+    )

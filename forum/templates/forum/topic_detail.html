@@ -19,7 +19,12 @@
 
         <!-- محتوای اصلی -->
         <main class="col-lg-8 topic-detail-main">
-
+                    <div class="topic-detail-banner">
+            <img
+                    src="{% static 'images/python-beyond-code-bulbs.svg' %}"
+                    alt="پایتون، فراتر از کد"
+                >
+            </div>
             <!-- سربرگ صفحه -->
             <div class="detail-page-heading mb-4">
                 <a href="{% url 'forum:topic_list' %}" class="detail-back-link">
@@ -27,6 +32,8 @@
                 </a>
                 <span class="detail-eyebrow">PYTHON COMMUNITY</span>
             </div>
+
+
 
             <!-- سؤال اصلی -->
             <article class="forum-card topic-card detail-topic-card mb-5">

@@ -1,0 +1,324 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ exercise.title }}{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'exercises/css/exercises.css' %}">
+
+<div class="container py-5 exercise-detail-page">
+
+    <div class="row g-4">
+
+        <!-- سایدبار -->
+        <aside class="col-lg-4 exercise-sidebar">
+            {% include "forum/partials/sidebar_widgets.html" %}
+        </aside>
+
+        <!-- محتوای اصلی -->
+        <main class="col-lg-8 exercise-main">
+
+            <!-- عنوان تمرین -->
+            <section class="exercise-detail-header">
+
+                <div class="exercise-card-header">
+                    
+
+                    <span class="exercise-level-badge level-{{ exercise.category.level }}">
+                        {{ exercise.category.name }}
+                    </span>
+
+                    <span class="exercise-points">
+                        <i class="bi bi-trophy"></i>
+                        {{ exercise.points }} امتیاز
+                    </span>
+
+                </div>
+
+                <h1>{{ exercise.title }}</h1>
+
+                <div class="exercise-meta">
+                    <span>
+                        <i class="bi bi-calendar3"></i>
+                        {{ exercise.created_at|date:"Y/m/d" }}
+                    </span>
+                </div>
+
+            </section>
+
+            {% if can_access_exercise %}
+
+                <!-- صورت مسئله -->
+                <section class="exercise-content-card">
+
+                    <h4>
+                        <i class="bi bi-card-text"></i>
+                        صورت مسئله
+                    </h4>
+
+                    <div class="exercise-statement">
+                        {{ exercise.statement|linebreaksbr }}
+                    </div>
+
+                </section>
+
+                <!-- مثال ورودی و خروجی -->
+                {% if exercise.sample_input or exercise.sample_output %}
+
+                    <section class="exercise-content-card">
+
+                        <h4>
+                            <i class="bi bi-terminal"></i>
+                            مثال
+                        </h4>
+
+                        <div class="row g-3">
+
+                            {% if exercise.sample_input %}
+                                <div class="col-md-6">
+
+                                    <label class="exercise-example-label">
+                                        ورودی نمونه
+                                    </label>
+
+                                    <pre class="exercise-code"><code>{{ exercise.sample_input }}</code></pre>
+
+                                </div>
+                            {% endif %}
+
+                            {% if exercise.sample_output %}
+                                <div class="col-md-6">
+
+                                    <label class="exercise-example-label">
+                                        خروجی نمونه
+                                    </label>
+
+                                    <pre class="exercise-code"><code>{{ exercise.sample_output }}</code></pre>
+
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        {% if exercise.explanation %}
+                            <div class="exercise-example-explanation">
+                                {{ exercise.explanation|linebreaksbr }}
+                            </div>
+                        {% endif %}
+
+                    </section>
+
+                {% endif %}
+
+                <!-- پیام‌های سیستم -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} exercise-message">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <!-- وضعیت پاسخ قبلی -->
+                {% if submission %}
+
+                    <section class="exercise-content-card">
+
+                        <h4>
+                            <i class="bi bi-clipboard-check"></i>
+                            وضعیت پاسخ شما
+                        </h4>
+
+                        {% if submission.status == 'pending' %}
+
+                            <div class="exercise-status status-pending">
+                                پاسخ شما در انتظار بررسی مدیر است.
+                            </div>
+
+                        {% elif submission.status == 'approved' %}
+
+                            <div class="exercise-status status-approved">
+                                پاسخ شما تأیید شده است.
+                            </div>
+
+                            <p class="exercise-awarded-points">
+                                امتیاز کسب‌شده:
+                                <strong>{{ submission.awarded_points }}</strong>
+                            </p>
+
+                        {% elif submission.status == 'rejected' %}
+
+                            <div class="exercise-status status-rejected">
+                                پاسخ شما تأیید نشده است. می‌توانید آن را اصلاح کنید.
+                            </div>
+
+                        {% endif %}
+
+                    </section>
+
+                {% endif %}
+
+                <!-- فرم ارسال پاسخ -->
+                {% if not user.is_authenticated %}
+
+                    <section class="exercise-content-card">
+
+                        <h4>ارسال پاسخ</h4>
+
+                        <p>
+                            برای ارسال پاسخ ابتدا باید وارد حساب کاربری خود شوید.
+                        </p>
+
+                        <a href="{% url 'accounts:login' %}"
+                            class="btn btn-primary">
+                            ورود به حساب کاربری
+                        </a>
+
+                    </section>
+
+                {% elif submission and submission.status == 'approved' %}
+
+                    <section class="exercise-content-card">
+
+                        <h4>پاسخ شما</h4>
+
+                        <pre class="exercise-code"><code>{{ submission.code }}</code></pre>
+
+                    </section>
+
+                {% else %}
+
+                    <section class="exercise-content-card">
+
+                        <h4>
+                            <i class="bi bi-code-slash"></i>
+                            {% if submission %}
+                                ویرایش پاسخ
+                            {% else %}
+                                ارسال راه‌حل
+                            {% endif %}
+                        </h4>
+
+                        <p class="exercise-form-description">
+                            راه‌حل خود را با دقت بنویسید.
+                            پاسخ پس از ارسال توسط مدیر بررسی می‌شود.
+                        </p>
+
+                        <form method="post"
+                                action="{% url 'exercises:submit_exercise' exercise.slug %}">
+
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="mb-3">
+
+                                <label for="{{ form.code.id_for_label }}"
+                                        class="form-label">
+                                    کد پاسخ
+                                </label>
+
+                                {{ form.code }}
+
+                                {% for error in form.code.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="{{ form.explanation.id_for_label }}"
+                                        class="form-label">
+                                    توضیحات راه‌حل (اختیاری)
+                                </label>
+
+                                {{ form.explanation }}
+
+                                {% for error in form.explanation.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ error }}
+                                    </div>
+                                {% endfor %}
+
+                            </div>
+
+                            <button type="submit"
+                                    class="btn exercise-submit-btn">
+                                {% if submission %}
+                                    ثبت ویرایش پاسخ
+                                {% else %}
+                                    ارسال پاسخ برای بررسی
+                                {% endif %}
+                            </button>
+
+                        </form>
+
+                    </section>
+
+                {% endif %}
+
+            {% else %}
+
+                <!-- تمرین قفل‌شده -->
+                <section class="exercise-content-card text-center">
+
+                    <i class="bi bi-lock-fill"
+                        style="font-size: 42px; color: #C6A052;"></i>
+
+                    <h4 class="mt-3">
+                        این سطح هنوز برای شما باز نشده است.
+                    </h4>
+
+                    <p>
+                        برای دسترسی به این تمرین، ابتدا باید امتیاز لازم
+                        را از سطح قبلی کسب کنید.
+                    </p>
+
+                    {% if exercise.category.level == 'intermediate' %}
+
+                        <p>
+                            حداقل امتیاز لازم از سطح مقدماتی:
+                            <strong>100 امتیاز</strong>
+                        </p>
+
+                    {% elif exercise.category.level == 'advanced' %}
+
+                        <p>
+                            حداقل امتیاز لازم از سطح متوسط:
+                            <strong>200 امتیاز</strong>
+                        </p>
+
+                    {% endif %}
+
+                    {% if not user.is_authenticated %}
+                        <a href="{% url 'accounts:login' %}"
+                            class="btn btn-primary mt-2">
+                            ورود به حساب کاربری
+                        </a>
+                    {% endif %}
+
+                    <a href="{% url 'exercises:exercise_list' %}"
+                        class="btn btn-outline-secondary mt-2">
+                        بازگشت به تمرین‌ها
+                    </a>
+
+                </section>
+
+            {% endif %}
+
+        </main>
+
+    </div>
+
+</div>
+
+{% endblock %}

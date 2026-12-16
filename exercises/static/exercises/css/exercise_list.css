@@ -1,0 +1,1631 @@
+
+/* =========================================
+   1. تنظیمات اصلی صفحه تمرین
+========================================= */
+
+.exercise-list-page {
+    --exercise-navy: #172B45;
+    --exercise-gold: #C6A052;
+    --exercise-light-gold: #E7BD62;
+    --exercise-bg: #F4F6F9;
+    --exercise-border: #E2E7ED;
+    --exercise-text: #263445;
+
+    color: var(--exercise-text);
+}
+
+/* =========================================
+   2. چیدمان اصلی و ستون‌ها
+========================================= */
+
+.exercise-layout {
+    direction: rtl;
+    align-items: flex-start;
+}
+
+.exercise-main {
+    min-width: 0;
+}
+
+.exercise-sidebar {
+    min-width: 0;
+}
+
+/* =========================================
+   3. بخش معرفی تمرین‌ها
+========================================= */
+
+.exercise-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 190px;
+    padding: 32px 35px;
+    margin-bottom: 25px;
+
+    color: #FFFFFF;
+    background: linear-gradient(120deg, #172B45, #294767);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(23, 43, 69, 0.10);
+}
+
+.exercise-hero::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    left: -65px;
+    top: -110px;
+    border: 35px solid rgba(198, 160, 82, 0.12);
+    border-radius: 50%;
+}
+
+.exercise-hero::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    left: 100px;
+    bottom: -85px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 50%;
+}
+
+.exercise-hero > div {
+    position: relative;
+    z-index: 1;
+}
+
+.exercise-hero-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 13px;
+
+    color: var(--exercise-light-gold);
+    background: rgba(198, 160, 82, 0.13);
+    border: 1px solid rgba(198, 160, 82, 0.25);
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.exercise-hero h1 {
+    margin: 0 0 12px;
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.exercise-hero p {
+    margin: 0;
+    color: #DCE5EF;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* =========================================
+   4. کارت فیلتر سطح تمرین
+========================================= */
+
+.exercise-filter-card {
+    padding: 20px;
+    margin-bottom: 28px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--exercise-border);
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(23, 43, 69, 0.035);
+}
+
+.exercise-filter-card h5 {
+    margin: 0 0 16px;
+    color: var(--exercise-navy);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.exercise-filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.exercise-filter-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 15px;
+
+    color: #536274;
+    background: #F5F7FA;
+    border: 1px solid #E5E9EF;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.exercise-filter-link:hover {
+    color: var(--exercise-navy);
+    background: #F8F3E8;
+    border-color: var(--exercise-gold);
+}
+
+.exercise-filter-link.active {
+    color: #FFFFFF;
+    background: var(--exercise-navy);
+    border-color: var(--exercise-navy);
+}
+
+/* =========================================
+   5. عنوان فهرست تمرین‌ها
+========================================= */
+
+.exercise-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 16px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--exercise-border);
+}
+
+.exercise-section-heading h4 {
+    position: relative;
+    margin: 0;
+    padding-right: 12px;
+
+    color: var(--exercise-navy);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.exercise-section-heading h4::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 4px;
+
+    background: var(--exercise-gold);
+    border-radius: 5px;
+}
+
+.exercise-section-heading > span {
+    color: #7A8796;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================
+   6. کارت هر تمرین
+========================================= */
+
+.exercise-card {
+    padding: 21px 23px;
+    margin-bottom: 15px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--exercise-border);
+    border-radius: 13px;
+
+    box-shadow: 0 3px 12px rgba(23, 43, 69, 0.035);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.exercise-card:hover {
+    transform: translateY(-3px);
+    border-color: #D5C49E;
+    box-shadow: 0 8px 22px rgba(23, 43, 69, 0.075);
+}
+
+/* سربرگ کارت */
+
+.exercise-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   7. نشان سطح تمرین
+========================================= */
+
+.exercise-level-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* نام کلاس‌ها بر اساس مقدار category.level */
+
+.exercise-level-badge.level-beginner {
+    color: #26734D;
+    background: #E8F5ED;
+}
+
+.exercise-level-badge.level-intermediate {
+    color: #936A17;
+    background: #FFF4D9;
+}
+
+.exercise-level-badge.level-advanced {
+    color: #A13D43;
+    background: #FCEAEC;
+}
+
+/* =========================================
+   8. امتیاز تمرین
+========================================= */
+
+.exercise-points {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #9A762D;
+    background: #FBF6E9;
+    border: 1px solid #F0E4C5;
+    border-radius: 20px;
+
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.exercise-points i {
+    font-size: 14px;
+}
+
+/* =========================================
+   9. عنوان و توضیحات تمرین
+========================================= */
+
+.exercise-card h5 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.9;
+}
+
+.exercise-card h5 a {
+    color: var(--exercise-navy);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.exercise-card h5 a:hover {
+    color: #A98235;
+}
+
+.exercise-description {
+    margin: 0;
+    color: #697789;
+    font-size: 13px;
+    line-height: 2.1;
+}
+
+/* =========================================
+   10. پایین کارت تمرین
+========================================= */
+
+.exercise-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid #EEF1F4;
+}
+
+.exercise-card-footer > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #8793A1;
+    font-size: 11px;
+}
+
+.exercise-card-footer > span i {
+    font-size: 13px;
+}
+
+.exercise-view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--exercise-navy);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: color 0.2s ease;
+}
+
+.exercise-view-link:hover {
+    color: #A98235;
+}
+
+.exercise-view-link i {
+    transition: transform 0.2s ease;
+}
+
+.exercise-view-link:hover i {
+    transform: translateX(-4px);
+}
+
+/* =========================================
+   11. وضعیت خالی فهرست تمرین‌ها
+========================================= */
+
+.exercise-empty-state {
+    padding: 45px 20px;
+    text-align: center;
+
+    background: #FFFFFF;
+    border: 1px dashed #D6DDE5;
+    border-radius: 13px;
+}
+
+.exercise-empty-state > i {
+    display: block;
+    margin-bottom: 14px;
+    color: #B5C0CC;
+    font-size: 38px;
+}
+
+.exercise-empty-state h5 {
+    margin-bottom: 9px;
+    color: var(--exercise-navy);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.exercise-empty-state p {
+    margin: 0;
+    color: #84909D;
+    font-size: 13px;
+}
+
+/* =========================================
+   12. صفحه‌بندی
+========================================= */
+
+.exercise-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 28px;
+    padding: 15px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--exercise-border);
+    border-radius: 11px;
+}
+
+.exercise-pagination span {
+    color: #687789;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.exercise-pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 65px;
+    padding: 8px 15px;
+
+    color: #FFFFFF;
+    background: var(--exercise-navy);
+    border-radius: 7px;
+
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: background 0.2s ease;
+}
+
+.exercise-pagination a:hover {
+    background: #294767;
+}
+
+/* =========================================
+   13. واکنش‌گرایی تبلت
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .exercise-layout {
+        row-gap: 25px !important;
+    }
+
+    .exercise-sidebar {
+        order: 2;
+    }
+
+    .exercise-main {
+        order: 1;
+    }
+
+}
+
+/* =========================================
+   14. واکنش‌گرایی موبایل
+========================================= */
+
+@media (max-width: 576px) {
+
+    .exercise-list-page {
+        padding-top: 22px !important;
+        padding-bottom: 25px !important;
+    }
+
+    .exercise-hero {
+        min-height: 165px;
+        padding: 25px 20px;
+        border-radius: 12px;
+    }
+
+    .exercise-hero h1 {
+        font-size: 20px;
+    }
+
+    .exercise-hero p {
+        font-size: 12px;
+    }
+
+    .exercise-filter-card {
+        padding: 16px;
+    }
+
+    .exercise-filter-list {
+        gap: 7px;
+    }
+
+    .exercise-filter-link {
+        padding: 7px 11px;
+        font-size: 11px;
+    }
+
+    .exercise-section-heading h4 {
+        font-size: 15px;
+    }
+
+    .exercise-card {
+        padding: 17px;
+        border-radius: 11px;
+    }
+
+    .exercise-card h5 {
+        font-size: 14px;
+    }
+
+    .exercise-description {
+        font-size: 12px;
+    }
+
+    .exercise-card-footer {
+        align-items: flex-start;
+    }
+
+    .exercise-pagination {
+        gap: 10px;
+    }
+
+}
+
+/* فیلتر انتخاب‌شده */
+.exercise-filter-link.active {
+    color: #FFFFFF;
+    background: var(--exercise-navy);
+    border-color: var(--exercise-navy);
+}
+
+/* مقدماتی */
+.exercise-filter-link.active[href*="beginner"] {
+    background: #26734D;
+    border-color: #26734D;
+}
+
+/* متوسط */
+.exercise-filter-link.active[href*="intermediate"] {
+    background: #936A17;
+    border-color: #936A17;
+}
+
+/* پیشرفته */
+.exercise-filter-link.active[href*="advanced"] {
+    background: #A13D43;
+    border-color: #A13D43;
+}
+
+.exercise-filter-list {
+    direction: rtl;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+
+/* =========================================
+   15. جدول ۱۰ عضو برتر انجمن
+========================================= */
+
+.leaderboard-card {
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E2E7ED;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(23, 43, 69, 0.05);
+}
+
+/* سربرگ جدول */
+
+.leaderboard-header {
+    padding: 21px 20px 17px;
+    background: linear-gradient(120deg, #172B45, #294767);
+    text-align: center;
+}
+
+.leaderboard-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #E7BD62;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.leaderboard-header h4 {
+    margin: 0 0 7px;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.leaderboard-header p {
+    margin: 0;
+    color: #D3DCE7;
+    font-size: 11px;
+}
+
+/* فهرست اعضا */
+
+.leaderboard-list {
+    padding: 10px 12px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 11px 8px;
+    border-bottom: 1px solid #EEF1F4;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.leaderboard-item:hover {
+    background: #F7F8FA;
+}
+
+/* شماره رتبه */
+
+.leaderboard-rank {
+    display: flex;
+    flex: 0 0 25px;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    color: #657487;
+    background: #F0F2F5;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* رتبه‌های اول تا سوم */
+
+.leaderboard-item:nth-child(1) .leaderboard-rank {
+    color: #76530A;
+    background: #F9E8B5;
+}
+
+.leaderboard-item:nth-child(2) .leaderboard-rank {
+    color: #526170;
+    background: #E5E9ED;
+}
+
+.leaderboard-item:nth-child(3) .leaderboard-rank {
+    color: #86512F;
+    background: #F1D9C8;
+}
+
+/* تصویر پروفایل */
+
+.leaderboard-avatar {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    color: #FFFFFF;
+    background: #294767;
+    border: 2px solid #E9EDF2;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.leaderboard-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* اطلاعات عضو */
+
+.leaderboard-member-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.leaderboard-member-info strong {
+    overflow: hidden;
+    color: #263445;
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leaderboard-member-info span {
+    color: #8994A1;
+    font-size: 10px;
+}
+
+/* امتیاز عضو */
+
+.leaderboard-score {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 58px;
+    padding: 6px 8px;
+    color: #94702B;
+    background: #FBF6E9;
+    border: 1px solid #F0E6CE;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.leaderboard-score small {
+    margin-top: 2px;
+    color: #9C8A65;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+/* وضعیت خالی */
+
+.leaderboard-empty {
+    padding: 25px 10px;
+    color: #8793A1;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* =========================================
+   16. واکنش‌گرایی جدول امتیازها
+========================================= */
+
+@media (max-width: 576px) {
+
+    .leaderboard-header {
+        padding: 18px 15px;
+    }
+
+    .leaderboard-list {
+        padding: 8px;
+    }
+
+    .leaderboard-item {
+        gap: 7px;
+        padding: 10px 5px;
+    }
+
+    .leaderboard-avatar {
+        flex-basis: 33px;
+        width: 33px;
+        height: 33px;
+    }
+
+    .leaderboard-score {
+        min-width: 53px;
+    }
+
+}
+
+
+.leaderboard-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+}
+
+.leaderboard-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.leaderboard-avatar {
+    border: 2px solid #26734D;
+    box-sizing: border-box;
+}
+
+.exercise-filter-card {
+    border: 1.5px solid #64748B;
+    border-radius: 12px;
+}
+
+.exercise-card {
+    border: 1.5px solid #64748B;
+    border-radius: 12px;
+}
+
+.exercise-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    color: #64748B;
+    font-size: 13px;
+}
+
+.exercise-card-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.exercise-card-meta i {
+    color: #C6A052;
+    font-size: 15px;
+}
+
+/* دکمه مشاهده تمرین */
+.exercise-card .btn-exercise-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border-radius: 9px;
+    background: #172B45;
+    color: #FFFFFF;
+    border: 1px solid #172B45;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.exercise-card .btn-exercise-view:hover {
+    background: #C6A052;
+    border-color: #C6A052;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(198, 160, 82, 0.25);
+}
+
+.exercise-card .btn-exercise-view i {
+    font-size: 15px;
+}
+
+/* =========================================
+   کارت پیشرفت سطح‌های تمرین
+========================================= */
+
+.exercise-progress-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E7ED;
+    border: 1.5px solid #C6A052;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(198, 160, 82, 0.10);
+}
+
+.exercise-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.exercise-progress-header h5 {
+    margin: 0;
+    color: #172B45;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.exercise-progress-header span {
+    color: #7A8491;
+    font-size: 12px;
+}
+
+.exercise-progress-item {
+    margin-bottom: 22px;
+}
+
+.exercise-progress-item:last-of-type {
+    margin-bottom: 0;
+}
+
+.exercise-progress-info,
+.exercise-progress-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.exercise-progress-info {
+    margin-bottom: 10px;
+}
+
+.exercise-progress-info strong {
+    color: #263445;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.exercise-progress-info span {
+    color: #172B45;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.exercise-progress-track {
+    width: 100%;
+    height: 9px;
+    background: #EDF0F4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.exercise-progress-bar {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.exercise-progress-bar.level-beginner {
+    background: #26734D;
+}
+
+.exercise-progress-bar.level-intermediate {
+    background: #C6A052;
+}
+
+.exercise-progress-bar.level-advanced {
+    background: #A13D43;
+}
+
+.exercise-progress-footer {
+    margin-top: 7px;
+    color: #7A8491;
+    font-size: 11px;
+}
+
+.exercise-progress-login {
+    margin-top: 22px;
+    padding: 12px 15px;
+    background: #F4F6F9;
+    border-radius: 9px;
+    color: #526174;
+    font-size: 13px;
+    text-align: center;
+}
+
+.exercise-progress-login a {
+    color: #172B45;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.exercise-progress-login a:hover {
+    color: #C6A052;
+}
+
+/* نمایش در موبایل */
+@media (max-width: 576px) {
+
+    .exercise-progress-card {
+        padding: 17px;
+    }
+
+    .exercise-progress-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .exercise-progress-info strong {
+        font-size: 13px;
+    }
+
+    .exercise-progress-info span {
+        font-size: 12px;
+    }
+
+    .exercise-progress-footer {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================
+   Modern Exercise Guide Card
+========================================= */
+
+.exercise-guide-card {
+    position: relative;
+    overflow: hidden;
+    padding: 22px 18px;
+    background: linear-gradient(145deg, #172B45 0%, #243D5B 100%);
+    border: 1px solid rgba(198, 160, 82, 0.55);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(23, 43, 69, 0.14);
+    isolation: isolate;
+}
+
+/* تزئین پس‌زمینه */
+.exercise-guide-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -100px;
+    left: -75px;
+    border: 1px solid rgba(198, 160, 82, 0.18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 20px rgba(198, 160, 82, 0.04),
+                0 0 0 40px rgba(198, 160, 82, 0.03);
+    z-index: -1;
+}
+
+.exercise-guide-card .rewards-header {
+    text-align: right;
+    margin-bottom: 22px;
+}
+
+.exercise-guide-card .rewards-header > span {
+    width: 43px;
+    height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    background: rgba(198, 160, 82, 0.16);
+    border: 1px solid rgba(198, 160, 82, 0.35);
+    font-size: 21px;
+}
+
+.exercise-guide-card .rewards-header h4 {
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.exercise-guide-card .rewards-header p {
+    color: #C4CFDA;
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* مراحل پیشرفت */
+.exercise-guide-card .reward-item {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 13px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 13px;
+    transition: all 0.25s ease;
+}
+
+.exercise-guide-card .reward-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(198, 160, 82, 0.65);
+    transform: translateX(-3px);
+}
+
+.exercise-guide-card .reward-title {
+    flex-shrink: 0;
+    color: #E7BD62 !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+/* توضیح هر مرحله؛ همیشه قابل مشاهده */
+.exercise-guide-card .reward-hover-number {
+    position: static !important;
+    opacity: 1 !important;
+    color: #FFFFFF !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-align: left;
+}
+
+.exercise-guide-card .reward-item::before {
+    display: none;
+}
+
+/* توضیح پایانی */
+.exercise-guide-card .rewards-note {
+    margin: 16px 0 0;
+    padding: 11px 12px;
+    background: rgba(198, 160, 82, 0.10);
+    border: 1px solid rgba(198, 160, 82, 0.20);
+    border-radius: 11px;
+    color: #D8E0E8;
+    font-size: 10px;
+    line-height: 2;
+    text-align: right;
+}
+
+/* موبایل */
+@media (max-width: 576px) {
+    .exercise-guide-card {
+        padding: 18px 14px;
+    }
+
+    .exercise-guide-card .reward-item {
+        padding: 12px 10px;
+    }
+
+    .exercise-guide-card .reward-title {
+        font-size: 12px !important;
+    }
+
+    .exercise-guide-card .reward-hover-number {
+        font-size: 10px !important;
+    }
+}
+
+
+
+/* =========================================
+   Modern Exercise Statistics
+========================================= */
+
+.exercise-stats-card {
+    padding: 21px 18px;
+    background: #FFFFFF;
+    border: 1px solid rgba(198, 160, 82, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 7px 22px rgba(23, 43, 69, 0.06);
+}
+
+.exercise-stats-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.exercise-stats-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #F7F1E4;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.exercise-stats-header h4 {
+    margin: 0 0 5px;
+    color: #172B45;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.exercise-stats-header p {
+    margin: 0;
+    color: #87919D;
+    font-size: 11px;
+}
+
+.exercise-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.exercise-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 13px 10px;
+    background: #F7F8FA;
+    border: 1px solid #EAEDEF;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.exercise-stat-item:hover {
+    background: #FFFCF5;
+    border-color: rgba(198, 160, 82, 0.5);
+    transform: translateY(-2px);
+}
+
+.exercise-stat-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.exercise-stat-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.exercise-stat-item span:not(.exercise-stat-icon) {
+    color: #788493;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.exercise-stat-item strong {
+    color: #172B45;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+@media (max-width: 576px) {
+    .exercise-stats-card {
+        padding: 17px 13px;
+    }
+
+    .exercise-stats-grid {
+        gap: 8px;
+    }
+
+    .exercise-stat-item {
+        padding: 11px 8px;
+        gap: 7px;
+    }
+
+    .exercise-stat-item span:not(.exercise-stat-icon) {
+        font-size: 9px;
+    }
+
+    .exercise-stat-item strong {
+        font-size: 15px;
+    }
+}
+
+
+
+/* =====================================
+   جدول ۱۰ برترین حل‌کننده تمرین‌ها
+===================================== */
+
+.exercise-top-solvers-card {
+    padding: 21px 18px;
+    background: #FFFFFF;
+    border: 1px solid rgba(198, 160, 82, 0.45);
+    border-radius: 18px;
+    box-shadow: 0 7px 22px rgba(23, 43, 69, 0.06);
+}
+
+.exercise-top-solvers-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.exercise-top-solvers-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #F7F1E4;
+    border-radius: 13px;
+    font-size: 21px;
+}
+
+.exercise-top-solvers-header h4 {
+    margin: 0 0 5px;
+    color: #172B45;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.exercise-top-solvers-header p {
+    margin: 0;
+    color: #87919D;
+    font-size: 11px;
+}
+
+/* فهرست کاربران */
+
+.exercise-top-solvers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.exercise-top-solver {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 11px 9px;
+    background: #F7F8FA;
+    border: 1px solid #EAEDEF;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+.exercise-top-solver:hover {
+    background: #FFFCF5;
+    border-color: rgba(198, 160, 82, 0.5);
+    transform: translateY(-2px);
+}
+
+/* شماره رتبه */
+
+.solver-rank {
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #E9EDF1;
+    color: #596575;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* رتبه اول تا سوم */
+
+.solver-rank.rank-1 {
+    background: #F5D778;
+    color: #765400;
+}
+
+.solver-rank.rank-2 {
+    background: #DCE1E7;
+    color: #526071;
+}
+
+.solver-rank.rank-3 {
+    background: #D9A47C;
+    color: #70401F;
+}
+
+/* تصویر پروفایل با حلقه سبز */
+
+.solver-avatar {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #EAF6EE;
+    color: #26734D;
+    border: 2px solid #35A66A;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 2px;
+}
+
+.solver-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* نام کاربر */
+
+.solver-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.solver-info strong {
+    display: block;
+    color: #172B45;
+    font-size: 12px;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* تعداد تمرین‌ها */
+
+.solver-result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 55px;
+    gap: 3px;
+}
+
+.solver-result strong {
+    color: #26734D;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.solver-result span {
+    color: #788493;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.no-exercise-solvers {
+    margin: 0;
+    padding: 15px 10px;
+    background: #F7F8FA;
+    color: #87919D;
+    border-radius: 12px;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* نمایش در موبایل */
+
+@media (max-width: 576px) {
+    .exercise-top-solvers-card {
+        padding: 17px 13px;
+    }
+
+    .exercise-top-solver {
+        gap: 7px;
+        padding: 10px 7px;
+    }
+
+    .solver-avatar {
+        width: 35px;
+        height: 35px;
+    }
+
+    .solver-info strong {
+        font-size: 11px;
+    }
+
+    .solver-result {
+        min-width: 49px;
+    }
+}
+
+.exercise-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    background: #F0F3F6;
+    color: #172B45;
+    border: 1px solid #DCE2E8;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* موقتی */
+
+.exercise-card-header .exercise-number {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #172B45 !important;
+    background: #F0F3F6 !important;
+    border: 1px solid #DCE2E8 !important;
+    padding: 6px 12px !important;
+    border-radius: 8px;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    position: relative;
+    z-index: 10;
+}
+
+
+
+/* =========================================
+   جست‌وجوی تمرین بر اساس شماره
+========================================= */
+
+.exercise-number-search {
+    background: #FFFFFF;
+    border: 1px solid #E1E5EA;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 22px;
+}
+
+.exercise-search-content {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.exercise-search-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F0F3F6;
+    color: #172B45;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.exercise-search-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.exercise-search-input label {
+    display: block;
+    color: #172B45;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.exercise-search-input input {
+    width: 100%;
+    height: 43px;
+    padding: 8px 12px;
+    border: 1px solid #DCE2E8;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    direction: rtl;
+    background: #FFFFFF;
+}
+
+.exercise-search-input input:focus {
+    border-color: #C6A052;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, 0.12);
+}
+
+.exercise-number-search button {
+    height: 43px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 9px;
+    background: #172B45;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.exercise-number-search button:hover {
+    background: #C6A052;
+    color: #172B45;
+}
+
+.exercise-number-search small {
+    display: block;
+    margin-top: 11px;
+    color: #7A8490;
+    font-size: 11px;
+}
+
+/* نمایش در موبایل */
+@media (max-width: 576px) {
+
+    .exercise-search-content {
+        flex-wrap: wrap;
+    }
+
+    .exercise-search-input {
+        flex: 1;
+    }
+
+    .exercise-number-search button {
+        width: 100%;
+    }
+}
+
+.exercise-number-search {
+    background: #FFFFFF;
+    border: 1px solid #64748B;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 22px;
+}

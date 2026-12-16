@@ -1,4 +1,4 @@
-
+from django.utils.safestring import mark_safe
 from django.contrib import admin
 from django.utils.html import format_html
 
@@ -206,7 +206,7 @@ class BookAdmin(ModelAdmin):
                 obj.cover.url,
             )
 
-        return format_html(
+        return mark_safe(
             '<span style="color:#929EAC;font-size:11px;">'
             'بدون تصویر'
             '</span>'

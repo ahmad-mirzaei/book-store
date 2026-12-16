@@ -60,6 +60,7 @@ INSTALLED_APPS = [
     'books.apps.BooksConfig',
     'orders.apps.OrdersConfig',
     'forum.apps.ForumConfig',
+    'exercises.apps.ExercisesConfig',
     'contact.apps.ContactConfig',
     'payments',
     'accounts',
@@ -296,7 +297,7 @@ UNFOLD = {
         "show_actions": True,
     },
 
-    "SCRIPTS": [
-        lambda request: static("js/admin_actions.js"),
-    ],
+    # "SCRIPTS": [
+    #     lambda request: static("js/admin_actions.js"),
+    # ],
 }

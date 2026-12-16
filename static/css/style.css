@@ -1875,16 +1875,6 @@ body:has(.home-page) main {
     padding: 55px 0 25px;
 }
 
-.forum-intro-card {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    background: #fff;
-    padding: 30px;
-    border-radius: 17px;
-    border: 1px solid rgba(0, 0, 0, 0.04);
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
-}
 
 .forum-intro-icon {
     width: 65px;
@@ -1899,29 +1889,6 @@ body:has(.home-page) main {
     font-size: 29px;
 }
 
-.forum-intro-content {
-    flex: 1;
-}
-
-.forum-intro-content > span {
-    color: #3776AB;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.forum-intro-content h2 {
-    color: #293747;
-    font-size: 20px;
-    font-weight: 800;
-    margin: 8px 0;
-}
-
-.forum-intro-content p {
-    color: #888;
-    font-size: 13px;
-    line-height: 2;
-    margin: 0;
-}
 
 .forum-intro-btn {
     display: inline-flex;
@@ -2770,12 +2737,6 @@ body:has(.profile-page) main {
 
     .home-hero {
         padding: 65px 15px;
-    }
-
-    .forum-intro-card {
-        flex-direction: column;
-        text-align: center;
-        padding: 25px 20px;
     }
 
     .forum-intro-btn {
@@ -3678,4 +3639,205 @@ body:has(.profile-page) main {
     color: #172B45;
     transform: translateY(-3px);
     box-shadow: 0 7px 16px rgba(23, 43, 69, 0.2);
+}
+
+/* =========================================
+   معرفی انجمن
+========================================= */
+
+.home-forum-section {
+    padding: 55px 0 25px;
+}
+
+.home-page .forum-intro-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid #E5E1D8;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(23, 43, 69, 0.05);
+}
+
+.home-page .forum-intro-main {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.home-page .forum-intro-image {
+    align-self: stretch;
+    width: 120px;
+    flex: 0 0 120px;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-page .forum-intro-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.home-page .forum-intro-image {
+    width: 300px;
+    flex: 0 0 500px;
+    align-self: stretch;
+}
+
+.home-page .forum-intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.home-page .forum-intro-content {
+    min-width: 0;
+    text-align: right;
+}
+
+.home-page .forum-intro-content > span {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.home-page .forum-intro-content h2 {
+    margin: 0 0 10px;
+    color: var(--navy);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.home-page .forum-intro-content p {
+    margin: 0;
+    color: #707B87;
+    font-size: 13px;
+    line-height: 2.1;
+}
+
+.home-page .forum-intro-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 12px 22px;
+    border-radius: 9px;
+    background: var(--navy);
+    color: var(--light-gold);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.home-page .forum-intro-btn:hover {
+    background: #243F5D;
+    color: var(--light-gold);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 767px) {
+    .home-page .forum-intro-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .home-page .forum-intro-main {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .home-page .forum-intro-content {
+        text-align: center;
+    }
+}
+
+/* کنترل عرض آیتم نام کاربر در هدر */
+.site-navbar .header-menu .user-nav-item {
+    flex: 0 1 145px;
+    min-width: 0;
+    max-width: 145px;
+}
+
+.site-navbar .header-menu .user-nav-item .user-profile-link {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.site-navbar .header-menu .user-nav-item .user-name {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    direction: rtl;
+    
+}
+
+.site-navbar .header-layout {
+    padding-right: 0 !important;
+    padding-left: 12px !important;
+}
+
+.site-navbar .navbar-brand {
+    margin-right: -60px !important;
+    margin-left: auto !important;
+}
+
+
+
+.site-navbar .header-menu {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2px;
+}
+
+.site-navbar .header-menu .nav-link {
+    white-space: nowrap;
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 13px;
+}
+
+/* لینک پروفایل کاربر */
+.site-navbar .user-profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* نام کاربر */
+.site-navbar .user-name {
+    display: inline-block;
+    white-space: nowrap;
+    direction: rtl;
+}
+
+/* آیکون تنظیمات */
+.site-navbar .user-profile-link span:last-child {
+    flex-shrink: 0;
+    font-size: 15px;
+}
+
+/* آیتم پروفایل */
+.site-navbar .header-menu .user-nav-item {
+    flex: 0 0 auto;
+    max-width: none;
+    min-width: 0;
 }

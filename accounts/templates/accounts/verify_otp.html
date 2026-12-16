@@ -1,58 +1,111 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block title %}تأیید شماره موبایل{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/otp_verify.css' %}">
+{% endblock %}
 
 {% block content %}
-<div class="container auth-container">
-    <h2>تأیید شماره موبایل</h2>
 
-    <p>کد تأیید برای شماره {{ phone }} ارسال شده است.</p>
+<section class="verify-page">
 
-    <p>
-        زمان باقی‌مانده:
-        <strong id="otp-timer"
-                data-expiry="{{ expires_at|date:'c'|default:'' }}"
-            در حال محاسبه...
-        </strong>
-    </p>
+    <div class="verify-card">
 
-    <form method="post">
-        {% csrf_token %}
+        <!-- آیکون و عنوان -->
+        <div class="verify-icon">
+            <i class="bi bi-phone"></i>
+        </div>
 
-        {% comment %} <label for="code">کد تأیید:</label> {% endcomment %}
+        <div class="verify-heading">
+            <span class="verify-badge">
+                <i class="bi bi-shield-check"></i>
+                تأیید هویت
+            </span>
 
-        <input
-            type="text"
-            id="code"
-            name="code"
-            maxlength="6"
-            minlength="6"
-            inputmode="numeric"
-            pattern="[0-9]{6}"
-            required
-            class="form-control mb-3"
-            placeholder="کد تأیید را وارد کنید"
-        >
+            <h1>تأیید شماره موبایل</h1>
 
-        <button type="submit" class="btn btn-primary">
-            تأیید و ورود
-        </button>
-    </form>
-</div>
+            <p>
+                کد تأیید برای شماره زیر ارسال شده است.
+            </p>
+        </div>
+
+        <!-- شماره موبایل -->
+        <div class="verify-phone">
+            <i class="bi bi-telephone"></i>
+            <span dir="ltr">{{ phone }}</span>
+        </div>
+
+        <!-- شمارش معکوس -->
+        <div class="verify-timer-box">
+            <span class="timer-label">
+                زمان باقی‌مانده اعتبار کد
+            </span>
+
+            <div class="timer-value" id="otp-timer"
+                 data-expiry="{{ expires_at|date:'c'|default:'' }}">
+                در حال محاسبه...
+            </div>
+        </div>
+
+        <!-- فرم -->
+        <form method="post" class="verify-form">
+            {% csrf_token %}
+
+            <label for="code">کد شش‌رقمی تأیید</label>
+
+            <input
+                type="text"
+                id="code"
+                name="code"
+                maxlength="6"
+                minlength="6"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                autocomplete="one-time-code"
+                required
+                class="verify-code-input"
+                placeholder="------"
+                dir="ltr"
+            >
+
+            <button type="submit" class="verify-submit">
+                <span>تأیید و ورود</span>
+                <i class="bi bi-arrow-left"></i>
+            </button>
+        </form>
+
+        <div class="verify-footer">
+            <i class="bi bi-info-circle"></i>
+            کد تأیید را در اختیار دیگران قرار ندهید.
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-    const timer = document.getElementById("otp-timer");
 
+    const timer = document.getElementById("otp-timer");
     if (!timer) return;
 
-    const expiry = new Date(timer.dataset.expiry).getTime();
+    const expiryValue = timer.dataset.expiry;
+    const expiry = new Date(expiryValue).getTime();
 
-    if (isNaN(expiry)) {
-        timer.textContent = "دوباره روی ورود یا  ثبت نام کلیک کنید";
+    if (!expiryValue || isNaN(expiry)) {
+        timer.textContent = "اعتبار کد مشخص نیست";
         return;
     }
 
     let interval;
 
     function updateTimer() {
+
         const remaining = Math.max(
             0,
             Math.floor((expiry - Date.now()) / 1000)
@@ -61,19 +114,21 @@ document.addEventListener("DOMContentLoaded", function () {
         const minutes = Math.floor(remaining / 60);
         const seconds = remaining % 60;
 
+        if (remaining <= 0) {
+            timer.textContent = "کد منقضی شده است";
+            timer.classList.add("timer-expired");
+            clearInterval(interval);
+            return;
+        }
+
         timer.textContent =
             String(minutes).padStart(2, "0") + ":" +
             String(seconds).padStart(2, "0");
-
-        if (remaining <= 0) {
-            timer.textContent = "کد منقضی شده است";
-            clearInterval(interval);
-        }
     }
 
     updateTimer();
     interval = setInterval(updateTimer, 1000);
+
 });
 </script>
-
 {% endblock %}
