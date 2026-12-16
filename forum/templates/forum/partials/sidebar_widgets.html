@@ -1,10 +1,17 @@
 
-<!-- جدول ۱۰ عضو برتر -->
+{% comment %}
+=========================================
+    ۱۰ عضو برتر انجمن
+    فقط در صفحات انجمن نمایش داده می‌شود
+=========================================
+{% endcomment %}
+
+{% if not hide_leaderboard %}
 <section class="leaderboard-card mb-4">
 
     <div class="leaderboard-header">
         <span class="leaderboard-eyebrow">TOP CONTRIBUTORS</span>
-        <h4>اعضای برتر</h4>
+        <h4>۱۰ عضو برتر انجمن</h4>
         <p>بر اساس امتیاز فعالیت در انجمن</p>
     </div>
 
@@ -18,14 +25,19 @@
 
                 <div class="leaderboard-avatar">
                     {% if member.profile_image %}
-                        <img src="{{ member.profile_image.url }}" alt="تصویر عضو">
+                        <img
+                            src="{{ member.profile_image.url }}"
+                            alt="تصویر عضو"
+                        >
                     {% else %}
                         {{ member.full_name|default:member.phone|slice:":1" }}
                     {% endif %}
                 </div>
 
                 <div class="leaderboard-member-info">
-                    <strong>{{ member.full_name|default:member.phone }}</strong>
+                    <strong>
+                        {{ member.full_name|default:member.phone }}
+                    </strong>
                     <span>عضو انجمن</span>
                 </div>
 
@@ -43,41 +55,64 @@
     </div>
 
 </section>
+{% endif %}
 
-<!-- راهنمای سیستم تمرین‌ها -->
-<section class="leaderboard-rewards exercise-guide-card">
 
-    <div class="rewards-header">
-        <span>📘</span>
+{% comment %}
+=========================================
+    راهنمای سیستم تمرین‌ها
+    فقط در صفحات تمرین نمایش داده می‌شود
+=========================================
+{% endcomment %}
+
+{% if hide_leaderboard %}
+<section class="leaderboard-rewards exercise-guide-card exercise-sidebar-card mb-4">
+
+    <div class="rewards-header exercise-sidebar-card-header">
+        <span>🎁</span>
+
         <h4>راهنمای سیستم تمرین‌ها</h4>
-        <p>با حل تمرین‌ها امتیاز بگیر و به سطح‌های بالاتر برو.</p>
+
+        <p>
+            با حل تمرین‌ها امتیاز کسب کن و به مراحل بعدی برو.
+        </p>
     </div>
 
     <div class="reward-item">
-        <span class="reward-title">۱۰۰ امتیاز از تمرین‌های مقدماتی ←</span>
+        <strong class="reward-title">۱۰۰ امتیاز</strong>
         <span class="reward-hover-number">باز شدن سطح متوسط</span>
     </div>
 
     <div class="reward-item">
-        <span class="reward-title">۲۰۰ امتیاز از تمرین‌های متوسط ←</span>
-        <span class="reward-hover-number">باز شدن پیشرفته</span>
+        <strong class="reward-title">۲۰۰ امتیاز</strong>
+        <span class="reward-hover-number">باز شدن سطح پیشرفته</span>
     </div>
 
     <div class="reward-item">
-        <span class="reward-title">۳۰۰ امتیاز از تمرین‌های پیشرفته ←</span>
-        <span class="reward-hover-number">فعال شدن جایزه نهایی</span>
+        <strong class="reward-title">۳۰۰ امتیاز</strong>
+        <span class="reward-hover-number">دریافت جایزه نهایی</span>
     </div>
 
     <p class="rewards-note">
-        امتیاز هر سطح جداگانه محاسبه می‌شود و فقط پاسخ‌های تأییدشده توسط مدیر امتیاز دارند.
+        فقط پاسخ‌های تأییدشده توسط مدیر، امتیاز دریافت می‌کنند.
     </p>
 
 </section>
+{% endif %}
 
-<!-- آمار انجمن -->
-<section class="forum-stats-card mt-4">
 
-    <div class="forum-stats-header">
+{% comment %}
+=========================================
+    آمار انجمن
+=========================================
+{% endcomment %}
+
+<section class="forum-stats-card
+    {% if hide_leaderboard %}exercise-sidebar-card{% endif %}">
+
+    <div class="forum-stats-header
+        {% if hide_leaderboard %}exercise-sidebar-card-header{% endif %}">
+
         <h4>آمار انجمن</h4>
         <p>نگاهی به فعالیت جامعه پایتون</p>
     </div>

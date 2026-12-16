@@ -2048,17 +2048,6 @@ body:has(.home-page) main {
     padding: 55px 0 25px;
 }
 
-.forum-intro-card {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    background: #fff;
-    padding: 30px;
-    border-radius: 17px;
-    border: 1px solid rgba(0,0,0,0.04);
-    box-shadow: 0 5px 25px rgba(0,0,0,0.04);
-}
-
 .forum-intro-icon {
     width: 65px;
     height: 65px;
@@ -2072,29 +2061,6 @@ body:has(.home-page) main {
     font-size: 29px;
 }
 
-.forum-intro-content {
-    flex: 1;
-}
-
-.forum-intro-content > span {
-    color: #3776AB;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.forum-intro-content h2 {
-    color: #293747;
-    font-size: 20px;
-    font-weight: 800;
-    margin: 8px 0;
-}
-
-.forum-intro-content p {
-    color: #888;
-    font-size: 13px;
-    line-height: 2;
-    margin: 0;
-}
 
 .forum-intro-btn {
     display: inline-flex;
@@ -2288,12 +2254,6 @@ body:has(.home-page) main {
 @media (max-width: 768px) {
     .home-hero {
         padding: 65px 15px;
-    }
-
-    .forum-intro-card {
-        flex-direction: column;
-        text-align: center;
-        padding: 25px 20px;
     }
 
     .forum-intro-btn {

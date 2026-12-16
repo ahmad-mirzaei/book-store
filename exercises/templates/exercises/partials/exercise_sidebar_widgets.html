@@ -1,0 +1,166 @@
+{% load static %}
+{% load i18n %}
+
+
+            <!-- راهنمای سیستم تمرین‌ها -->
+            <section class="leaderboard-rewards exercise-guide-card mb-4">
+
+                <div class="rewards-header">
+                    <span>📘</span>
+                    <h4>راهنمای سیستم تمرین‌ها</h4>
+                    <p>با حل تمرین‌ها امتیاز بگیر و به سطح‌های بالاتر برو.</p>
+                </div>
+
+                <div class="reward-item">
+                    <span class="reward-title">۱۰۰ امتیاز</span>
+                    <span class="reward-hover-number">
+                        از مقدماتی؛ باز شدن سطح متوسط
+                    </span>
+                </div>
+
+                <div class="reward-item">
+                    <span class="reward-title">۲۰۰ امتیاز</span>
+                    <span class="reward-hover-number">
+                        از متوسط؛ باز شدن سطح پیشرفته
+                    </span>
+                </div>
+
+                <div class="reward-item">
+                    <span class="reward-title">۳۰۰ امتیاز</span>
+                    <span class="reward-hover-number">
+                        از پیشرفته؛ فعال شدن جایزه نهایی
+                    </span>
+                </div>
+
+                <p class="rewards-note">
+                    امتیاز هر سطح جداگانه محاسبه می‌شود.
+                    فقط پاسخ‌های تأییدشده توسط مدیر امتیاز دارند.
+                </p>
+
+            </section>
+
+            <!-- جدول ۱۰ کاربر برتر در حل تمرین‌ها -->
+            <section class="exercise-top-solvers-card mb-4">
+
+                <div class="exercise-top-solvers-header">
+                    <div class="exercise-top-solvers-icon">🏆</div>
+
+                    <div>
+                        <h4>برترین حل‌کنندگان</h4>
+                        <p>۱۰ کاربر برتر از نظر تعداد تمرین حل‌شده</p>
+                    </div>
+                </div>
+
+                <div class="exercise-top-solvers-list">
+
+                    {% for solver in top_exercise_solvers %}
+
+                        <div class="exercise-top-solver">
+
+                            <div class="solver-rank rank-{{ forloop.counter }}">
+                                {{ forloop.counter }}
+                            </div>
+
+                            <div class="solver-avatar">
+
+                                {% if solver.user__profile_image %}
+                                    <img
+                                        src="{% get_media_prefix %}{{ solver.user__profile_image }}"
+                                        alt="{{ solver.user__full_name }}"
+                                    >
+                                {% else %}
+                                    {{ solver.user__full_name|default:"ک"|slice:":1" }}
+                                {% endif %}
+
+                            </div>
+
+                            <div class="solver-info">
+                                <strong>
+                                    {{ solver.user__full_name|default:"کاربر" }}
+                                </strong>
+                            </div>
+
+                            <div class="solver-result">
+                                <strong>{{ solver.solved_count }}</strong>
+                                <span>تمرین حل کرده</span>
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="no-exercise-solvers">
+                            هنوز تمرین تأییدشده‌ای ثبت نشده است.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            <!-- آمار اختصاصی تمرین‌ها -->
+            <section class="exercise-stats-card">
+
+                <div class="exercise-stats-header">
+                    <div class="exercise-stats-icon">📊</div>
+
+                    <div>
+                        <h4>آمار تمرین‌ها</h4>
+                        <p>نمای کلی فعالیت در مسیر یادگیری</p>
+                    </div>
+                </div>
+
+                <div class="exercise-stats-grid">
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">📚</span>
+                        <div>
+                            <span>کل تمرین‌ها</span>
+                            <strong>{{ exercise_stats.total }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">🟢</span>
+                        <div>
+                            <span>مقدماتی</span>
+                            <strong>{{ exercise_stats.beginner }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">🟡</span>
+                        <div>
+                            <span>متوسط</span>
+                            <strong>{{ exercise_stats.intermediate }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">🔴</span>
+                        <div>
+                            <span>پیشرفته</span>
+                            <strong>{{ exercise_stats.advanced }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">💬</span>
+                        <div>
+                            <span>پاسخ‌های ارسالی</span>
+                            <strong>{{ submission_stats.total }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="exercise-stat-item">
+                        <span class="exercise-stat-icon">✓</span>
+                        <div>
+                            <span>پاسخ‌های تأییدشده</span>
+                            <strong>{{ submission_stats.approved }}</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>

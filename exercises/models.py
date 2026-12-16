@@ -125,8 +125,18 @@ class Exercise(models.Model):
         ]
 
     def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.title, allow_unicode=True)
+
+        if not self.pk:
+            # ابتدا ذخیره برای ایجاد شناسه
+            super().save(*args, **kwargs)
+
+        # اسلاگ بر اساس شناسه
+        new_slug = f'exercise-{self.pk}'
+
+        if self.slug != new_slug:
+            self.slug = new_slug
+
+        # ذخیره نهایی
         super().save(*args, **kwargs)
 
     def __str__(self):

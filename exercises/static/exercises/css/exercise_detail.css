@@ -1,19 +1,60 @@
 
 /* =========================================
-   11. صفحه جزئیات تمرین
+   1. ساختار اصلی صفحه
 ========================================= */
 
 .exercise-detail-page {
     direction: rtl;
+    background: transparent;
+    color: #263445;
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
 }
 
+/* کارت‌های اصلی */
 .exercise-detail-header,
 .exercise-content-card {
-    background: #fff;
-    border: 1px solid #e4e7eb;
-    border-radius: 12px;
-    padding: 22px;
+    background: #FFFFFF;
+    border: 1px solid #172B45;
+    border-radius: 13px;
+    padding: 24px;
     margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(23, 43, 69, 0.035);
+}
+
+
+/* =========================================
+   2. هدر تمرین
+========================================= */
+
+.exercise-card-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.exercise-detail-header .exercise-number {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    background: #F1F4F7;
+    color: #172B45;
+    border: 1px solid #E2E7ED;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.exercise-detail-header .exercise-points {
+    margin-right: auto;
+    color: #9A762D;
+    background: #FBF6E9;
+    border: 1px solid #F0E4C5;
+    border-radius: 7px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
 }
 
 .exercise-detail-header h1 {
@@ -21,172 +62,462 @@
     font-size: 23px;
     font-weight: 700;
     margin: 20px 0 12px;
+    line-height: 1.8;
 }
 
 .exercise-meta {
-    color: #7b8490;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 15px;
+    color: #8491A1;
     font-size: 12px;
 }
 
 
 /* =========================================
-   12. محتوای صورت مسئله
+   3. عنوان کارت‌ها
 ========================================= */
 
 .exercise-content-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     color: #172B45;
     font-size: 17px;
     font-weight: 700;
     margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #E8ECF1;
 }
 
 .exercise-content-card h4 i {
-    color: #b28a3e;
-    margin-left: 6px;
-}
-
-.exercise-statement {
-    color: #455468;
-    font-size: 14px;
-    line-height: 2.2;
-    overflow-wrap: anywhere;
+    color: #C6A052;
+    font-size: 19px;
 }
 
 
 /* =========================================
-   13. مثال ورودی و خروجی و کد
+   4. صورت مسئله
+========================================= */
+
+.exercise-statement {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    color: #455468;
+    font-size: 14px;
+    line-height: 2.3;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: justify;
+}
+
+
+/* =========================================
+   5. مثال ورودی و خروجی
 ========================================= */
 
 .exercise-example-label {
     display: block;
-    color: #657184;
+    color: #344B66;
     font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 8px;
+    font-weight: 700;
+    margin-bottom: 9px;
 }
 
+/* باکس کد */
 .exercise-code {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
     direction: ltr;
     text-align: left;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    background: #f3f5f7;
+    white-space: pre;
+
+    overflow-x: auto;
+    overflow-y: auto;
+
+    background: #F4F6F9;
     color: #263445;
-    border: 1px solid #e1e5e9;
-    border-radius: 8px;
-    padding: 15px;
+
+    border: 1px solid #E2E7ED;
+    border-radius: 9px;
+
+    padding: 16px;
     max-height: 400px;
-    overflow: auto;
+
     font-family: Consolas, monospace;
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.9;
+    tab-size: 4;
+}
+
+/* کد داخل باکس */
+.exercise-code code {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    direction: ltr;
+    text-align: left;
+
+    font-family: inherit;
+    color: inherit;
+    background: transparent;
+    padding: 0;
+}
+
+/* ورودی و خروجی نمونه */
+.exercise-detail-page .exercise-content-card pre.sample-input-code,
+.exercise-detail-page .exercise-content-card pre.sample-output-code {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
+    writing-mode: horizontal-tb !important;
+    text-align-last: left !important;
+
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* محتوای ورودی و خروجی */
+.exercise-detail-page .exercise-content-card pre.sample-input-code code,
+.exercise-detail-page .exercise-content-card pre.sample-output-code code {
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate !important;
+    writing-mode: horizontal-tb !important;
+    text-align-last: left !important;
 }
 
 .exercise-example-explanation {
-    margin-top: 15px;
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: #FAF7EF;
+    border-right: 3px solid #C6A052;
+    border-radius: 8px;
     color: #657184;
     font-size: 13px;
-    line-height: 2;
+    line-height: 2.2;
 }
 
 
 /* =========================================
-   14. وضعیت پاسخ
+   6. وضعیت پاسخ
 ========================================= */
 
+.exercise-content-card:has(.exercise-status) {
+    border-right: 4px solid #C6A052;
+}
+
 .exercise-status {
-    padding: 12px 15px;
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 9px;
     font-size: 13px;
     line-height: 2;
+    font-weight: 500;
 }
 
+.exercise-status::before {
+    font-family: "bootstrap-icons";
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+/* در انتظار بررسی */
 .status-pending {
-    background: #fff4df;
-    color: #8c671d;
+    background: #FFF7E8;
+    border: 1px solid #F0E0BD;
+    color: #89651F;
 }
 
+.status-pending::before {
+    content: "\F293";
+}
+
+/* تأییدشده */
 .status-approved {
-    background: #e7f4ec;
+    background: #EDF7F0;
+    border: 1px solid #CFE6D6;
     color: #287348;
 }
 
-.status-rejected {
-    background: #fbe8e8;
-    color: #a33e3e;
+.status-approved::before {
+    content: "\F26A";
 }
 
+/* ردشده */
+.status-rejected {
+    background: #FCEFED;
+    border: 1px solid #EFD5D1;
+    color: #A33E3E;
+}
+
+.status-rejected::before {
+    content: "\F623";
+}
+
+/* امتیاز دریافت‌شده */
 .exercise-awarded-points {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     margin: 15px 0 0;
-    color: #657184;
-    font-size: 14px;
+    padding: 12px 14px;
+    background: #FBF6E9;
+    border: 1px solid #F0E4C5;
+    border-radius: 8px;
+    color: #716348;
+    font-size: 13px;
 }
 
 .exercise-awarded-points strong {
-    color: #9a762e;
+    color: #9A762D;
+    font-size: 16px;
 }
 
 
 /* =========================================
-   15. فرم ارسال پاسخ
+   7. فرم ارسال پاسخ
 ========================================= */
 
 .exercise-form-description {
-    color: #788493;
+    color: #7A8797;
     font-size: 13px;
-    line-height: 2;
+    line-height: 2.1;
+    margin-bottom: 20px;
 }
 
 .exercise-content-card .form-label {
-    color: #34445a;
+    display: block;
+    color: #344A63;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    margin-bottom: 9px;
 }
 
 .exercise-content-card textarea {
-    border-color: #dce1e6;
-    border-radius: 8px;
+    width: 100%;
+    min-height: 150px;
+    padding: 13px 15px;
+    border: 1px solid #DCE2E8;
+    border-radius: 9px;
+    background: #F8FAFC;
+    color: #263445;
     font-size: 13px;
-    line-height: 1.9;
+    line-height: 2;
+    resize: vertical;
+    transition: border-color .2s, box-shadow .2s;
 }
 
 .exercise-content-card textarea:focus {
-    border-color: #c6a052;
-    box-shadow: 0 0 0 3px rgba(198, 160, 82, .12);
+    border-color: #C6A052;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, 0.12);
+    outline: none;
+}
+
+.exercise-content-card textarea::placeholder {
+    color: #A0AAB6;
 }
 
 .exercise-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     background: #172B45;
-    color: #fff;
+    color: #FFFFFF;
     border: none;
-    border-radius: 8px;
-    padding: 10px 22px;
+    border-radius: 9px;
+    padding: 11px 24px;
     font-size: 13px;
+    font-weight: 600;
+    transition: background .2s, transform .2s;
 }
 
 .exercise-submit-btn:hover {
-    background: #263e5d;
-    color: #fff;
+    background: #294767;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.exercise-submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .exercise-message {
     font-size: 13px;
+    line-height: 2;
+    border-radius: 9px;
+}
+
+.exercise-content-card .text-danger {
+    font-size: 12px;
+    line-height: 1.8;
 }
 
 
 /* =========================================
-   16. نمایش موبایل جزئیات
+   8. پاسخ تأییدشده
 ========================================= */
+
+.exercise-answer-wrapper {
+    border: 1px solid #E2E7ED;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #F4F6F9;
+}
+
+.exercise-answer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 15px;
+    background: #F0F3F7;
+    border-bottom: 1px solid #E2E7ED;
+    color: #263445;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.exercise-answer-header > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.exercise-answer-header i {
+    color: #C6A052;
+}
+
+.exercise-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border: 1px solid #D1DAE4;
+    border-radius: 7px;
+    background: #FFFFFF;
+    color: #344A63;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.exercise-copy-btn:hover {
+    background: #172B45;
+    color: #FFFFFF;
+    border-color: #172B45;
+}
+
+.exercise-answer-code {
+    display: block;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    max-height: 450px;
+    background: #F4F6F9;
+    color: #263445;
+    white-space: pre;
+    overflow: auto;
+}
+
+
+/* =========================================
+   9. نمایش موبایل
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .exercise-sidebar-widgets {
+        margin-top: 10px;
+    }
+
+    .exercise-sidebar-widgets .exercise-sidebar-card {
+        padding: 16px;
+    }
+}
 
 @media (max-width: 767.98px) {
 
     .exercise-detail-header,
     .exercise-content-card {
         padding: 16px;
+        border-radius: 11px;
     }
 
     .exercise-detail-header h1 {
         font-size: 20px;
     }
 
+    .exercise-statement {
+        font-size: 13px;
+        line-height: 2.2;
+    }
+
+    .exercise-code {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .exercise-submit-btn {
+        width: 100%;
+    }
+
+    .exercise-content-card textarea {
+        min-height: 130px;
+    }
+
+    .exercise-answer-header {
+        padding: 10px;
+    }
+
+    .exercise-copy-btn {
+        font-size: 11px;
+        padding: 6px 8px;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .exercise-detail-header .exercise-card-header {
+        gap: 8px;
+    }
+
+    .exercise-detail-header .exercise-number {
+        font-size: 11px;
+        padding: 5px 9px;
+    }
+
+    .exercise-detail-header .exercise-meta {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        font-size: 11px;
+    }
+
+    .exercise-detail-header h1 {
+        font-size: 19px;
+        line-height: 1.8;
+    }
 }

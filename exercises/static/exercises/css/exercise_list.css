@@ -1629,3 +1629,30 @@
     padding: 18px;
     margin-bottom: 22px;
 }
+
+.exercise-search-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 10px 13px;
+    background: #fff1f0;
+    border: 1px solid #f1c5c2;
+    border-radius: 9px;
+    color: #b42318;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.exercise-search-error[hidden] {
+    display: none !important;
+}
+
+
+/* ------------------------------------------ */
+/* حاشیه طلایی کارت‌های کناری */
+.exercise-sidebar .exercise-guide-card,
+.exercise-sidebar .exercise-top-solvers-card,
+.exercise-sidebar .exercise-stats-card {
+    border:1px solid #C6A052 !important;
+}

@@ -13,6 +13,12 @@ from .forms import ExerciseSubmissionForm
 from .models import Exercise, ExerciseCategory, ExerciseSubmission
 from .services import get_user_exercise_progress
 from django.db.models.functions import RowNumber
+from django.http import JsonResponse
+from django.urls import reverse
+
+
+
+
 
 VALID_LEVELS = ['beginner', 'intermediate', 'advanced']
 
@@ -73,18 +79,9 @@ def exercise_list(request):
         category__is_active=True,
     ).aggregate(
         total=Count('id'),
-        beginner=Count(
-            'id',
-            filter=Q(category__level='beginner')
-        ),
-        intermediate=Count(
-            'id',
-            filter=Q(category__level='intermediate')
-        ),
-        advanced=Count(
-            'id',
-            filter=Q(category__level='advanced')
-        ),
+        beginner=Count('id', filter=Q(category__level='beginner')),
+        intermediate=Count('id', filter=Q(category__level='intermediate')),
+        advanced=Count('id', filter=Q(category__level='advanced')),
     )
 
     # آمار پاسخ‌های ارسال‌شده و تأییدشده
@@ -93,10 +90,7 @@ def exercise_list(request):
         exercise__category__is_active=True,
     ).aggregate(
         total=Count('id'),
-        approved=Count(
-            'id',
-            filter=Q(status='approved')
-        ),
+        approved=Count('id', filter=Q(status='approved')),
     )
 
     # سطح انتخاب‌شده
@@ -126,7 +120,15 @@ def exercise_list(request):
         'exercise_number', ''
     ).strip()
 
-    if exercise_number_search:
+    exercise_search_error = None
+
+    if request.method == 'GET' and exercise_number_search:
+
+        is_ajax = (
+            request.headers.get('X-Requested-With')
+            == 'XMLHttpRequest'
+        )
+
         if (
             exercise_number_search.isdigit()
             and int(exercise_number_search) > 0
@@ -136,21 +138,34 @@ def exercise_list(request):
             ).first()
 
             if found_exercise:
-                return redirect(
+
+                detail_url = reverse(
                     'exercises:exercise_detail',
-                    slug=found_exercise.slug
+                    kwargs={'slug': found_exercise.slug}
                 )
 
-            messages.warning(
-                request,
+                if is_ajax:
+                    return JsonResponse({
+                        'success': True,
+                        'url': detail_url,
+                    })
+
+                return redirect(detail_url)
+
+            exercise_search_error = (
                 'تمرینی با این شماره در سطح انتخاب‌شده پیدا نشد.'
             )
 
         else:
-            messages.warning(
-                request,
+            exercise_search_error = (
                 'لطفاً یک شماره تمرین معتبر وارد کنید.'
             )
+
+        if is_ajax:
+            return JsonResponse({
+                'success': False,
+                'error': exercise_search_error,
+            }, status=400)
 
     # وضعیت دسترسی کاربر
     accessible_levels = get_accessible_levels(request.user)
@@ -245,12 +260,12 @@ def exercise_list(request):
         'progress_data': progress_data,
         'progress_levels': progress_levels,
 
-        # آمار سیستم تمرین‌ها
         'exercise_stats': exercise_stats,
         'submission_stats': submission_stats,
-
-        # ۱۰ حل‌کننده برتر
         'top_exercise_solvers': top_exercise_solvers,
+
+        'exercise_search_error': exercise_search_error,
+        'exercise_number_search': exercise_number_search,
     }
 
     context.update(get_forum_sidebar_data())
@@ -263,6 +278,7 @@ def exercise_list(request):
 
 
 
+
 def exercise_detail(request, slug):
 
     exercise = get_object_or_404(
@@ -272,6 +288,24 @@ def exercise_detail(request, slug):
         category__is_active=True,
     )
 
+    # شماره تمرین در کل سطح خودش
+    exercise.exercise_number = (
+        Exercise.objects.filter(
+            category__level=exercise.category.level,
+            is_published=True,
+            category__is_active=True,
+        )
+        .filter(
+            Q(created_at__lt=exercise.created_at) |
+            Q(
+                created_at=exercise.created_at,
+                id__lte=exercise.id,
+            )
+        )
+        .count()
+    )
+
+    # بررسی دسترسی کاربر به سطح تمرین
     can_access_exercise = user_can_access_level(
         request.user,
         exercise.category.level
@@ -290,11 +324,65 @@ def exercise_detail(request, slug):
         if submission:
             form = ExerciseSubmissionForm(instance=submission)
 
+    # آمار کل تمرین‌ها
+    exercise_stats = Exercise.objects.filter(
+        is_published=True,
+        category__is_active=True,
+    ).aggregate(
+        total=Count('id'),
+        beginner=Count(
+            'id',
+            filter=Q(category__level='beginner')
+        ),
+        intermediate=Count(
+            'id',
+            filter=Q(category__level='intermediate')
+        ),
+        advanced=Count(
+            'id',
+            filter=Q(category__level='advanced')
+        ),
+    )
+
+    # آمار پاسخ‌های ارسالی و تأییدشده
+    submission_stats = ExerciseSubmission.objects.filter(
+        exercise__is_published=True,
+        exercise__category__is_active=True,
+    ).aggregate(
+        total=Count('id'),
+        approved=Count('id', filter=Q(status='approved')),
+    )
+
+    # ۱۰ کاربر برتر بر اساس تعداد تمرین‌های یکتای تأییدشده
+    top_exercise_solvers = (
+        ExerciseSubmission.objects.filter(
+            status='approved',
+            user_id__isnull=False,
+            exercise__is_published=True,
+            exercise__category__is_active=True,
+        )
+        .values(
+            'user_id',
+            'user__full_name',
+            'user__profile_image',
+        )
+        .annotate(
+            solved_count=Count(
+                'exercise_id',
+                distinct=True
+            )
+        )
+        .order_by('-solved_count', 'user__full_name')[:10]
+    )
+
     context = {
         'exercise': exercise,
         'submission': submission,
         'form': form,
         'can_access_exercise': can_access_exercise,
+        'exercise_stats': exercise_stats,
+        'submission_stats': submission_stats,
+        'top_exercise_solvers': top_exercise_solvers,
     }
 
     context.update(get_forum_sidebar_data())
@@ -304,6 +392,8 @@ def exercise_detail(request, slug):
         'exercises/exercise_detail.html',
         context
     )
+
+
 
 
 @login_required

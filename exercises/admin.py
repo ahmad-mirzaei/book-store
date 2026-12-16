@@ -35,8 +35,21 @@ class ExerciseCategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Exercise)
 class ExerciseAdmin(ModelAdmin):
+
     def has_add_permission(self, request):
         return True
+
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+
+        for field_name in ('sample_input', 'sample_output'):
+            if field_name in form.base_fields:
+                form.base_fields[field_name].widget.attrs.update({
+                    'dir': 'ltr',
+                    'style': 'direction: ltr; text-align: left;',
+                })
+
+        return form
 
     list_display = (
         'title',
@@ -56,16 +69,10 @@ class ExerciseAdmin(ModelAdmin):
         'statement',
     )
 
-    prepopulated_fields = {
-        'slug': ('title',),
-    }
-
     list_editable = (
         'points',
         'is_published',
     )
-    
-
 
 
 

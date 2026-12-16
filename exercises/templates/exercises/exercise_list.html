@@ -17,172 +17,7 @@
 
         <!-- سایدبار اختصاصی تمرین‌ها -->
         <aside class="col-lg-4 exercise-sidebar">
-
-            <!-- راهنمای سیستم تمرین‌ها -->
-            <section class="leaderboard-rewards exercise-guide-card mb-4">
-
-                <div class="rewards-header">
-                    <span>📘</span>
-                    <h4>راهنمای سیستم تمرین‌ها</h4>
-                    <p>با حل تمرین‌ها امتیاز بگیر و به سطح‌های بالاتر برو.</p>
-                </div>
-
-                <div class="reward-item">
-                    <span class="reward-title">۱۰۰ امتیاز</span>
-                    <span class="reward-hover-number">
-                        از مقدماتی؛ باز شدن سطح متوسط
-                    </span>
-                </div>
-
-                <div class="reward-item">
-                    <span class="reward-title">۲۰۰ امتیاز</span>
-                    <span class="reward-hover-number">
-                        از متوسط؛ باز شدن سطح پیشرفته
-                    </span>
-                </div>
-
-                <div class="reward-item">
-                    <span class="reward-title">۳۰۰ امتیاز</span>
-                    <span class="reward-hover-number">
-                        از پیشرفته؛ فعال شدن جایزه نهایی
-                    </span>
-                </div>
-
-                <p class="rewards-note">
-                    امتیاز هر سطح جداگانه محاسبه می‌شود.
-                    فقط پاسخ‌های تأییدشده توسط مدیر امتیاز دارند.
-                </p>
-
-            </section>
-
-
-<!-- جدول ۱۰ کاربر برتر در حل تمرین‌ها -->
-<section class="exercise-top-solvers-card mb-4">
-
-    <div class="exercise-top-solvers-header">
-        <div class="exercise-top-solvers-icon">🏆</div>
-
-        <div>
-            <h4>برترین حل‌کنندگان</h4>
-            <p>۱۰ کاربر برتر از نظر تعداد تمرین حل‌شده</p>
-        </div>
-    </div>
-
-    <div class="exercise-top-solvers-list">
-
-        {% for solver in top_exercise_solvers %}
-
-            <div class="exercise-top-solver">
-
-                <div class="solver-rank rank-{{ forloop.counter }}">
-                    {{ forloop.counter }}
-                </div>
-
-                <div class="solver-avatar">
-
-                    {% if solver.user__profile_image %}
-                        <img
-                            src="{% get_media_prefix %}{{ solver.user__profile_image }}"
-                            alt="{{ solver.user__full_name }}"
-                        >
-                    {% else %}
-                        {{ solver.user__full_name|default:"ک"|slice:":1" }}
-                    {% endif %}
-
-                </div>
-
-                <div class="solver-info">
-                    <strong>
-                        {{ solver.user__full_name|default:"کاربر" }}
-                    </strong>
-                </div>
-
-                <div class="solver-result">
-                    <strong>{{ solver.solved_count }}</strong>
-                    <span>تمرین حل کرده</span>
-                </div>
-
-            </div>
-
-        {% empty %}
-
-            <p class="no-exercise-solvers">
-                هنوز تمرین تأییدشده‌ای ثبت نشده است.
-            </p>
-
-        {% endfor %}
-
-    </div>
-
-</section>
-
-
-            <!-- آمار اختصاصی تمرین‌ها -->
-            <section class="exercise-stats-card">
-
-                <div class="exercise-stats-header">
-                    <div class="exercise-stats-icon">📊</div>
-
-                    <div>
-                        <h4>آمار تمرین‌ها</h4>
-                        <p>نمای کلی فعالیت در مسیر یادگیری</p>
-                    </div>
-                </div>
-
-                <div class="exercise-stats-grid">
-
-                    <div class="exercise-stat-item">
-                        <span class="exercise-stat-icon">📚</span>
-                        <div>
-                            <span>کل تمرین‌ها</span>
-                            <strong>{{ exercise_stats.total }}</strong>
-                        </div>
-                    </div>
-
-                    <div class="exercise-stat-item">
-                        <span class="exercise-stat-icon">🟢</span>
-                        <div>
-                            <span>مقدماتی</span>
-                            <strong>{{ exercise_stats.beginner }}</strong>
-                        </div>
-                    </div>
-
-                    <div class="exercise-stat-item">
-                        <span class="exercise-stat-icon">🟡</span>
-                        <div>
-                            <span>متوسط</span>
-                            <strong>{{ exercise_stats.intermediate }}</strong>
-                        </div>
-                    </div>
-
-                    <div class="exercise-stat-item">
-                        <span class="exercise-stat-icon">🔴</span>
-                        <div>
-                            <span>پیشرفته</span>
-                            <strong>{{ exercise_stats.advanced }}</strong>
-                        </div>
-                    </div>
-
-                    <div class="exercise-stat-item">
-                        <span class="exercise-stat-icon">💬</span>
-                        <div>
-                            <span>پاسخ‌های ارسالی</span>
-                            <strong>{{ submission_stats.total }}</strong>
-                        </div>
-                    </div>
-
-                    <div class="exercise-stat-item">
-                        <span class="exercise-stat-icon">✓</span>
-                        <div>
-                            <span>پاسخ‌های تأییدشده</span>
-                            <strong>{{ submission_stats.approved }}</strong>
-                        </div>
-                    </div>
-
-                </div>
-
-            </section>
-
+            {% include "exercises/partials/exercise_sidebar_widgets.html" %}
         </aside>
 
         <!-- محتوای اصلی -->
@@ -213,6 +48,7 @@
                 </div>
 
                 {% for item in progress_levels %}
+
                     <div class="exercise-progress-item">
 
                         <div class="exercise-progress-info">
@@ -243,6 +79,7 @@
                         </div>
 
                     </div>
+
                 {% endfor %}
 
                 {% if not request.user.is_authenticated %}
@@ -263,16 +100,22 @@
                 <div class="exercise-filter-list">
 
                     {% for category in categories %}
-                        <a href="?level={{ category.level }}"
-                           class="exercise-filter-link {% if selected_level == category.level %}active{% endif %}">
+                        <a
+                            href="?level={{ category.level }}"
+                            class="exercise-filter-link {% if selected_level == category.level %}active{% endif %}">
                             {{ category.name }}
                         </a>
                     {% endfor %}
 
                 </div>
+
             </section>
-            
-            <form method="get" class="exercise-number-search">
+
+            <!-- جست‌وجو با شماره تمرین -->
+            <form
+                method="get"
+                class="exercise-number-search"
+                id="exercise-number-search-form">
 
                 <input
                     type="hidden"
@@ -287,6 +130,7 @@
                     </div>
 
                     <div class="exercise-search-input">
+
                         <label for="exercise-number-input">
                             جست‌وجو با شماره تمرین
                         </label>
@@ -297,14 +141,20 @@
                             name="exercise_number"
                             min="1"
                             step="1"
+                            value="{{ exercise_number_search }}"
                             placeholder="شماره تمرین را وارد کنید..."
                             required
                         >
+
                     </div>
 
-                    <button type="submit">
+                    <button
+                        type="submit"
+                        id="exercise-search-button">
+
                         جست‌وجوی تمرین
                         <i class="bi bi-arrow-left"></i>
+
                     </button>
 
                 </div>
@@ -313,6 +163,13 @@
                     شماره تمرین موردنظر را در سطح انتخاب‌شده وارد کنید.
                 </small>
 
+                <div
+                    id="exercise-search-error"
+                    class="exercise-search-error"
+                    role="alert"
+                    hidden>
+                </div>
+
             </form>
 
             <!-- عنوان فهرست -->
@@ -320,9 +177,6 @@
                 <h4>فهرست تمرین‌ها</h4>
                 <span>{{ page_obj.paginator.count }} تمرین</span>
             </div>
-
-
-
 
             <!-- کارت تمرین‌ها -->
             {% for exercise in exercises %}
@@ -387,8 +241,9 @@
 
                         </div>
 
-                        <a href="{% url 'exercises:exercise_detail' exercise.slug %}"
-                           class="btn-exercise-view">
+                        <a
+                            href="{% url 'exercises:exercise_detail' exercise.slug %}"
+                            class="btn-exercise-view">
 
                             {% if exercise.can_access %}
                                 <i class="bi bi-arrow-left-circle"></i>
@@ -447,5 +302,89 @@
     </div>
 
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const form = document.getElementById('exercise-number-search-form');
+    const input = document.getElementById('exercise-number-input');
+    const button = document.getElementById('exercise-search-button');
+    const errorBox = document.getElementById('exercise-search-error');
+
+    if (!form || !input || !button || !errorBox) {
+        return;
+    }
+
+    let errorTimer;
+
+    // نمایش پیام خطا به مدت دو ثانیه
+    function showError(message) {
+
+        clearTimeout(errorTimer);
+
+        errorBox.textContent = message;
+        errorBox.hidden = false;
+
+        errorTimer = setTimeout(() => {
+            errorBox.hidden = true;
+            errorBox.textContent = '';
+        }, 2000);
+    }
+
+    form.addEventListener('submit', async function (event) {
+
+        event.preventDefault();
+
+        clearTimeout(errorTimer);
+
+        errorBox.hidden = true;
+        errorBox.textContent = '';
+
+        const number = input.value.trim();
+
+        if (!number || !/^[1-9]\d*$/.test(number)) {
+            showError('لطفاً یک شماره تمرین معتبر وارد کنید.');
+            return;
+        }
+
+        const params = new URLSearchParams(new FormData(form));
+
+        button.disabled = true;
+
+        try {
+
+            const response = await fetch(
+                `${window.location.pathname}?${params.toString()}`,
+                {
+                    method: 'GET',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (data.success && data.url) {
+                window.location.href = data.url;
+                return;
+            }
+
+            showError(data.error || 'تمرین موردنظر پیدا نشد.');
+
+        } catch (error) {
+
+            showError('خطا در ارتباط با سرور. دوباره تلاش کنید.');
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
+
+});
+</script>
 
 {% endblock %}
