@@ -785,3 +785,17 @@
         transform: rotate(-5deg);
     }
 }
+
+
+.about-contact-page {
+    --about-navy: #172B45;
+    --about-gold: #C6A052;
+    --about-light-gold: #E7BD62;
+    --about-bg: #fff;
+    --about-text: #263445;
+    --about-muted: #748092;
+
+    background: #fff;
+    color: var(--about-text);
+    overflow: hidden;
+}

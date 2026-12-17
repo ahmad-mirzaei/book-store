@@ -1,7 +1,6 @@
 
 /* =========================================================
    01. تنظیمات عمومی کارت‌های انجمن
-   فایل پیشنهادی آینده: forum-cards.css
 ========================================================= */
 
 .forum-card {
@@ -74,7 +73,6 @@
 
 /* =========================================================
    02. آواتار و اطلاعات نویسنده
-   فایل پیشنهادی آینده: forum-authors.css
 ========================================================= */
 
 .forum-author-info {
@@ -127,7 +125,6 @@
 
 /* =========================================================
    03. چیدمان سؤال و پاسخ
-   فایل پیشنهادی آینده: forum-detail-layout.css
 ========================================================= */
 
 .topic-layout,
@@ -144,13 +141,11 @@
     min-width: 0;
 }
 
-/* جلوگیری از محدود شدن عرض متن پاسخ */
 .detail-post-card .post-layout,
 .detail-post-card .post-main {
     min-width: 0;
 }
 
-/* چیدمان دو ستونه صفحه جزئیات */
 .topic-detail-layout {
     display: grid !important;
     grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
@@ -175,7 +170,6 @@
 
 /* =========================================================
    04. نمایش متن سؤال و پاسخ
-   فایل پیشنهادی آینده: forum-content.css
 ========================================================= */
 
 .topic-content,
@@ -203,7 +197,6 @@
 
 /* =========================================================
    05. اسکرول مستقل متن سؤال و پاسخ
-   فایل پیشنهادی آینده: forum-scroll.css
 ========================================================= */
 
 .scroll-content-wrapper {
@@ -213,7 +206,6 @@
     min-width: 0;
 }
 
-/* ارتفاع حداکثر 350 پیکسل؛ متن کوتاه اسکرول نمی‌گیرد */
 .scroll-content-wrapper .scrollable-text {
     display: block;
     width: 100%;
@@ -221,21 +213,17 @@
     max-height: 350px;
     min-height: 0;
     box-sizing: border-box;
-
     overflow-y: auto !important;
     overflow-x: hidden !important;
-
     padding: 15px 18px;
     border: 1px solid #D9E0E8;
     border-radius: 10px;
     background: #FAFBFD;
     box-shadow: inset 0 0 0 1px rgba(23, 43, 69, 0.03);
-
     scrollbar-width: auto;
     scrollbar-color: #172B45 #E5E9EF;
 }
 
-/* اسکرول Chrome و Edge */
 .scroll-content-wrapper .scrollable-text::-webkit-scrollbar {
     width: 11px;
 }
@@ -251,7 +239,6 @@
     border-radius: 10px;
 }
 
-/* راهنمای ادامه متن */
 .scroll-hint {
     display: none;
     position: absolute;
@@ -259,18 +246,15 @@
     left: 12px;
     right: 12px;
     padding: 12px 8px 9px;
-
     text-align: center;
     font-size: 11px;
     font-weight: 700;
     color: #172B45;
-
     background: linear-gradient(
         to bottom,
         rgba(250, 251, 253, 0),
         #EAF0F6 45%
     );
-
     pointer-events: none;
     border-radius: 0 0 10px 10px;
     z-index: 2;
@@ -283,7 +267,6 @@
 
 /* =========================================================
    06. سیستم رأی مثبت و منفی
-   فایل پیشنهادی آینده: forum-votes.css
 ========================================================= */
 
 .vote-panel {
@@ -332,7 +315,6 @@
     background: #eaeaea;
 }
 
-/* پنل رأی در صفحه جزئیات */
 .detail-vote-panel {
     width: auto;
     min-width: 75px;
@@ -376,7 +358,6 @@
     margin-top: 8px;
 }
 
-/* پیام وضعیت رأی‌دهی */
 .vote-message {
     display: none;
     width: 100%;
@@ -398,7 +379,6 @@
 
 /* =========================================================
    07. نمایش کد پایتون
-   فایل پیشنهادی آینده: forum-code.css
 ========================================================= */
 
 .python-code {
@@ -508,7 +488,6 @@
     color: #172B3A;
 }
 
-/* تنظیم کد در صفحه جزئیات */
 .forum-detail .python-code {
     position: relative;
     border-radius: 11px;
@@ -539,7 +518,6 @@
 
 /* =========================================================
    08. فرم پاسخ و فرم‌های عمومی انجمن
-   فایل پیشنهادی آینده: forum-forms.css
 ========================================================= */
 
 .reply-type-selector {
@@ -554,7 +532,6 @@
     text-align: right;
 }
 
-/* فرم ایجاد سؤال */
 .topic-create-page {
     min-height: 70vh;
 }
@@ -680,7 +657,6 @@
 
 /* =========================================================
    09. صفحه اصلی انجمن
-   فایل پیشنهادی آینده: forum-topic-list.css
 ========================================================= */
 
 .topic-list-page {
@@ -688,7 +664,6 @@
     color: #263445;
 }
 
-/* سربرگ انجمن */
 .topic-list-hero {
     position: relative;
     isolation: isolate;
@@ -771,7 +746,6 @@
     transform: translateY(-2px);
 }
 
-/* جستجو */
 .topic-search-card {
     background: #fff;
     border: 1px solid #e8e5de;
@@ -815,7 +789,6 @@
     color: #fff;
 }
 
-/* عنوان بخش */
 .topic-list-heading {
     display: flex;
     justify-content: space-between;
@@ -835,7 +808,6 @@
     font-size: 13px;
 }
 
-/* کارت سؤال */
 .topic-list-card {
     background: #fff;
     border: 1px solid #e8e5de;
@@ -908,7 +880,6 @@
     margin-bottom: 18px;
 }
 
-/* اطلاعات نویسنده و تاریخ */
 .topic-list-meta {
     display: flex;
     align-items: center;
@@ -963,7 +934,6 @@
     stroke-linejoin: round;
 }
 
-/* دکمه مشاهده گفتگو */
 .topic-read-more {
     display: flex;
     align-items: center;
@@ -995,7 +965,6 @@
     transform: translateX(-5px);
 }
 
-/* وضعیت خالی */
 .topic-empty-state {
     background: #fff;
     border: 1px dashed #cbd4dc;
@@ -1020,7 +989,6 @@
     margin-bottom: 20px;
 }
 
-/* صفحه‌بندی */
 .topic-pagination-wrapper {
     display: flex;
     justify-content: center;
@@ -1042,7 +1010,6 @@
 
 /* =========================================================
    10. صفحه جزئیات سؤال
-   فایل پیشنهادی آینده: forum-topic-detail.css
 ========================================================= */
 
 .forum-detail {
@@ -1050,7 +1017,6 @@
     color: #263445;
 }
 
-/* سربرگ صفحه */
 .detail-page-heading {
     display: flex;
     flex-direction: column;
@@ -1078,7 +1044,6 @@
     margin-bottom: 8px;
 }
 
-/* کارت‌های جزئیات */
 .detail-topic-card,
 .detail-post-card,
 .detail-reply-card {
@@ -1094,7 +1059,6 @@
     padding: 28px;
 }
 
-/* سربرگ سؤال */
 .detail-topic-header {
     position: relative;
     isolation: isolate;
@@ -1177,7 +1141,6 @@
     flex-shrink: 0;
 }
 
-/* بخش پاسخ‌ها */
 .detail-section-heading {
     display: flex;
     align-items: center;
@@ -1203,7 +1166,6 @@
     font-weight: 700;
 }
 
-/* کارت پاسخ */
 .detail-post-card {
     transition: box-shadow 0.2s ease;
 }
@@ -1239,7 +1201,6 @@
     color: #fff;
 }
 
-/* فوتر پاسخ */
 .detail-post-footer {
     display: flex;
     flex-wrap: wrap;
@@ -1262,7 +1223,6 @@
     opacity: 1;
 }
 
-/* پذیرفتن پاسخ */
 .accept-answer-btn {
     border: 1px solid #27864e;
     color: #27864e;
@@ -1277,7 +1237,6 @@
     color: #fff;
 }
 
-/* پاسخ خالی */
 .detail-empty-answers {
     background: #fff;
     border: 1px dashed #cbd4dc;
@@ -1302,7 +1261,6 @@
     margin: 8px 0 0;
 }
 
-/* پیام ورود و بسته بودن سؤال */
 .detail-login-notice,
 .detail-closed-notice {
     background: #fff;
@@ -1327,7 +1285,6 @@
 
 /* =========================================================
    11. فرم پاسخ در صفحه جزئیات
-   فایل پیشنهادی آینده: forum-reply-form.css
 ========================================================= */
 
 .detail-reply-card .forum-card-body {
@@ -1398,7 +1355,6 @@
 
 /* =========================================================
    12. جدول کاربران برتر و جوایز
-   فایل پیشنهادی آینده: forum-leaderboard.css
 ========================================================= */
 
 .leaderboard-card,
@@ -1410,7 +1366,6 @@
     box-shadow: 0 8px 25px rgba(23, 43, 69, 0.06);
 }
 
-/* سربرگ جدول */
 .leaderboard-header {
     padding: 22px 20px;
     background: linear-gradient(135deg, var(--navy), #294563);
@@ -1438,7 +1393,6 @@
     font-size: 12px;
 }
 
-/* فهرست کاربران */
 .leaderboard-list {
     padding: 8px 16px;
 }
@@ -1548,7 +1502,6 @@
     text-align: center;
 }
 
-/* جوایز */
 .leaderboard-rewards {
     padding: 20px;
     background: linear-gradient(180deg, #fff 0%, #FAF7EF 100%);
@@ -1658,40 +1611,41 @@
 
 /* =========================================================
    13. آمار انجمن
-   فایل پیشنهادی آینده: forum-statistics.css
 ========================================================= */
 
 .forum-stats-card {
     direction: rtl;
     text-align: right;
     background: #FFFFFF;
-    border: 1px solid rgba(23, 43, 69, 0.08);
-    border-radius: 20px;
-    padding: 24px;
-    box-shadow: 0 8px 25px rgba(23, 43, 69, 0.06);
+    border: 1px solid rgba(23, 43, 69, 0.09);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(23, 43, 69, 0.05);
 }
 
 /* سربرگ آمار */
+
 .forum-stats-header {
-    margin-bottom: 20px;
-    padding-bottom: 15px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
     border-bottom: 1px solid #EEE9DF;
 }
 
 .forum-stats-header h4 {
-    color: #172B45;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 800;
-    margin: 0 0 6px;
+    color: #172B45;
+    margin-bottom: 6px;
 }
 
 .forum-stats-header p {
-    color: #87909B;
-    font-size: 0.85rem;
-    margin: 0;
+    font-size: 0.8rem;
+    color: #7A8491;
+    margin-bottom: 0;
 }
 
-/* ردیف آمار */
+/* ردیف شاخص‌ها */
+
 .forum-stat-item {
     display: flex;
     flex-direction: row;
@@ -1699,31 +1653,40 @@
     justify-content: flex-start;
     gap: 12px;
     direction: rtl;
-    padding: 13px 12px;
-    margin-bottom: 10px;
+    padding: 11px 12px;
+    margin-bottom: 9px;
     background: #F8F7F3;
-    border-radius: 13px;
+    border: 1px solid transparent;
+    border-radius: 12px;
     cursor: default;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .forum-stat-item:last-child {
     margin-bottom: 0;
 }
 
+.forum-stat-item:hover {
+    background: #F4F1E9;
+    border-color: rgba(198, 160, 82, 0.3);
+}
+
 /* آیکون */
+
 .forum-stat-icon {
-    width: 43px;
-    height: 43px;
+    width: 39px;
+    height: 39px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    border-radius: 12px;
-    background: rgba(198, 160, 82, 0.15);
-    font-size: 1.3rem;
+    border-radius: 11px;
+    background: rgba(198, 160, 82, 0.13);
+    font-size: 1.15rem;
 }
 
 /* عنوان و عدد */
+
 .forum-stat-item div {
     display: flex;
     flex-direction: row;
@@ -1731,27 +1694,29 @@
     justify-content: space-between;
     flex: 1;
     gap: 10px;
+    min-width: 0;
 }
 
 .forum-stat-item div span {
     color: #263445;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 600;
+    line-height: 1.6;
 }
 
 .forum-stat-item strong {
     color: #172B45;
-    font-size: 1.2rem;
-    font-weight: 800;
+    font-size: 1.05rem;
+    font-weight: 750;
     margin-right: auto;
     direction: ltr;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 
 /* =========================================================
    14. صفحه‌بندی عمومی
-   فایل پیشنهادی آینده: forum-pagination.css
 ========================================================= */
 
 .pagination {
@@ -1769,7 +1734,6 @@
 
 /* =========================================================
    15. پس‌زمینه صفحات انجمن
-   فایل پیشنهادی آینده: forum-layout.css
 ========================================================= */
 
 body:has(.forum-card) main,
@@ -1780,7 +1744,6 @@ body:has(.topic-create-page) main {
 
 /* =========================================================
    16. واکنش‌گرایی تبلت و موبایل
-   فایل پیشنهادی آینده: forum-responsive.css
 ========================================================= */
 
 @media (max-width: 991.98px) {
@@ -1800,7 +1763,6 @@ body:has(.topic-create-page) main {
 
 @media (max-width: 768px) {
 
-    /* جزئیات سؤال */
     .detail-topic-header {
         padding: 23px 20px;
     }
@@ -1842,7 +1804,6 @@ body:has(.topic-create-page) main {
 
 @media (max-width: 576px) {
 
-    /* کارت‌های عمومی */
     .forum-card-header,
     .forum-card-body {
         padding: 14px;
@@ -1857,7 +1818,6 @@ body:has(.topic-create-page) main {
         gap: 8px 14px;
     }
 
-    /* چیدمان سؤال و پاسخ */
     .topic-layout,
     .post-layout {
         gap: 8px;
@@ -1868,7 +1828,6 @@ body:has(.topic-create-page) main {
         flex-basis: 38px;
     }
 
-    /* ایجاد سؤال */
     .topic-create-card {
         padding: 22px 18px;
         border-radius: 13px;
@@ -1888,7 +1847,6 @@ body:has(.topic-create-page) main {
         width: 100%;
     }
 
-    /* فهرست سؤال‌ها */
     .topic-list-page {
         padding-top: 24px !important;
     }
@@ -1922,7 +1880,6 @@ body:has(.topic-create-page) main {
         gap: 8px;
     }
 
-    /* جزئیات سؤال */
     .detail-topic-header h1 {
         font-size: 18px;
     }
@@ -1952,7 +1909,6 @@ body:has(.topic-create-page) main {
         gap: 8px;
     }
 
-    /* جدول کاربران برتر */
     .leaderboard-header {
         padding: 18px;
     }
@@ -1965,26 +1921,45 @@ body:has(.topic-create-page) main {
         padding: 16px;
     }
 
-    /* آمار انجمن */
+    /* آمار انجمن در موبایل */
+
     .forum-stats-card {
-        padding: 18px;
+        padding: 16px;
+    }
+
+    .forum-stats-header {
+        margin-bottom: 13px;
+        padding-bottom: 10px;
     }
 
     .forum-stat-item {
-        padding: 11px;
+        padding: 10px;
+        gap: 10px;
     }
 
-    /* چیدمان صفحه جزئیات */
+    .forum-stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
+    }
+
+    .forum-stat-item div span {
+        font-size: 0.82rem;
+    }
+
+    .forum-stat-item strong {
+        font-size: 1rem;
+    }
+
     .topic-detail-layout {
         grid-template-columns: minmax(0, 1fr);
     }
 }
 
 
-
-/* =========================================
-   15. جدول ۱۰ عضو برتر انجمن
-========================================= */
+/* =========================================================
+   17. جدول ۱۰ عضو برتر انجمن
+========================================================= */
 
 .leaderboard-card {
     overflow: hidden;
@@ -2165,9 +2140,10 @@ body:has(.topic-create-page) main {
     font-size: 12px;
 }
 
-/* =========================================
-   16. واکنش‌گرایی جدول امتیازها
-========================================= */
+
+/* =========================================================
+   18. واکنش‌گرایی جدول امتیازها
+========================================================= */
 
 @media (max-width: 576px) {
 
@@ -2193,23 +2169,23 @@ body:has(.topic-create-page) main {
     .leaderboard-score {
         min-width: 53px;
     }
-
 }
 
+
+/* =========================================================
+   19. تنظیم نهایی تصویر پروفایل اعضای برتر
+========================================================= */
 
 .leaderboard-avatar {
     width: 44px;
     height: 44px;
     min-width: 44px;
+    border: 2px solid #26734D;
+    box-sizing: border-box;
 }
 
 .leaderboard-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-.leaderboard-avatar {
-    border: 2px solid #26734D;
-    box-sizing: border-box;
 }

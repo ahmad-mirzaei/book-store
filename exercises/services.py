@@ -93,6 +93,7 @@ def approve_submission(submission_id, reviewer):
         )
 
     submission.status = 'approved'
+    submission.rejection_reason = ''
     submission.awarded_points = submission.exercise.points
     submission.reviewed_by = reviewer
     submission.reviewed_at = timezone.now()

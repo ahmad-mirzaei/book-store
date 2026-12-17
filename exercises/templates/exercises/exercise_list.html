@@ -187,7 +187,7 @@
                     <div class="exercise-card-header">
 
                         <span class="exercise-number">
-                            تمرین {{ exercise.exercise_number }}
+                                تمرین {{ exercise.number }}
                         </span>
 
                         <span class="exercise-level-badge level-{{ exercise.category.level }}">
@@ -225,37 +225,39 @@
 
                     {% endif %}
 
-                    <div class="exercise-card-footer">
+                <div class="exercise-card-footer">
 
-                        <div class="exercise-card-meta">
+                    <!-- دکمه سمت راست -->
+                    <a
+                        href="{% url 'exercises:exercise_detail' exercise.slug %}"
+                        class="btn-exercise-view">
 
-                            <span>
-                                <i class="bi bi-calendar3"></i>
-                                {{ exercise.created_at|jformat:"%Y/%m/%d" }}
-                            </span>
+                        {% if exercise.can_access %}
+                            <i class="bi bi-arrow-left-circle"></i>
+                            مشاهده تمرین
+                        {% else %}
+                            <i class="bi bi-lock-fill"></i>
+                            مشاهده وضعیت قفل
+                        {% endif %}
 
-                            <span>
-                                <i class="bi bi-chat-dots"></i>
-                                {{ exercise.submissions.count }} پاسخ
-                            </span>
+                    </a>
 
-                        </div>
+                    <!-- اطلاعات سمت چپ -->
+                    <div class="exercise-card-meta">
 
-                        <a
-                            href="{% url 'exercises:exercise_detail' exercise.slug %}"
-                            class="btn-exercise-view">
+                        <span>
+                            <i class="bi bi-calendar3"></i>
+                            {{ exercise.created_at|jformat:"%Y/%m/%d" }}
+                        </span>
 
-                            {% if exercise.can_access %}
-                                <i class="bi bi-arrow-left-circle"></i>
-                                مشاهده تمرین
-                            {% else %}
-                                <i class="bi bi-lock-fill"></i>
-                                مشاهده وضعیت قفل
-                            {% endif %}
-
-                        </a>
+                        <span>
+                            <i class="bi bi-chat-dots"></i>
+                            {{ exercise.submissions.count }} پاسخ
+                        </span>
 
                     </div>
+
+                </div>
 
                 </article>
 

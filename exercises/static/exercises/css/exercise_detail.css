@@ -105,7 +105,6 @@
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-
     color: #455468;
     font-size: 14px;
     line-height: 2.3;
@@ -133,23 +132,17 @@
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-
     direction: ltr;
     text-align: left;
     white-space: pre;
-
     overflow-x: auto;
     overflow-y: auto;
-
     background: #F4F6F9;
     color: #263445;
-
     border: 1px solid #E2E7ED;
     border-radius: 9px;
-
     padding: 16px;
     max-height: 400px;
-
     font-family: Consolas, monospace;
     font-size: 13px;
     line-height: 1.9;
@@ -161,10 +154,8 @@
     display: block;
     width: 100%;
     box-sizing: border-box;
-
     direction: ltr;
     text-align: left;
-
     font-family: inherit;
     color: inherit;
     background: transparent;
@@ -178,13 +169,11 @@
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
-
     direction: ltr !important;
     text-align: left !important;
     unicode-bidi: isolate !important;
     writing-mode: horizontal-tb !important;
     text-align-last: left !important;
-
     margin-left: 0;
     margin-right: 0;
 }
@@ -195,7 +184,6 @@
     display: block !important;
     width: 100%;
     box-sizing: border-box;
-
     direction: ltr !important;
     text-align: left !important;
     unicode-bidi: isolate !important;
@@ -337,6 +325,7 @@
     color: #A0AAB6;
 }
 
+/* دکمه ارسال */
 .exercise-submit-btn {
     display: inline-flex;
     align-items: center;
@@ -364,15 +353,51 @@
     transform: none;
 }
 
-.exercise-message {
-    font-size: 13px;
-    line-height: 2;
-    border-radius: 9px;
+/* ردیف دکمه و پیام */
+.detail-submit-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
+/* پیام AJAX */
+.exercise-form-message {
+    display: none;
+    margin: 0;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.8;
+    direction: rtl;
+    text-align: right;
+    max-width: 100%;
+}
+
+/* پیام موفقیت */
+.exercise-form-message.success {
+    color: #198754;
+    background: #EAF6EF;
+    border: 1px solid #CFE6D6;
+}
+
+/* پیام خطا */
+.exercise-form-message.danger {
+    color: #DC3545;
+    background: #FDF0F0;
+    border: 1px solid rgba(220, 53, 69, 0.25);
+}
+
+/* خطاهای اختصاصی فیلدها */
 .exercise-content-card .text-danger {
     font-size: 12px;
     line-height: 1.8;
+}
+
+/* خطای عمومی داخل فرم استفاده نمی‌شود؛
+   پیام آن کنار دکمه نمایش داده می‌شود. */
+#exercise-non-field-errors {
+    display: none;
 }
 
 
@@ -457,6 +482,7 @@
     .exercise-sidebar-widgets .exercise-sidebar-card {
         padding: 16px;
     }
+
 }
 
 @media (max-width: 767.98px) {
@@ -497,6 +523,15 @@
         font-size: 11px;
         padding: 6px 8px;
     }
+
+    .detail-submit-row {
+        align-items: stretch;
+    }
+
+    .exercise-form-message {
+        width: 100%;
+    }
+
 }
 
 @media (max-width: 575.98px) {
@@ -520,6 +555,5 @@
         font-size: 19px;
         line-height: 1.8;
     }
+
 }
-
-

@@ -2,6 +2,7 @@
 from django.contrib import admin
 from django.utils import timezone
 from unfold.admin import ModelAdmin
+from django import forms
 
 from .models import (
     ExerciseCategory,
@@ -51,6 +52,8 @@ class ExerciseAdmin(ModelAdmin):
 
         return form
 
+    readonly_fields = ('slug', 'number')
+    
     list_display = (
         'title',
         'category',
@@ -73,11 +76,34 @@ class ExerciseAdmin(ModelAdmin):
         'points',
         'is_published',
     )
+    
 
+
+
+class ExerciseSubmissionAdminForm(forms.ModelForm):
+
+    class Meta:
+        model = ExerciseSubmission
+        fields = '__all__'
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        status = cleaned_data.get('status')
+        reason = cleaned_data.get('rejection_reason', '')
+
+        if status == 'rejected' and not reason.strip():
+            self.add_error(
+                'rejection_reason',
+                'برای رد پاسخ باید دلیل آن را بنویسید.'
+            )
+
+        return cleaned_data
 
 
 @admin.register(ExerciseSubmission)
 class ExerciseSubmissionAdmin(admin.ModelAdmin):
+    form = ExerciseSubmissionAdminForm
 
     list_display = (
         'exercise',
@@ -117,6 +143,7 @@ class ExerciseSubmissionAdmin(admin.ModelAdmin):
         'code',
         'explanation',
         'status',
+        'rejection_reason',
         'awarded_points',
         'reviewed_by',
         'reviewed_at',
@@ -144,6 +171,7 @@ class ExerciseSubmissionAdmin(admin.ModelAdmin):
         return readonly
 
     
+    
     def save_model(self, request, obj, form, change):
 
         if not request.user.is_staff and not request.user.is_superuser:
@@ -164,8 +192,15 @@ class ExerciseSubmissionAdmin(admin.ModelAdmin):
                 obj.refresh_from_db()
                 return
 
-            obj.awarded_points = 0
-            obj.reviewed_by = None
-            obj.reviewed_at = None
+            if obj.status == 'rejected':
+                obj.awarded_points = 0
+                obj.reviewed_by = request.user
+                obj.reviewed_at = timezone.now()
+
+            else:
+                obj.awarded_points = 0
+                obj.reviewed_by = None
+                obj.reviewed_at = None
+                obj.rejection_reason = ''
 
         super().save_model(request, obj, form, change)

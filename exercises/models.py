@@ -4,6 +4,8 @@ from django.conf import settings
 from django.utils.text import slugify
 from django.core.exceptions import ValidationError
 
+from django.db import transaction
+from django.db.models import Max, Q
 
 class ExerciseCategory(models.Model):
 
@@ -56,6 +58,8 @@ class ExerciseCategory(models.Model):
         return self.name
 
 
+
+
 class Exercise(models.Model):
 
     category = models.ForeignKey(
@@ -63,6 +67,11 @@ class Exercise(models.Model):
         on_delete=models.PROTECT,
         related_name='exercises',
         verbose_name='سطح تمرین'
+    )
+
+    number = models.PositiveIntegerField(
+        editable=False,
+        verbose_name='شماره تمرین'
     )
 
     title = models.CharField(
@@ -119,28 +128,66 @@ class Exercise(models.Model):
     class Meta:
         verbose_name = 'تمرین'
         verbose_name_plural = 'تمرین‌ها'
-        ordering = ['-created_at']
+        ordering = ['-created_at', '-id']
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['category', 'number'],
+                condition=Q(number__isnull=False),
+                name='unique_exercise_number_per_category'
+            )
+        ]
+
         indexes = [
-            models.Index(fields=['is_published', '-created_at']),
+            models.Index(
+                fields=['is_published', '-created_at']
+            ),
         ]
 
     def save(self, *args, **kwargs):
 
-        if not self.pk:
-            # ابتدا ذخیره برای ایجاد شناسه
+        with transaction.atomic():
+
+            # جلوگیری از تغییر دسته‌بندی تمرین پس از ایجاد
+            if not self._state.adding:
+                old_category_id = Exercise.objects.only(
+                    'category_id'
+                ).get(pk=self.pk).category_id
+
+                if old_category_id != self.category_id:
+                    raise ValidationError(
+                        'سطح تمرین پس از ایجاد قابل تغییر نیست.'
+                    )
+
+            # اختصاص شماره خودکار به تمرین جدید
+            if self._state.adding:
+
+                # قفل دسته‌بندی برای جلوگیری از شماره تکراری
+                ExerciseCategory.objects.select_for_update().get(
+                    pk=self.category_id
+                )
+
+                last_number = Exercise.objects.filter(
+                    category_id=self.category_id
+                ).aggregate(
+                    max_number=Max('number')
+                )['max_number'] or 0
+
+                self.number = last_number + 1
+
+            # ذخیره اولیه
             super().save(*args, **kwargs)
 
-        # اسلاگ بر اساس شناسه
-        new_slug = f'exercise-{self.pk}'
+            # ساخت نامک بر اساس شناسه
+            new_slug = f'exercise-{self.pk}'
 
-        if self.slug != new_slug:
-            self.slug = new_slug
+            if self.slug != new_slug:
+                self.slug = new_slug
 
-        # ذخیره نهایی
-        super().save(*args, **kwargs)
+                Exercise.objects.filter(
+                    pk=self.pk
+                ).update(slug=new_slug)
 
-    def __str__(self):
-        return self.title
 
 
 
@@ -180,6 +227,11 @@ class ExerciseSubmission(models.Model):
         choices=STATUS_CHOICES,
         default='pending',
         verbose_name='وضعیت بررسی'
+    )
+
+    rejection_reason = models.TextField(
+        blank=True,
+        verbose_name='دلیل رد پاسخ'
     )
 
     awarded_points = models.PositiveIntegerField(
@@ -242,6 +294,7 @@ class ExerciseSubmission(models.Model):
             )
 
         if self.status == 'approved':
+
             if not self.reviewed_by_id or not self.reviewed_at:
                 raise ValidationError(
                     'برای تأیید پاسخ، بررسی‌کننده و تاریخ بررسی الزامی است.'
@@ -255,12 +308,38 @@ class ExerciseSubmission(models.Model):
                     'فقط مدیر می‌تواند پاسخ را تأیید کند.'
                 )
 
+            self.rejection_reason = ''
+
+        elif self.status == 'rejected':
+
+            if not self.rejection_reason.strip():
+                raise ValidationError(
+                    'برای رد پاسخ، وارد کردن دلیل الزامی است.'
+                )
+
+            if not self.reviewed_by_id or not self.reviewed_at:
+                raise ValidationError(
+                    'برای رد پاسخ، بررسی‌کننده و تاریخ بررسی الزامی است.'
+                )
+
+            if not (
+                self.reviewed_by.is_staff
+                or self.reviewed_by.is_superuser
+            ):
+                raise ValidationError(
+                    'فقط مدیر می‌تواند پاسخ را رد کند.'
+                )
+
+            self.awarded_points = 0
+
         else:
             self.awarded_points = 0
+            self.rejection_reason = ''
 
         super().save(*args, **kwargs)
 
     def delete(self, *args, **kwargs):
+
         if self.status == 'approved':
             raise ValidationError(
                 'حذف پاسخ تأییدشده مجاز نیست.'

@@ -438,7 +438,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const postsContainer = document.getElementById("posts-container");
     const answerCount = document.querySelector(".detail-answer-count");
 
-    let messageTimer;
+    let messageTimer = null;
+
+    function showError(message) {
+
+        clearTimeout(messageTimer);
+
+        errorMessage.textContent = message;
+        errorMessage.hidden = false;
+
+        messageTimer = setTimeout(function () {
+            errorMessage.textContent = "";
+            errorMessage.hidden = true;
+        }, 3000);
+
+    }
 
     form.addEventListener("submit", async function (event) {
 
@@ -472,10 +486,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!response.ok || !data.success) {
 
-                errorMessage.textContent =
-                    data.message || "لطفاً اطلاعات فرم را بررسی کنید.";
-
-                errorMessage.hidden = false;
+            showError(
+                data.message || "لطفاً اطلاعات فرم را بررسی کنید."
+            );
 
                 return;
             }
@@ -536,10 +549,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             console.error("Reply error:", error);
 
-            errorMessage.textContent =
-                "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کن.";
-
-            errorMessage.hidden = false;
+            showError(
+                "ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کن."
+            );
 
         } finally {
 

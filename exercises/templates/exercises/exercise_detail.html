@@ -1,7 +1,6 @@
 
 {% extends "base.html" %}
 {% load static %}
-
 {% load jformat %}
 
 {% block title %}{{ exercise.title }}{% endblock %}
@@ -31,7 +30,7 @@
                 <div class="exercise-card-header">
 
                     <span class="exercise-number">
-                        تمرین {{ exercise.exercise_number }}
+                        تمرین {{ exercise.number }}
                     </span>
 
                     <span class="exercise-level-badge level-{{ exercise.category.level }}">
@@ -116,15 +115,6 @@
 
                 {% endif %}
 
-                <!-- پیام‌های سیستم -->
-                {% if messages %}
-                    {% for message in messages %}
-                        <div class="alert alert-{{ message.tags }} exercise-message">
-                            {{ message }}
-                        </div>
-                    {% endfor %}
-                {% endif %}
-
                 <!-- وضعیت پاسخ قبلی -->
                 {% if submission %}
 
@@ -158,6 +148,19 @@
                                 پاسخ شما تأیید نشده است. می‌توانید آن را اصلاح کنید.
                             </div>
 
+                            {% if submission.rejection_reason %}
+                                <div class="alert alert-warning mt-3 mb-0">
+                                    <strong>
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                        دلیل رد پاسخ:
+                                    </strong>
+
+                                    <div class="mt-2">
+                                        {{ submission.rejection_reason|linebreaksbr }}
+                                    </div>
+                                </div>
+                            {% endif %}
+
                         {% endif %}
 
                     </section>
@@ -178,8 +181,7 @@
                             برای ارسال پاسخ ابتدا باید وارد حساب کاربری خود شوید.
                         </p>
 
-                        <a href="{% url 'accounts:login' %}"
-                           class="btn btn-primary">
+                        <a href="{% url 'accounts:login' %}" class="btn btn-primary">
                             ورود به حساب کاربری
                         </a>
 
@@ -237,59 +239,85 @@
                         </p>
 
                         <form method="post"
-                              action="{% url 'exercises:submit_exercise' exercise.slug %}">
+                              action="{% url 'exercises:submit_exercise' exercise.slug %}"
+                              id="exercise-submission-form"
+                              data-submitting="false">
 
                             {% csrf_token %}
 
-                            {% if form.non_field_errors %}
-                                <div class="alert alert-danger">
-                                    {{ form.non_field_errors }}
-                                </div>
-                            {% endif %}
-
+                            <!-- فیلد کد -->
                             <div class="mb-3">
 
-                                <label for="{{ form.code.id_for_label }}"
-                                       class="form-label">
+                                <label for="{{ form.code.id_for_label }}" class="form-label">
                                     کد پاسخ
                                 </label>
 
                                 {{ form.code }}
 
-                                {% for error in form.code.errors %}
-                                    <div class="text-danger small mt-1">
-                                        {{ error }}
-                                    </div>
-                                {% endfor %}
+                                <div id="exercise-code-errors"
+                                     class="text-danger small mt-1">
+
+                                    {% for error in form.code.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+
+                                </div>
 
                             </div>
 
+                            <!-- فیلد توضیحات -->
                             <div class="mb-3">
 
-                                <label for="{{ form.explanation.id_for_label }}"
-                                       class="form-label">
+                                <label for="{{ form.explanation.id_for_label }}" class="form-label">
                                     توضیحات راه‌حل (اختیاری)
                                 </label>
 
                                 {{ form.explanation }}
 
-                                {% for error in form.explanation.errors %}
-                                    <div class="text-danger small mt-1">
-                                        {{ error }}
-                                    </div>
+                                <div id="exercise-explanation-errors"
+                                     class="text-danger small mt-1">
+
+                                    {% for error in form.explanation.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+
+                                </div>
+
+                            </div>
+
+                            <!-- خطاهای عمومی -->
+                            <div id="exercise-non-field-errors"
+                                 class="text-danger small mb-3">
+
+                                {% for error in form.non_field_errors %}
+                                    <div>{{ error }}</div>
                                 {% endfor %}
 
                             </div>
 
-                            <button type="submit" class="btn exercise-submit-btn">
+                            <!-- دکمه و پیام -->
+                            <div class="detail-submit-row">
 
-                                {% if submission %}
-                                    ثبت ویرایش پاسخ
-                                {% else %}
-                                    ارسال پاسخ برای بررسی
-                                {% endif %}
+                                <button type="submit"
+                                        class="btn exercise-submit-btn"
+                                        id="exercise-submit-btn">
 
-                            </button>
+                                    {% if submission %}
+                                        ثبت ویرایش پاسخ
+                                    {% else %}
+                                        ارسال پاسخ برای بررسی
+                                    {% endif %}
+
+                                </button>
+
+                                <div id="exercise-form-message"
+                                     class="exercise-form-message"
+                                     role="status"
+                                     aria-live="polite"
+                                     style="display: none;">
+                                </div>
+
+                            </div>
 
                         </form>
 
@@ -330,8 +358,7 @@
                     {% endif %}
 
                     {% if not user.is_authenticated %}
-                        <a href="{% url 'accounts:login' %}"
-                           class="btn btn-primary mt-2">
+                        <a href="{% url 'accounts:login' %}" class="btn btn-primary mt-2">
                             ورود به حساب کاربری
                         </a>
                     {% endif %}
@@ -351,6 +378,7 @@
 
 </div>
 
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -360,7 +388,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const copyButtons = document.querySelectorAll('.exercise-copy-btn');
 
-    copyButtons.forEach(button => {
+    copyButtons.forEach(function (button) {
 
         button.addEventListener('click', async function () {
 
@@ -375,7 +403,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 button.innerHTML = '<i class="bi bi-check2"></i> کپی شد';
                 button.classList.add('copied');
 
-                setTimeout(() => {
+                setTimeout(function () {
                     button.innerHTML = originalContent;
                     button.classList.remove('copied');
                 }, 2000);
@@ -384,7 +412,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 button.innerHTML = 'کپی ناموفق بود';
 
-                setTimeout(() => {
+                setTimeout(function () {
                     button.innerHTML = originalContent;
                 }, 2000);
 
@@ -400,7 +428,7 @@ document.addEventListener('DOMContentLoaded', function () {
     ===================================== */
 
     const codeTextarea = document.querySelector(
-        'textarea[name="code"]'
+        '#exercise-submission-form textarea[name="code"]'
     );
 
     if (codeTextarea) {
@@ -418,7 +446,6 @@ document.addEventListener('DOMContentLoaded', function () {
             const value = this.value;
             const indentation = '    ';
 
-            // درج چهار فاصله
             if (!event.shiftKey) {
 
                 this.value =
@@ -429,10 +456,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 this.selectionStart = this.selectionEnd =
                     start + indentation.length;
 
-            }
-
-            // حذف تورفتگی با Shift + Tab
-            else {
+            } else {
 
                 const lineStart = value.lastIndexOf('\n', start - 1) + 1;
                 const beforeCursor = value.substring(lineStart, start);
@@ -445,6 +469,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     this.selectionStart = this.selectionEnd =
                         start - indentation.length;
+
                 }
 
             }
@@ -452,6 +477,225 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
     }
+
+
+    /* =====================================
+       ارسال AJAX پاسخ تمرین
+    ===================================== */
+
+    const form = document.getElementById('exercise-submission-form');
+
+    if (!form) {
+        return;
+    }
+
+    const submitButton = document.getElementById('exercise-submit-btn');
+    const messageBox = document.getElementById('exercise-form-message');
+
+    const codeErrors = document.getElementById('exercise-code-errors');
+    const explanationErrors = document.getElementById('exercise-explanation-errors');
+    const nonFieldErrors = document.getElementById('exercise-non-field-errors');
+
+    let messageTimer = null;
+
+
+    /* پاک کردن خطاهای فیلدها */
+    function clearErrors() {
+
+        codeErrors.textContent = '';
+        explanationErrors.textContent = '';
+        nonFieldErrors.textContent = '';
+
+    }
+
+
+    /* نمایش پیام کنار دکمه به مدت ۳ ثانیه */
+    function showMessage(message, type) {
+
+        clearTimeout(messageTimer);
+
+        messageBox.textContent = message;
+        messageBox.className = 'exercise-form-message ' + type;
+        messageBox.style.display = 'block';
+
+        messageTimer = setTimeout(function () {
+
+            messageBox.style.display = 'none';
+            messageBox.textContent = '';
+
+        }, 3000);
+
+    }
+
+
+    /* نمایش خطاهای اختصاصی فیلدها */
+    function showErrors(errors) {
+
+        clearErrors();
+
+        Object.entries(errors || {}).forEach(function ([field, messages]) {
+
+            const targets = {
+                code: codeErrors,
+                explanation: explanationErrors
+            };
+
+            const target = targets[field];
+
+            if (!target) {
+                return;
+            }
+
+            const errorMessages = Array.isArray(messages)
+                ? messages
+                : [messages];
+
+            errorMessages.forEach(function (message) {
+
+                const error = document.createElement('div');
+                error.textContent = message;
+
+                target.appendChild(error);
+
+            });
+
+        });
+
+    }
+
+
+    /* ارسال فرم */
+    form.addEventListener('submit', async function (event) {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        if (form.dataset.submitting === 'true') {
+            return;
+        }
+
+        form.dataset.submitting = 'true';
+
+        const originalButtonText = submitButton.textContent.trim();
+
+        submitButton.disabled = true;
+        submitButton.textContent = 'در حال ارسال...';
+
+        clearErrors();
+
+        clearTimeout(messageTimer);
+        messageBox.textContent = '';
+        messageBox.style.display = 'none';
+
+        try {
+
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                credentials: 'same-origin'
+            });
+
+            const contentType = response.headers.get('content-type') || '';
+
+            if (!contentType.includes('application/json')) {
+                throw new Error(
+                    'پاسخ سرور JSON نیست. احتمالاً نشست کاربر منقضی شده است.'
+                );
+            }
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+
+                const errors = data.errors || {};
+
+                showErrors(errors);
+
+                const generalErrors = errors.__all__;
+
+                if (generalErrors && generalErrors.length) {
+
+                    const generalMessage = Array.isArray(generalErrors)
+                        ? generalErrors.join(' ')
+                        : generalErrors;
+
+                    showMessage(generalMessage, 'danger');
+
+                } else {
+
+                    const hasFieldErrors = Boolean(
+                        errors.code || errors.explanation
+                    );
+
+                    if (!hasFieldErrors) {
+
+                        showMessage(
+                            data.message || 'ارسال پاسخ انجام نشد. لطفاً دوباره تلاش کنید.',
+                            'danger'
+                        );
+
+                    }
+
+                }
+
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+
+                return;
+            }
+
+
+            /* پیام موفقیت */
+            showMessage(data.message, 'success');
+
+
+            /* تغییر وضعیت پاسخ ردشده به در انتظار بررسی */
+            const rejectedStatus = document.querySelector(
+                '.exercise-status.status-rejected'
+            );
+
+            if (rejectedStatus) {
+
+                rejectedStatus.classList.remove('status-rejected');
+                rejectedStatus.classList.add('status-pending');
+
+                rejectedStatus.textContent =
+                    'پاسخ اصلاح‌شده شما در انتظار بررسی مدیر است.';
+
+            }
+
+
+            /* امکان ویرایش پاسخ تا زمان تأیید مدیر */
+            form.querySelectorAll('textarea, input').forEach(function (element) {
+                element.disabled = false;
+            });
+
+            submitButton.disabled = false;
+            submitButton.textContent = 'ثبت ویرایش پاسخ';
+
+
+        } catch (error) {
+
+            console.error('Exercise submission error:', error);
+
+            showMessage(
+                'ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.',
+                'danger'
+            );
+
+            submitButton.disabled = false;
+            submitButton.textContent = originalButtonText;
+
+        } finally {
+
+            form.dataset.submitting = 'false';
+
+        }
+
+    });
 
 });
 </script>

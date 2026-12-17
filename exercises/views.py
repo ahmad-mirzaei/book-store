@@ -52,7 +52,6 @@ def user_can_access_level(user, level):
 
 
 
-
 def exercise_list(request):
 
     # تمرین‌های منتشرشده و سطح‌های فعال
@@ -100,29 +99,19 @@ def exercise_list(request):
         selected_level = 'beginner'
 
     # فیلتر تمرین‌ها بر اساس سطح انتخاب‌شده
+    # جدیدترین تمرین‌ها در ابتدای فهرست
     exercises = exercises.filter(
         category__level=selected_level
-    ).order_by('created_at', 'id')
+    ).order_by('-created_at', '-id')
 
-    # شماره‌گذاری پیوسته تمرین‌ها در هر سطح
-    exercises = exercises.annotate(
-        exercise_number=Window(
-            expression=RowNumber(),
-            order_by=[
-                F('created_at').asc(),
-                F('id').asc(),
-            ]
-        )
-    )
-
-    # جست‌وجوی تمرین بر اساس شماره در سطح انتخاب‌شده
+    # جست‌وجوی تمرین بر اساس شماره ثابت در سطح انتخاب‌شده
     exercise_number_search = request.GET.get(
         'exercise_number', ''
     ).strip()
 
     exercise_search_error = None
 
-    if request.method == 'GET' and exercise_number_search:
+    if exercise_number_search:
 
         is_ajax = (
             request.headers.get('X-Requested-With')
@@ -133,8 +122,9 @@ def exercise_list(request):
             exercise_number_search.isdigit()
             and int(exercise_number_search) > 0
         ):
+
             found_exercise = exercises.filter(
-                exercise_number=int(exercise_number_search)
+                number=int(exercise_number_search)
             ).first()
 
             if found_exercise:
@@ -277,8 +267,6 @@ def exercise_list(request):
     )
 
 
-
-
 def exercise_detail(request, slug):
 
     exercise = get_object_or_404(
@@ -286,23 +274,6 @@ def exercise_detail(request, slug):
         slug=slug,
         is_published=True,
         category__is_active=True,
-    )
-
-    # شماره تمرین در کل سطح خودش
-    exercise.exercise_number = (
-        Exercise.objects.filter(
-            category__level=exercise.category.level,
-            is_published=True,
-            category__is_active=True,
-        )
-        .filter(
-            Q(created_at__lt=exercise.created_at) |
-            Q(
-                created_at=exercise.created_at,
-                id__lte=exercise.id,
-            )
-        )
-        .count()
     )
 
     # بررسی دسترسی کاربر به سطح تمرین
@@ -396,33 +367,59 @@ def exercise_detail(request, slug):
 
 
 
+
 @login_required
 @require_POST
 def submit_exercise(request, slug):
+
+    is_ajax = (
+        request.headers.get('X-Requested-With')
+        == 'XMLHttpRequest'
+    )
+
+    def respond_error(message, status=400, errors=None):
+
+        if is_ajax:
+            data = {
+                'success': False,
+                'message': message,
+            }
+
+            if errors is not None:
+                data['errors'] = errors
+
+            return JsonResponse(data, status=status)
+
+        messages.error(request, message)
+
+        return redirect(
+            'exercises:exercise_detail',
+            slug=slug,
+        )
 
     try:
         with transaction.atomic():
 
             exercise = get_object_or_404(
-                Exercise.objects.select_for_update().select_related('category'),
+                Exercise.objects.select_for_update().select_related(
+                    'category'
+                ),
                 slug=slug,
                 is_published=True,
                 category__is_active=True,
             )
 
+            # بررسی دسترسی کاربر به سطح تمرین
             if not user_can_access_level(
                 request.user,
-                exercise.category.level
+                exercise.category.level,
             ):
-                messages.error(
-                    request,
-                    'شما هنوز به این سطح از تمرین‌ها دسترسی ندارید.'
-                )
-                return redirect(
-                    'exercises:exercise_detail',
-                    slug=slug
+                return respond_error(
+                    'شما هنوز به این سطح از تمرین‌ها دسترسی ندارید.',
+                    status=403,
                 )
 
+            # دریافت پاسخ قبلی کاربر
             submission = (
                 ExerciseSubmission.objects
                 .select_for_update()
@@ -433,14 +430,11 @@ def submit_exercise(request, slug):
                 .first()
             )
 
+            # پاسخ تأییدشده قابل ویرایش نیست
             if submission and submission.status == 'approved':
-                messages.error(
-                    request,
-                    'پاسخ شما قبلاً تأیید شده و قابل ویرایش نیست.'
-                )
-                return redirect(
-                    'exercises:exercise_detail',
-                    slug=slug
+                return respond_error(
+                    'پاسخ شما قبلاً تأیید شده و قابل ویرایش نیست.',
+                    status=403,
                 )
 
             form = ExerciseSubmissionForm(
@@ -449,35 +443,71 @@ def submit_exercise(request, slug):
             )
 
             if not form.is_valid():
-                messages.error(
-                    request,
-                    'اطلاعات واردشده معتبر نیست. لطفاً فرم را بررسی کنید.'
-                )
-                return redirect(
-                    'exercises:exercise_detail',
-                    slug=slug
+
+                errors = {
+                    field: [
+                        str(error)
+                        for error in error_list
+                    ]
+                    for field, error_list in form.errors.items()
+                }
+
+                return respond_error(
+                    'لطفاً خطاهای فرم را برطرف کنید.',
+                    status=400,
+                    errors=errors,
                 )
 
+            # ذخیره پاسخ
             submission = form.save(commit=False)
 
             submission.exercise = exercise
             submission.user = request.user
             submission.status = 'pending'
             submission.awarded_points = 0
+            submission.rejection_reason = ''
             submission.reviewed_by = None
             submission.reviewed_at = None
 
             submission.save()
 
-            messages.success(
-                request,
-                'پاسخ شما با موفقیت ارسال شد و در انتظار بررسی مدیر است.'
-            )
+        success_message = (
+            'پاسخ شما با موفقیت ارسال شد و در انتظار بررسی مدیر است.'
+        )
+
+        if is_ajax:
+            return JsonResponse({
+                'success': True,
+                'message': success_message,
+            })
+
+        return redirect(
+            'exercises:exercise_detail',
+            slug=slug,
+        )
 
     except ValidationError as error:
-        messages.error(request, str(error))
 
-    return redirect(
-        'exercises:exercise_detail',
-        slug=slug
-    )
+        error_messages = (
+            error.messages
+            if hasattr(error, 'messages')
+            else [str(error)]
+        )
+
+        return respond_error(
+            'اطلاعات واردشده معتبر نیست: '
+            + ' '.join(error_messages),
+            status=400,
+        )
+
+    except Exception:
+        import logging
+
+        logging.getLogger(__name__).exception(
+            'Exercise submission failed.'
+        )
+
+        return respond_error(
+            'در هنگام ثبت پاسخ خطایی رخ داد. لطفاً دوباره تلاش کنید.',
+            status=500,
+        )

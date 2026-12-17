@@ -100,7 +100,6 @@
 </section>
 {% endif %}
 
-
 {% comment %}
 =========================================
     آمار انجمن
@@ -117,14 +116,25 @@
         <p>نگاهی به فعالیت جامعه پایتون</p>
     </div>
 
+    <!-- تعداد کاربران سایت -->
+    <div class="forum-stat-item">
+        <span class="forum-stat-icon">👥</span>
+        <div>
+            <span>تعداد کاربران سایت</span>
+            <strong>{{ stats.total_users }}</strong>
+        </div>
+    </div>
+
+    <!-- تعداد موضوعات -->
     <div class="forum-stat-item">
         <span class="forum-stat-icon">❓</span>
         <div>
-            <span>پرسش‌ها</span>
+            <span>تعداد موضوعات</span>
             <strong>{{ stats.total_topics }}</strong>
         </div>
     </div>
 
+    <!-- تعداد پاسخ‌ها -->
     <div class="forum-stat-item">
         <span class="forum-stat-icon">💬</span>
         <div>
@@ -133,19 +143,12 @@
         </div>
     </div>
 
+    <!-- تعداد پاسخ‌های منتخب -->
     <div class="forum-stat-item">
         <span class="forum-stat-icon">🏆</span>
         <div>
-            <span>بهترین پاسخ‌ها</span>
+            <span>پاسخ‌های منتخب</span>
             <strong>{{ stats.total_accepted_posts }}</strong>
-        </div>
-    </div>
-
-    <div class="forum-stat-item">
-        <span class="forum-stat-icon">👥</span>
-        <div>
-            <span>کاربران</span>
-            <strong>{{ stats.total_users }}</strong>
         </div>
     </div>
 
