@@ -3656,7 +3656,7 @@ body:has(.profile-page) main {
     gap: 25px;
     padding: 25px;
     background: var(--white);
-    border: 1px solid #E5E1D8;
+    border: 1px solid #C6A052;
     border-radius: 18px;
     box-shadow: 0 5px 20px rgba(23, 43, 69, 0.05);
 }

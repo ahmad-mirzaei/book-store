@@ -2,6 +2,8 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% load jformat %}
+
 {% block title %}{{ exercise.title }}{% endblock %}
 
 {% block extra_css %}
@@ -48,7 +50,7 @@
                 <div class="exercise-meta">
                     <span>
                         <i class="bi bi-calendar3"></i>
-                        {{ exercise.created_at|date:"Y/m/d" }}
+                        {{ exercise.created_at|jformat:"%Y/%m/%d" }}
                     </span>
                 </div>
 

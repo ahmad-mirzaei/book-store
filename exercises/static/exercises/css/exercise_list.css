@@ -1656,3 +1656,8 @@
 .exercise-sidebar .exercise-stats-card {
     border:1px solid #C6A052 !important;
 }
+
+.exercise-hero {
+    border: 2px solid #C6A052;
+    border-radius: 18px;
+}

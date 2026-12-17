@@ -95,14 +95,21 @@ body:has(.home-page) main {
     margin-top: 32px;
 }
 
+/* اندازه یکسان هر سه دکمه */
+
 .hero-primary-btn,
 .hero-secondary-btn,
 .home-btn-rewards {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 46px;
-    padding: 12px 25px;
+
+    width: 170px;
+    min-width: 170px;
+    height: 46px;
+    box-sizing: border-box;
+
+    padding: 12px 15px;
     border-radius: 10px;
     font-size: 13px;
     font-weight: 800;
@@ -138,7 +145,7 @@ body:has(.home-page) main {
 
 
 /* =========================================
-   3. دکمه جایزه در Hero
+   3. دکمه تمرین‌ها در Hero
 ========================================= */
 
 .home-btn-rewards {
@@ -791,6 +798,7 @@ body:has(.home-page) main {
     .hero-secondary-btn,
     .home-btn-rewards {
         width: 100%;
+        min-width: 0;
     }
 
     .home-book-body {
@@ -798,4 +806,21 @@ body:has(.home-page) main {
     }
 }
 
+.forum-intro-card {
+    border: 1.5px solid #C6A052 !important;
+    border-radius: 18px;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, 0.10);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
 
+.forum-intro-card:hover {
+    border-color: #E7BD62 !important;
+    box-shadow: 0 0 0 4px rgba(198, 160, 82, 0.18);
+}
+
+.forum-intro-card {
+    border: 2px solid #C6A052 !important;
+    border-radius: 18px;
+    box-shadow: 0 0 0 2px rgba(198, 160, 82, 0.12);
+    box-sizing: border-box;
+}

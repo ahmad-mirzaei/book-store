@@ -7,11 +7,11 @@
     --about-navy: #172B45;
     --about-gold: #C6A052;
     --about-light-gold: #E7BD62;
-    --about-bg: #F4F1E9;
+    --about-bg: #fff;
     --about-text: #263445;
     --about-muted: #748092;
 
-    background: var(--about-bg);
+    background: #fff;   
     color: var(--about-text);
     overflow: hidden;
 }
@@ -833,4 +833,27 @@
 
 .contact-notice.warning a:hover {
     color: #052c65;
+}
+
+/* سفید کردن فضای بیرونی صفحه درباره ما و تماس با ما */
+body:has(.about-contact-page) > main {
+    background: #fff;
+}
+
+/* سفید کردن پس‌زمینه کل صفحه */
+body:has(.about-contact-page) {
+    background-color: #fff !important;
+}
+
+body:has(.about-contact-page) .about-contact-page {
+    background-color: #fff !important;
+}
+
+/* پس‌زمینه اصلی صفحه درباره ما و تماس با ما */
+body:has(.about-contact-page) > main {
+    background-color: #fff !important;
+}
+
+body:has(.about-contact-page) .about-contact-page {
+    background-color: #fff !important;
 }
