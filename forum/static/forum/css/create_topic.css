@@ -1,10 +1,149 @@
+
 /* =====================================================
-   فیلد کد پایتون در فرم ایجاد موضوع
+   1. ساختار اصلی صفحه
+===================================================== */
+
+.topic-create-page {
+    direction: rtl;
+    padding-top: 55px !important;
+    padding-bottom: 65px !important;
+    color: #263445;
+}
+
+.topic-create-page > .row > div {
+    max-width: 850px;
+}
+
+/* =====================================================
+   2. سربرگ صفحه
+===================================================== */
+
+.topic-create-header {
+    position: relative;
+    padding: 0 5px 22px;
+    margin-bottom: 25px !important;
+}
+
+.topic-create-header h3 {
+    position: relative;
+    display: inline-block;
+    margin: 0 0 12px;
+    padding-right: 15px;
+    color: #172B45;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.topic-create-header h3::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 4px;
+    height: 27px;
+    background: #C6A052;
+    border-radius: 5px;
+}
+
+.topic-create-header p {
+    margin: 0;
+    padding-right: 15px;
+    color: #788493;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =====================================================
+   3. کارت اصلی فرم
+===================================================== */
+
+.topic-create-card {
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(23, 43, 69, 0.06);
+}
+
+/* =====================================================
+   4. برچسب فیلدها
+===================================================== */
+
+.topic-create-page .form-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #172B45;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.topic-create-page .optional-label {
+    margin-right: 5px;
+    color: #9a8b6c;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* =====================================================
+   5. فیلدهای ورودی
+===================================================== */
+
+.topic-create-page .form-control,
+.topic-create-page .form-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    color: #263445;
+    background-color: #ffffff;
+    border: 1px solid #dfe4eb;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.topic-create-page textarea.form-control {
+    min-height: 145px;
+    line-height: 2;
+    resize: vertical;
+}
+
+.topic-create-page .form-control::placeholder {
+    color: #a4acb7;
+    font-size: 13px;
+}
+
+.topic-create-page .form-control:focus,
+.topic-create-page .form-select:focus {
+    color: #263445;
+    background-color: #ffffff;
+    border-color: #C6A052;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, 0.13);
+}
+
+/* =====================================================
+   6. راهنمای فیلدها
+===================================================== */
+
+.topic-create-page .form-help {
+    display: block;
+    margin-top: 9px;
+    color: #8993a0;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* =====================================================
+   7. فیلد کد پایتون
 ===================================================== */
 
 .topic-create-page .code-input {
     direction: ltr;
     text-align: left;
+    min-height: 190px;
     font-family: Consolas, monospace;
     font-size: 14px;
     line-height: 1.8;
@@ -14,8 +153,13 @@
     color: #e8edf2;
     border: 1px solid #34465a;
     border-radius: 10px;
-    padding: 15px;
+    padding: 16px;
     resize: vertical;
+    tab-size: 4;
+}
+
+.topic-create-page .code-input::placeholder {
+    color: #9ba8b6;
 }
 
 .topic-create-page .code-input:focus {
@@ -25,9 +169,242 @@
     box-shadow: 0 0 0 3px rgba(198, 160, 82, 0.15);
 }
 
-/* برچسب اختیاری */
-.topic-create-page .optional-label {
-    color: #8995a3;
+/* =====================================================
+   8. خطاهای اعتبارسنجی
+===================================================== */
+
+.topic-create-page .field-errors,
+.topic-create-page .ajax-general-error {
+    margin-top: 8px;
+    color: #bd3b3b;
     font-size: 12px;
-    font-weight: normal;
+    line-height: 1.9;
+}
+
+.topic-create-page .ajax-general-error {
+    padding: 12px 15px;
+    margin: 0 0 22px;
+    background: #fff3f2;
+    border: 1px solid #f0c5c1;
+    border-radius: 9px;
+}
+
+.topic-create-page .ajax-general-error[hidden] {
+    display: none !important;
+}
+
+/* =====================================================
+   9. دکمه‌های فرم
+===================================================== */
+
+.topic-create-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 10px;
+    margin-top: 8px;
+    border-top: 1px solid #edf0f3;
+}
+
+.topic-create-page .topic-submit-btn,
+.topic-create-page .topic-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 135px;
+    min-height: 45px;
+    padding: 10px 24px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.topic-create-page .topic-submit-btn {
+    color: #ffffff;
+    background: #172B45;
+    border: 1px solid #172B45;
+}
+
+.topic-create-page .topic-submit-btn:hover {
+    color: #172B45;
+    background: #E7BD62;
+    border-color: #E7BD62;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(198, 160, 82, 0.18);
+}
+
+.topic-create-page .topic-submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.topic-create-page .topic-cancel-btn {
+    color: #586575;
+    background: #f5f6f8;
+    border: 1px solid #e4e7ec;
+}
+
+.topic-create-page .topic-cancel-btn:hover {
+    color: #172B45;
+    background: #e9edf2;
+    border-color: #d3dae3;
+}
+
+
+
+/* =====================================================
+   پیام موفقیت ثبت موضوع
+===================================================== */
+
+.topic-create-page .topic-create-result[hidden] {
+    display: none !important;
+}
+
+.topic-create-page .topic-create-result:not([hidden]) {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    min-height: 340px;
+    padding: 45px 30px;
+    margin: 0;
+    overflow: hidden;
+    text-align: center;
+    direction: rtl;
+    background: linear-gradient(145deg, #ffffff 0%, #fbfaf6 100%);
+    border: 1px solid #e6d5ae;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(23, 43, 69, 0.08);
+}
+
+/* نوار طلایی بالای کارت */
+.topic-create-page .topic-create-result:not([hidden])::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #C6A052, #E7BD62, #C6A052);
+}
+
+/* آیکون موفقیت */
+.topic-create-page .topic-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 23px;
+    border-radius: 50%;
+    background: #f7f2e7;
+    border: 2px solid #e5d3a8;
+    color: #a17b32;
+    font-size: 34px;
+    font-weight: 800;
+    box-shadow: 0 5px 15px rgba(198, 160, 82, 0.12);
+}
+
+/* عنوان */
+.topic-create-page .topic-create-result h4 {
+    margin: 0 0 14px;
+    color: #172B45;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+/* توضیحات */
+.topic-create-page .topic-create-result p {
+    max-width: 550px;
+    margin: 0 0 27px;
+    color: #748092;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 2.2;
+}
+
+/* دکمه مشاهده موضوع */
+.topic-create-page .topic-success-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 185px;
+    min-height: 47px;
+    padding: 11px 26px;
+    background: #172B45;
+    border: 1px solid #172B45;
+    border-radius: 9px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .25s ease;
+}
+
+.topic-create-page .topic-success-link:hover {
+    background: #E7BD62;
+    border-color: #E7BD62;
+    color: #172B45;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(198, 160, 82, .2);
+}
+
+/* موبایل */
+@media (max-width: 576px) {
+    .topic-create-page .topic-create-result:not([hidden]) {
+        min-height: 300px;
+        padding: 35px 18px;
+    }
+
+    .topic-create-page .topic-success-icon {
+        width: 62px;
+        height: 62px;
+        font-size: 29px;
+    }
+
+    .topic-create-page .topic-create-result h4 {
+        font-size: 18px;
+    }
+
+    .topic-create-page .topic-create-result p {
+        font-size: 13px;
+    }
+
+    .topic-create-page .topic-success-link {
+        width: 100%;
+    }
+}
+
+/* پس‌زمینه روشن فیلد کد نمونه */
+.topic-create-page textarea.code-input {
+    background-color: #ffffff !important;
+    color: #263445 !important;
+    border-color: #d9dee7;
+}
+
+.topic-create-page textarea.code-input::placeholder {
+    color: #9aa3af;
+    opacity: 1;
+}
+
+.topic-create-page textarea.code-input:focus {
+    background-color: #ffffff !important;
+    border-color: #C6A052;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, 0.12);
+}
+
+.topic-create-page textarea.code-input {
+    font-family: inherit !important;
+    direction: ltr;
+    text-align: left;
 }

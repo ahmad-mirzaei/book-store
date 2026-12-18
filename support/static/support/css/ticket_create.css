@@ -367,3 +367,64 @@
 }
 
 
+
+/* خطاهای AJAX */
+
+.ajax-field-errors:empty,
+.ajax-general-error:empty {
+    display: none;
+}
+
+.ajax-general-error {
+    display: none;
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: 9px;
+    background: #FFF1F0;
+    color: #C0392B;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* حالت ارسال */
+
+.create-submit-btn:disabled,
+.detail-send-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* نتیجه ثبت موفق تیکت */
+
+#ticket-create-result {
+    margin-top: 20px;
+    padding: 22px;
+    border: 1px solid #C6A052;
+    border-radius: 12px;
+    background: #FBF8F0;
+    color: #263445;
+    line-height: 2;
+}
+
+#ticket-create-result h3 {
+    color: #198754;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#ticket-create-result p {
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+#ticket-create-result a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: #172B45;
+    color: #fff;
+    text-decoration: none;
+}

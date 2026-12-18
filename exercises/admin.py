@@ -1,14 +1,19 @@
 
 from django.contrib import admin
-from django.utils import timezone
-from unfold.admin import ModelAdmin
 from django import forms
+from django.db import transaction
+from django.urls import reverse
+from django.utils import timezone
+
+from unfold.admin import ModelAdmin
 
 from .models import (
     ExerciseCategory,
     Exercise,
     ExerciseSubmission,
 )
+
+from notifications.services import create_notification
 
 
 @admin.register(ExerciseCategory)
@@ -53,7 +58,7 @@ class ExerciseAdmin(ModelAdmin):
         return form
 
     readonly_fields = ('slug', 'number')
-    
+
     list_display = (
         'title',
         'category',
@@ -76,8 +81,6 @@ class ExerciseAdmin(ModelAdmin):
         'points',
         'is_published',
     )
-    
-
 
 
 class ExerciseSubmissionAdminForm(forms.ModelForm):
@@ -103,6 +106,7 @@ class ExerciseSubmissionAdminForm(forms.ModelForm):
 
 @admin.register(ExerciseSubmission)
 class ExerciseSubmissionAdmin(admin.ModelAdmin):
+
     form = ExerciseSubmissionAdminForm
 
     list_display = (
@@ -170,27 +174,32 @@ class ExerciseSubmissionAdmin(admin.ModelAdmin):
 
         return readonly
 
-    
-    
     def save_model(self, request, obj, form, change):
 
         if not request.user.is_staff and not request.user.is_superuser:
             raise PermissionError('دسترسی غیرمجاز')
 
+        old_status = None
+
         if change:
             old_obj = ExerciseSubmission.objects.get(pk=obj.pk)
+            old_status = old_obj.status
 
-            if old_obj.status == 'approved':
+            if old_status == 'approved':
                 raise PermissionError(
                     'پاسخ تأییدشده قابل تغییر نیست.'
                 )
 
-            if obj.status == 'approved':
-                from .services import approve_submission
+        # تأیید از مسیر سرویس اختصاصی انجام می‌شود
+        if change and obj.status == 'approved':
 
-                approve_submission(obj.pk, request.user)
-                obj.refresh_from_db()
-                return
+            from .services import approve_submission
+
+            approve_submission(obj.pk, request.user)
+            obj.refresh_from_db()
+            return
+
+        with transaction.atomic():
 
             if obj.status == 'rejected':
                 obj.awarded_points = 0
@@ -203,4 +212,21 @@ class ExerciseSubmissionAdmin(admin.ModelAdmin):
                 obj.reviewed_at = None
                 obj.rejection_reason = ''
 
-        super().save_model(request, obj, form, change)
+            super().save_model(request, obj, form, change)
+
+            # اعلان فقط هنگام تغییر واقعی به وضعیت ردشده
+            if obj.status == 'rejected' and old_status != 'rejected':
+
+                create_notification(
+                    recipient=obj.user,
+                    title='پاسخ تمرین شما رد شد',
+                    message=(
+                        f'پاسخ شما برای تمرین «{obj.exercise.title}» '
+                        f'رد شد. دلیل: {obj.rejection_reason}'
+                    ),
+                    notification_type='exercise_rejected',
+                    target_url=reverse(
+                        'exercises:exercise_detail',
+                        kwargs={'slug': obj.exercise.slug}
+                    ),
+                )

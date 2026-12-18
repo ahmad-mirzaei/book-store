@@ -4,8 +4,19 @@ from django import forms
 from .models import Topic, Post
 
 
+
 class TopicForm(forms.ModelForm):
     """فرم ایجاد موضوع جدید در انجمن"""
+
+    content = forms.CharField(
+        label="متن موضوع",
+        required=False,
+        widget=forms.Textarea(attrs={
+            "class": "form-control",
+            "rows": 6,
+            "placeholder": "موضوع خود را با جزئیات توضیح دهید",
+        })
+    )
 
     class Meta:
         model = Topic
@@ -26,21 +37,17 @@ class TopicForm(forms.ModelForm):
                 "class": "form-control",
                 "placeholder": "عنوان پرسش یا موضوع را وارد کنید",
             }),
-            "content": forms.Textarea(attrs={
-                "class": "form-control",
-                "rows": 6,
-                "placeholder": "موضوع خود را با جزئیات توضیح دهید",
-            }),
             "code": forms.Textarea(attrs={
                 "class": "form-control code-input",
                 "rows": 8,
                 "dir": "ltr",
-                "placeholder": "کد پایتون خود را اینجا قرار دهید...",
+                "placeholder": "کد پایتون خود را اینجا قرار دهید",
             }),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
         self.fields["category"].queryset = (
             self.fields["category"].queryset.filter(is_active=True)
         )

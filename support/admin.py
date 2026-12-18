@@ -9,6 +9,7 @@ from django.utils.html import format_html, format_html_join
 
 from .models import Ticket, TicketMessage
 from .forms import TicketReplyForm
+from notifications.services import create_notification
 
 
 @admin.register(Ticket)
@@ -181,6 +182,17 @@ class TicketAdmin(admin.ModelAdmin):
                     "closed_at",
                     "updated_at",
                 ])
+                
+                create_notification(
+                    recipient=ticket.user,
+                    title="پاسخ جدید پشتیبانی",
+                    message=f"پشتیبان به تیکت شماره {ticket.ticket_number} پاسخ داده است.",
+                    notification_type="ticket_reply",
+                    target_url=reverse(
+                        "support:ticket_detail",
+                        kwargs={"ticket_number": ticket.ticket_number}
+                    )
+                )
 
             messages.success(
                 request,

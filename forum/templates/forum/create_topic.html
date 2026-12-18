@@ -1,8 +1,15 @@
+
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}ایجاد موضوع جدید{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'forum/css/create_topic.css' %}?v=10">
+{% endblock %}
+
 {% block content %}
+
 <div class="container py-5 topic-create-page">
     <div class="row justify-content-center">
         <div class="col-lg-9 col-xl-8">
@@ -13,121 +20,153 @@
             </div>
 
             <div class="topic-create-card">
-                <form method="post">
+
+                <!-- نتیجه ثبت موضوع -->
+                <div
+                    id="topic-create-result"
+                    class="topic-create-result"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                    style="display: none;">
+                </div>
+
+                <form
+                    method="post"
+                    id="topic-create-form"
+                    data-ajax-form="topic"
+                    novalidate>
+
                     {% csrf_token %}
 
-                    {% if form.non_field_errors %}
-                        <div class="alert alert-danger rounded-3">
-                            {{ form.non_field_errors }}
-                        </div>
-                    {% endif %}
+                    <!-- خطای عمومی -->
+                    <div
+                        class="ajax-general-error"
+                        role="alert"
+                        hidden>
+                    </div>
 
                     <!-- دسته‌بندی -->
                     <div class="mb-4">
-                        <label for="{{ form.category.id_for_label }}" class="form-label">
+
+                        <label
+                            for="{{ form.category.id_for_label }}"
+                            class="form-label">
                             دسته‌بندی موضوع
                         </label>
 
                         {{ form.category }}
 
-                        {% if form.category.errors %}
-                            <div class="field-errors">{{ form.category.errors }}</div>
-                        {% endif %}
+                        <div
+                            class="field-errors ajax-field-errors"
+                            data-error-for="category">
+                        </div>
 
                         <small class="form-help">
                             دسته‌بندی مناسب را برای موضوع خود انتخاب کنید.
                         </small>
+
                     </div>
 
                     <!-- عنوان -->
                     <div class="mb-4">
-                        <label for="{{ form.title.id_for_label }}" class="form-label">
+
+                        <label
+                            for="{{ form.title.id_for_label }}"
+                            class="form-label">
                             عنوان موضوع
                         </label>
 
                         {{ form.title }}
 
-                        {% if form.title.errors %}
-                            <div class="field-errors">{{ form.title.errors }}</div>
-                        {% endif %}
+                        <div
+                            class="field-errors ajax-field-errors"
+                            data-error-for="title">
+                        </div>
 
                         <small class="form-help">
                             عنوانی کوتاه و دقیق برای موضوع انتخاب کنید.
                         </small>
+
                     </div>
 
                     <!-- کد نمونه -->
                     <div class="mb-4">
-                        <label for="{{ form.code.id_for_label }}" class="form-label">
+
+                        <label
+                            for="{{ form.code.id_for_label }}"
+                            class="form-label">
                             کد نمونه
                             <span class="optional-label">(اختیاری)</span>
                         </label>
 
                         {{ form.code }}
 
-                        {% if form.code.errors %}
-                            <div class="field-errors">{{ form.code.errors }}</div>
-                        {% endif %}
+                        <div
+                            class="field-errors ajax-field-errors"
+                            data-error-for="code">
+                        </div>
 
                         <small class="form-help">
-                            اگر برای توضیح سؤال خود کد پایتون دارید، اینجا قرار دهید.
+                            اگر برای توضیح سؤال خود کد پایتون دارید،
+                            اینجا قرار دهید.
                             تورفتگی‌ها و فاصله‌های کد حفظ می‌شوند.
                         </small>
+
                     </div>
 
                     <!-- توضیحات سؤال -->
                     <div class="mb-4">
-                        <label for="{{ form.content.id_for_label }}" class="form-label">
+
+                        <label
+                            for="{{ form.content.id_for_label }}"
+                            class="form-label">
                             توضیحات سؤال
                             <span class="optional-label">(اختیاری)</span>
                         </label>
 
                         {{ form.content }}
 
-                        {% if form.content.errors %}
-                            <div class="field-errors">{{ form.content.errors }}</div>
-                        {% endif %}
+                        <div
+                            class="field-errors ajax-field-errors"
+                            data-error-for="content">
+                        </div>
 
                         <small class="form-help">
                             سؤال یا مشکل خود را با جزئیات توضیح دهید.
                         </small>
+
                     </div>
 
                     <!-- دکمه‌ها -->
                     <div class="topic-create-actions">
-                        <button type="submit" class="topic-submit-btn">
-                            ثبت موضوع
+
+                        <button
+                            type="submit"
+                            class="topic-submit-btn">
+
+                            <span class="submit-text">ثبت موضوع</span>
+
                         </button>
 
-                        <a href="{% url 'forum:topic_list' %}" class="topic-cancel-btn">
+                        <a
+                            href="{% url 'forum:topic_list' %}"
+                            class="topic-cancel-btn">
                             انصراف
                         </a>
+
                     </div>
 
                 </form>
+
             </div>
 
         </div>
     </div>
 </div>
 
-<!-- درج چهار فاصله با Tab در فیلد کد -->
-<script>
-document.addEventListener("keydown", function (event) {
+{% endblock %}
 
-    const el = event.target;
-
-    if (!el.matches("textarea.code-input")) return;
-    if (event.key !== "Tab") return;
-
-    event.preventDefault();
-
-    const start = el.selectionStart;
-    const end = el.selectionEnd;
-
-    el.setRangeText("    ", start, end, "end");
-
-});
-</script>
-
+{% block extra_js %}
+<script src="{% static 'forum/js/topic_create_ajax.js' %}" defer></script>
 {% endblock %}

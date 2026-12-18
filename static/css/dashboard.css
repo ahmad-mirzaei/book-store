@@ -594,3 +594,84 @@
         font-size: 19px;
     }
 }
+
+
+/* =====================================
+   Recent Notifications
+===================================== */
+
+/* عنوان اعلان */
+.dashboard-table .dashboard-notification-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--dash-navy);
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: color .2s ease;
+}
+
+.dashboard-table .dashboard-notification-title:hover {
+    color: var(--dash-gold) !important;
+}
+
+/* نشانگر اعلان خوانده‌نشده */
+.dashboard-table .notification-unread-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #D69B32;
+    box-shadow: 0 0 0 3px rgba(214, 155, 50, .13);
+}
+
+/* عنوان اعلان خوانده‌نشده */
+.dashboard-table .notification-unread-title {
+    color: #A87520;
+}
+
+/* نوع اعلان */
+.dashboard-table .notification-type {
+    color: #78889B;
+    font-size: 10px;
+}
+
+/* تاریخ اعلان */
+.dashboard-table .notification-date {
+    direction: ltr;
+    display: inline-block;
+    color: #929EAC;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ردیف اعلان خوانده‌نشده */
+.dashboard-table tbody tr.notification-unread-row {
+    background: #FFFCF5;
+}
+
+.dashboard-table tbody tr.notification-unread-row:hover {
+    background: #FFF8E9;
+}
+
+/* Dark Mode */
+.dark .dashboard-table .dashboard-notification-title {
+    color: #E8EDF3;
+}
+
+.dark .dashboard-table .notification-unread-title {
+    color: #E8C878;
+}
+
+.dark .dashboard-table .notification-type,
+.dark .dashboard-table .notification-date {
+    color: #AAB6C4;
+}
+
+.dark .dashboard-table tbody tr.notification-unread-row {
+    background: rgba(198, 160, 82, .07);
+}
+
+.dark .dashboard-table tbody tr.notification-unread-row:hover {
+    background: rgba(198, 160, 82, .13);
+}

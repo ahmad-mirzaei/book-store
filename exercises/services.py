@@ -2,9 +2,11 @@
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Sum
+from django.urls import reverse
 from django.utils import timezone
 
 from .models import ExerciseSubmission, UserExerciseProgress
+from notifications.services import create_notification
 
 
 LEVEL_THRESHOLDS = {
@@ -102,5 +104,20 @@ def approve_submission(submission_id, reviewer):
 
     # محاسبه امتیازها و بررسی بازشدن سطح‌های بعدی
     get_user_exercise_progress(submission.user)
+
+    # اعلان تأیید پاسخ
+    create_notification(
+        recipient=submission.user,
+        title='پاسخ تمرین شما تأیید شد',
+        message=(
+            f'پاسخ شما برای تمرین «{submission.exercise.title}» '
+            f'تأیید شد و {submission.awarded_points} امتیاز دریافت کردید.'
+        ),
+        notification_type='exercise_approved',
+        target_url=reverse(
+            'exercises:exercise_detail',
+            kwargs={'slug': submission.exercise.slug}
+        ),
+    )
 
     return submission

@@ -1,12 +1,16 @@
 
 from django.contrib import admin, messages
+from django.db import transaction
 from django.db.models import Count
+from django.urls import reverse
 from django.utils.html import format_html
-from django.utils.translation import gettext_lazy as _
 
 from unfold.admin import ModelAdmin
 
 from .models import Category, Topic, Post, Vote, Notification
+from notifications.services import (
+    create_notification as create_site_notification,
+)
 
 
 # ==================================================
@@ -47,6 +51,39 @@ def text_preview(value, limit=65):
         value = value[:limit] + "..."
 
     return value
+
+
+# ==================================================
+# توابع ایجاد اعلان مرکزی
+# ==================================================
+
+def notify_topic_approved(topic):
+    create_site_notification(
+        recipient=topic.author,
+        title="پرسش شما تأیید شد",
+        message=f"پرسش «{topic.title}» توسط مدیریت تأیید شد.",
+        notification_type="forum_topic_approved",
+        target_url=reverse(
+            "forum:topic_detail",
+            kwargs={"slug": topic.slug},
+        ),
+    )
+
+
+def notify_post_approved(post):
+    create_site_notification(
+        recipient=post.author,
+        title="پاسخ شما تأیید شد",
+        message=(
+            f"پاسخ شما در موضوع «{post.topic.title}» "
+            "توسط مدیریت تأیید شد."
+        ),
+        notification_type="forum_post_approved",
+        target_url=reverse(
+            "forum:topic_detail",
+            kwargs={"slug": post.topic.slug},
+        ),
+    )
 
 
 # ==================================================
@@ -162,6 +199,21 @@ class TopicAdmin(ModelAdmin):
             _post_count=Count("posts")
         )
 
+    def save_model(self, request, obj, form, change):
+        was_approved = False
+
+        if change:
+            was_approved = Topic.objects.filter(
+                pk=obj.pk,
+                is_approved=True,
+            ).exists()
+
+        with transaction.atomic():
+            super().save_model(request, obj, form, change)
+
+            if obj.is_approved and not was_approved:
+                notify_topic_approved(obj)
+
     @admin.display(description="تعداد پاسخ‌ها", ordering="_post_count")
     def post_count(self, obj):
         return obj._post_count
@@ -189,7 +241,22 @@ class TopicAdmin(ModelAdmin):
 
     @admin.action(description="تأیید پرسش‌های انتخاب‌شده")
     def approve_topics(self, request, queryset):
-        updated = queryset.update(is_approved=True)
+        with transaction.atomic():
+            pending_topics = list(
+                queryset.filter(is_approved=False).select_related("author")
+            )
+
+            if pending_topics:
+                topic_ids = [topic.pk for topic in pending_topics]
+
+                queryset.model.objects.filter(
+                    pk__in=topic_ids
+                ).update(is_approved=True)
+
+                for topic in pending_topics:
+                    notify_topic_approved(topic)
+
+        updated = len(pending_topics)
 
         self.message_user(
             request,
@@ -300,6 +367,21 @@ class PostAdmin(ModelAdmin):
     date_hierarchy = "created_at"
     save_on_top = True
 
+    def save_model(self, request, obj, form, change):
+        was_approved = False
+
+        if change:
+            was_approved = Post.objects.filter(
+                pk=obj.pk,
+                is_approved=True,
+            ).exists()
+
+        with transaction.atomic():
+            super().save_model(request, obj, form, change)
+
+            if obj.is_approved and not was_approved:
+                notify_post_approved(obj)
+
     @admin.display(description="متن پاسخ")
     def content_preview(self, obj):
         return text_preview(obj.content or obj.code)
@@ -320,7 +402,25 @@ class PostAdmin(ModelAdmin):
 
     @admin.action(description="تأیید پاسخ‌های انتخاب‌شده")
     def approve_posts(self, request, queryset):
-        updated = queryset.update(is_approved=True)
+        with transaction.atomic():
+            pending_posts = list(
+                queryset.filter(is_approved=False).select_related(
+                    "author",
+                    "topic",
+                )
+            )
+
+            if pending_posts:
+                post_ids = [post.pk for post in pending_posts]
+
+                queryset.model.objects.filter(
+                    pk__in=post_ids
+                ).update(is_approved=True)
+
+                for post in pending_posts:
+                    notify_post_approved(post)
+
+        updated = len(pending_posts)
 
         self.message_user(
             request,
@@ -397,7 +497,7 @@ class VoteAdmin(ModelAdmin):
 
 
 # ==================================================
-# اعلان‌ها
+# اعلان‌های قدیمی انجمن
 # ==================================================
 
 @admin.register(Notification)

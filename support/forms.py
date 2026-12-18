@@ -26,13 +26,16 @@ class TicketCreateForm(forms.Form):
     message = forms.CharField(
         label="متن پیام",
         min_length=10,
+        error_messages={
+            "min_length": "متن پیام باید حداقل ۱۰ کاراکتر باشد.",
+            "required": "لطفاً متن پیام را وارد کنید.",
+        },
         widget=forms.Textarea(attrs={
             "class": "form-control",
             "rows": 6,
             "placeholder": "مشکل یا درخواست خود را توضیح دهید...",
         })
     )
-
 
 
 class TicketReplyForm(forms.Form):

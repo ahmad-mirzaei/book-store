@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+
+{% block title %}اعلان‌های من{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'notifications/css/notifications.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="notification-page">
+
+        <div class="notification-page-header">
+            <div>
+                <h2>اعلان‌های من</h2>
+                <p>آخرین رویدادها و اطلاع‌رسانی‌های حساب کاربری شما</p>
+            </div>
+
+            {% if notifications %}
+                <form method="post"
+                        action="{% url 'notifications:mark_all_as_read' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="notification-mark-all">
+                        خواندن همه اعلان‌ها
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+        <div class="notification-page-list">
+
+            {% for notification in notifications %}
+
+                <div class="notification-page-item
+                    {% if not notification.is_read %}unread{% endif %}">
+
+                    <div class="notification-page-content">
+                        <h5>{{ notification.title }}</h5>
+                        <p>{{ notification.message }}</p>
+
+                        <span>
+                            {{ notification.created_at|jformat:"%Y/%m/%d - %H:%M" }}
+                        </span>
+                    </div>
+
+                    {% if notification.target_url %}
+                        <form method="post"
+                                action="{% url 'notifications:mark_as_read' notification.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="notification-open">
+                                مشاهده
+                            </button>
+                        </form>
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="notification-page-empty">
+                    <i class="bi bi-bell-slash"></i>
+                    <p>هنوز اعلانی دریافت نکرده‌اید.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

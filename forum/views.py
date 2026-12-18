@@ -1,6 +1,5 @@
 
 import uuid
-
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -16,6 +15,7 @@ from django.db.models import (
     F,
     ExpressionWrapper,
 )
+from django.urls import reverse
 from django.db.models.functions import Coalesce
 from django.http import Http404, JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
@@ -265,6 +265,7 @@ def topic_list(request):
 # ایجاد سؤال
 # =====================================================
 
+
 @login_required
 def create_topic(request):
     """ایجاد موضوع جدید توسط کاربر"""
@@ -277,15 +278,51 @@ def create_topic(request):
             topic.author = request.user
             topic.save()
 
-            messages.success(
-                request,
-                "سؤال شما ثبت شد و پس از تأیید مدیر در انجمن نمایش داده می‌شود."
+            topic_url = reverse(
+                "forum:topic_detail",
+                kwargs={"slug": topic.slug}
             )
+
+            success_message = (
+                "سؤال شما ثبت شد و پس از تأیید مدیر "
+                "در انجمن نمایش داده می‌شود."
+            )
+
+            # پاسخ AJAX
+            if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+                return JsonResponse({
+                    "success": True,
+                    "message": success_message,
+                    "topic_url": topic_url,
+                })
+
+            # رفتار عادی فرم
+            messages.success(request, success_message)
 
             return redirect(
                 "forum:topic_detail",
                 slug=topic.slug
             )
+
+        # ارسال خطاهای اعتبارسنجی به AJAX
+        if request.headers.get("X-Requested-With") == "XMLHttpRequest":
+
+            errors = {
+                field: [str(error) for error in field_errors]
+                for field, field_errors in form.errors.items()
+                if field != "__all__"
+            }
+
+            non_field_errors = [
+                str(error)
+                for error in form.non_field_errors()
+            ]
+
+            return JsonResponse({
+                "success": False,
+                "errors": errors,
+                "message": " ".join(non_field_errors),
+            }, status=400)
 
     else:
         form = TopicForm()

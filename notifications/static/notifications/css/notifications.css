@@ -1,0 +1,364 @@
+
+/* =========================================
+   Notification Navbar
+========================================= */
+
+.notification-nav-item {
+    position: relative;
+}
+
+.site-navbar .header-menu .notification-nav-item {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+}
+
+.site-navbar .header-menu .notification-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    padding: 0 !important;
+    margin: 0;
+    color: #F4F1E9 !important;
+    font-size: 16px;
+    border-radius: 9px;
+    vertical-align: middle;
+}
+
+.site-navbar .header-menu .notification-link:hover {
+    color: #FF6B78 !important;
+    background: rgba(255, 255, 255, .08);
+}
+
+/* رنگ زنگوله هنگام وجود اعلان خوانده‌نشده */
+.site-navbar .header-menu .notification-link.has-unread,
+.site-navbar .header-menu .notification-link.has-unread:hover,
+.site-navbar .header-menu .notification-link.has-unread:focus,
+.site-navbar .header-menu .notification-link.has-unread:active {
+    color: #DC3545 !important;
+    background: rgba(220, 53, 69, .10) !important;
+}
+
+/* شمارنده اعلان */
+.site-navbar .header-menu .notification-link .notification-count {
+    position: absolute !important;
+    top: -5px !important;
+    left: -5px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    z-index: 10;
+
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #DC3545 !important;
+    color: #FFFFFF !important;
+
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    border: 2px solid #172B45;
+}
+
+/* =========================================
+   Notification Dropdown
+========================================= */
+
+.notification-dropdown {
+    width: 340px;
+    max-width: calc(100vw - 30px);
+    padding: 0;
+    margin-top: 12px !important;
+    border: 1px solid rgba(198, 160, 82, .35);
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+    direction: rtl;
+}
+
+.notification-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #172B45;
+    color: #F4F1E9;
+    font-weight: 700;
+}
+
+.notification-dropdown-header a {
+    color: #E7BD62;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.notification-dropdown-header a:hover {
+    color: #fff;
+}
+
+/* هر اعلان */
+.notification-item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px 15px;
+    border: 0;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    color: #263445;
+    text-align: right;
+    transition: background .2s ease;
+}
+
+.notification-item:hover {
+    background: #F8F5ED;
+}
+
+.notification-item.unread {
+    background: #FBF7EC;
+    border-right: 3px solid #C6A052;
+}
+
+.notification-item strong {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.notification-item small {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #596575;
+}
+
+.notification-item span {
+    align-self: flex-start;
+    font-size: 10px;
+    color: #9299A2;
+}
+
+/* وضعیت خالی */
+.notification-empty {
+    padding: 25px 12px;
+    text-align: center;
+    color: #7A8490;
+    font-size: 13px;
+}
+
+/* خواندن همه */
+.notification-footer {
+    padding: 10px;
+    text-align: center;
+    background: #F8F8F8;
+}
+
+.notification-footer button {
+    border: 0;
+    background: transparent;
+    color: #172B45;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.notification-footer button:hover {
+    color: #C6A052;
+}
+
+/* =========================================
+   Notifications Page
+========================================= */
+
+.notification-page {
+    direction: rtl;
+    max-width: 950px;
+    margin: 0 auto;
+    color: #263445;
+}
+
+/* سربرگ صفحه */
+.notification-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid rgba(198, 160, 82, .35);
+}
+
+.notification-page-header h2 {
+    margin: 0 0 8px;
+    color: #172B45;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.notification-page-header p {
+    margin: 0;
+    color: #7A8490;
+    font-size: 13px;
+}
+
+.notification-mark-all {
+    padding: 9px 16px;
+    border: 1px solid #C6A052;
+    border-radius: 8px;
+    background: #fff;
+    color: #172B45;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.notification-mark-all:hover {
+    background: #172B45;
+    color: #E7BD62;
+}
+
+/* فهرست اعلان‌ها */
+.notification-page-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.notification-page-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 20px;
+    border: 1px solid #E8E8E8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(23, 43, 69, .04);
+    transition: all .2s ease;
+}
+
+.notification-page-item:hover {
+    border-color: rgba(198, 160, 82, .6);
+    box-shadow: 0 5px 16px rgba(23, 43, 69, .08);
+}
+
+.notification-page-item.unread {
+    background: #FBF8F0;
+    border-right: 4px solid #C6A052;
+}
+
+.notification-page-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.notification-page-content h5 {
+    margin: 0 0 8px;
+    color: #172B45;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.notification-page-content p {
+    margin: 0 0 9px;
+    color: #596575;
+    font-size: 13px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.notification-page-content span {
+    color: #9299A2;
+    font-size: 11px;
+}
+
+.notification-open {
+    flex-shrink: 0;
+    padding: 8px 17px;
+    border: 0;
+    border-radius: 7px;
+    background: #172B45;
+    color: #E7BD62;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.notification-open:hover {
+    background: #C6A052;
+    color: #172B45;
+}
+
+/* حالت بدون اعلان */
+.notification-page-empty {
+    padding: 65px 15px;
+    border: 1px dashed #D8D8D8;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+    color: #7A8490;
+}
+
+.notification-page-empty i {
+    display: block;
+    margin-bottom: 15px;
+    color: #C6A052;
+    font-size: 38px;
+}
+
+.notification-page-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .site-navbar .header-menu .notification-nav-item {
+        width: 100%;
+    }
+
+    .site-navbar .header-menu .notification-link {
+        justify-content: center;
+        width: 42px;
+    }
+
+    .notification-dropdown {
+        margin-top: 5px !important;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .notification-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .notification-page-header h2 {
+        font-size: 20px;
+    }
+
+    .notification-page-item {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .notification-open {
+        width: 100%;
+    }
+}

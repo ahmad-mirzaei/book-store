@@ -118,6 +118,22 @@ main {
     color: var(--light-gold);
     background: rgba(255, 255, 255, 0.09);
 }
+/* رنگ ثابت زنگوله هنگام وجود اعلان خوانده‌نشده */
+.site-navbar .header-menu .notification-link.has-unread,
+.site-navbar .header-menu .notification-link.has-unread:link,
+.site-navbar .header-menu .notification-link.has-unread:visited,
+.site-navbar .header-menu .notification-link.has-unread:hover,
+.site-navbar .header-menu .notification-link.has-unread:focus,
+.site-navbar .header-menu .notification-link.has-unread:active {
+    color: #DC3545 !important;
+    background: transparent !important;
+}
+
+/* رنگ عدد اعلان */
+.site-navbar .header-menu .notification-link.has-unread .notification-count {
+    background: #DC3545 !important;
+    color: #FFFFFF !important;
+}
 
 .site-navbar .navbar-toggler {
     border: 1px solid var(--gold);

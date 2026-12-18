@@ -1,0 +1,47 @@
+
+{% load jformat %}
+
+<div class="detail-message
+    {% if message.sender_id == request.user.id %}
+        detail-message-user
+    {% elif message.sender.is_staff %}
+        detail-message-support
+    {% else %}
+        detail-message-other
+    {% endif %}">
+
+    <div class="detail-message-avatar">
+        {% if message.sender_id == request.user.id %}
+            <i class="bi bi-person-fill"></i>
+        {% elif message.sender.is_staff %}
+            <i class="bi bi-headset"></i>
+        {% else %}
+            <i class="bi bi-person-fill"></i>
+        {% endif %}
+    </div>
+
+    <div class="detail-message-content">
+
+        <div class="detail-message-header">
+            <strong>
+                {% if message.sender_id == request.user.id %}
+                    شما
+                {% elif message.sender.is_staff %}
+                    {{ message.sender.full_name|default:message.sender.phone }}
+                {% else %}
+                    پشتیبانی
+                {% endif %}
+            </strong>
+
+            <span>
+                {{ message.created_at|jformat:"%Y/%m/%d - %H:%M" }}
+            </span>
+        </div>
+
+        <div class="detail-message-text">
+            {{ message.message|linebreaksbr }}
+        </div>
+
+    </div>
+
+</div>

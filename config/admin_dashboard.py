@@ -1,10 +1,12 @@
 
 from django.contrib.auth import get_user_model
 from django.db.models import Sum, F, Q, Count
+from django.utils import timezone
 
 from books.models import Book, BookReview
 from orders.models import Order
 from forum.models import Topic, Post
+from notifications.models import Notification
 
 
 User = get_user_model()
@@ -74,6 +76,22 @@ def dashboard_callback(request, context):
     ).count()
 
     # ==================================================
+    # آمار اعلان‌ها
+    # ==================================================
+
+    notifications = Notification.objects.all()
+
+    notification_stats = notifications.aggregate(
+        total=Count("id"),
+        unread=Count("id", filter=Q(is_read=False)),
+        read=Count("id", filter=Q(is_read=True)),
+        today=Count(
+            "id",
+            filter=Q(created_at__date=timezone.localdate())
+        ),
+    )
+
+    # ==================================================
     # آخرین سفارش‌ها
     # ==================================================
 
@@ -84,6 +102,16 @@ def dashboard_callback(request, context):
 
     for order in recent_orders:
         order.total_amount = order.get_total_price()
+
+    # ==================================================
+    # آخرین اعلان‌ها
+    # ==================================================
+
+    recent_notifications = (
+        notifications
+        .select_related("recipient")
+        .order_by("-created_at")[:5]
+    )
 
     # ==================================================
     # ارسال اطلاعات به قالب
@@ -114,6 +142,13 @@ def dashboard_callback(request, context):
         # محتوای تأییدنشده
         "pending_reviews": pending_reviews,
         "pending_topics": pending_topics,
+
+        # اعلان‌ها
+        "total_notifications": notification_stats["total"],
+        "unread_notifications": notification_stats["unread"],
+        "read_notifications": notification_stats["read"],
+        "today_notifications": notification_stats["today"],
+        "recent_notifications": recent_notifications,
 
         # آخرین سفارش‌ها
         "recent_orders": recent_orders,

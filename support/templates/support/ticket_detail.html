@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% load static %}
 {% load jformat %}
@@ -12,7 +13,6 @@
 
 <div class="container py-5 support-detail-page" dir="rtl">
 
-    <!-- Header -->
     <div class="detail-header">
         <div>
             <span class="detail-eyebrow">CUSTOMER SUPPORT</span>
@@ -26,7 +26,6 @@
         </a>
     </div>
 
-    <!-- Ticket Information -->
     <div class="detail-ticket-card">
 
         <div class="detail-ticket-top">
@@ -35,7 +34,8 @@
                 <h2>{{ ticket.subject }}</h2>
             </div>
 
-            <span class="detail-status detail-status-{{ ticket.status }}">
+            <span id="ticket-status"
+                  class="detail-status detail-status-{{ ticket.status }}">
                 {{ ticket.get_status_display }}
             </span>
         </div>
@@ -65,7 +65,6 @@
         </div>
     </div>
 
-    <!-- Conversation -->
     <div class="detail-conversation">
 
         <div class="detail-section-heading">
@@ -74,62 +73,15 @@
                 <p>تمام پیام‌های ردوبدل‌شده در این درخواست</p>
             </div>
 
-            <span class="detail-message-count">
+            <span class="detail-message-count" id="detail-message-count">
                 {{ ticket.messages.count }} پیام
             </span>
         </div>
 
-        <div class="detail-message-list">
+        <div class="detail-message-list" id="detail-message-list">
 
             {% for message in ticket.messages.all %}
-                
-                <div class="detail-message
-                    {% if message.sender_id == request.user.id %}
-                        detail-message-user
-                    {% elif message.sender.is_staff %}
-                        detail-message-support 
-                    {% else %}
-                        detail-message-other
-                    {% endif %}">
-
-
-                    <div class="detail-message-avatar">
-                        {% if message.sender_id == request.user.id %}
-                            <i class="bi bi-person-fill"></i>
-                        {% elif message.sender.is_staff %} 
-                            <i class="bi bi-headset"></i>
-                        {% else %} 
-                            <i class="bi bi-person-fill"></i> 
-                        {% endif %}
-                    </div>
-
-                    
-                    <div class="detail-message-content">
-
-                        <div class="detail-message-header">
-                            <strong>
-                                {% if message.sender_id == request.user.id %}
-                                    شما
-                                {% elif message.sender.is_staff %}
-                                    {{ message.sender.full_name|default:message.sender.phone }}
-                                {% else %}
-                                    پشتیبانی
-                                {% endif %}
-                            </strong>
-
-                            <span>
-                                {{ message.created_at|jformat:"%Y/%m/%d - %H:%M" }}
-                            </span>
-                        </div>
-
-                        <div class="detail-message-text">
-                            {{ message.message|linebreaksbr }}
-                        </div>
-
-                    </div>
-
-                </div>
-
+                {% include "support/partials/ticket_message.html" with message=message %}
             {% empty %}
 
                 <div class="detail-empty">
@@ -143,7 +95,6 @@
         </div>
     </div>
 
-    <!-- Reply Form -->
     {% if ticket.status != "closed" %}
 
         <div class="detail-reply-card">
@@ -155,25 +106,34 @@
                 </div>
             </div>
 
-            <form method="post">
+            <form method="post"
+                  id="ticket-reply-form"
+                  data-ajax-form="reply">
+
                 {% csrf_token %}
 
                 <div class="detail-reply-field">
+
                     {{ reply_form.message }}
+
+                    <div class="ajax-field-errors" data-error-for="message"></div>
 
                     {% for error in reply_form.message.errors %}
                         <div class="detail-error">{{ error }}</div>
                     {% endfor %}
+
                 </div>
 
                 <div class="detail-reply-actions">
                     <span>پاسخ شما در تاریخچه همین تیکت ثبت می‌شود.</span>
 
                     <button type="submit" class="detail-send-btn">
-                        ارسال پیام
-                        <span>←</span>
+                        <span class="submit-text">ارسال پیام</span>
+                        <span class="submit-arrow">←</span>
                     </button>
                 </div>
+
+                <div class="ajax-general-error" role="alert"></div>
 
             </form>
         </div>
@@ -192,4 +152,8 @@
 
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
+<script defer src="{% static 'support/js/ticket_ajax.js' %}"></script>
 {% endblock %}

@@ -1,25 +1,85 @@
-
-/* صفحه ورود کاربران */
+/* =====================================
+   صفحه ورود کاربران
+===================================== */
 
 .auth-page {
     direction: rtl;
+    position: relative;
+    isolation: isolate;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 55px 16px 70px;
-    min-height: 580px;
-    background: #f4f6f9;
+    padding: 65px 16px 75px;
+    min-height: 620px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(198, 160, 82, 0.13),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(23, 43, 69, 0.09),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #F4F1E9 0%,
+            #FFFFFF 50%,
+            #F1F3F6 100%
+        );
 }
 
+/* تزئینات پس‌زمینه */
+.auth-page::before,
+.auth-page::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.auth-page::before {
+    width: 280px;
+    height: 280px;
+    top: -130px;
+    right: -90px;
+    border: 1px solid rgba(198, 160, 82, 0.20);
+}
+
+.auth-page::after {
+    width: 350px;
+    height: 350px;
+    bottom: -190px;
+    left: -120px;
+    border: 1px solid rgba(23, 43, 69, 0.10);
+}
+
+
+/* =====================================
+   کارت ورود
+===================================== */
+
 .auth-card {
+    position: relative;
     width: 100%;
     max-width: 440px;
-    padding: 26px 36px;
-    background: #fff;
-    border: 1px solid #e8ebf0;
+    padding: 28px 36px;
+    background: #FFFFFF;
+    border: 1px solid rgba(198, 160, 82, 0.22);
     border-radius: 20px;
-    box-shadow: 0 12px 40px rgba(23, 43, 69, 0.08);
+    box-shadow:
+        0 15px 45px rgba(23, 43, 69, 0.09),
+        0 2px 8px rgba(23, 43, 69, 0.03);
 }
+
+
+/* =====================================
+   برند و لوگو
+===================================== */
 
 .auth-brand {
     display: flex;
@@ -27,7 +87,7 @@
     align-items: center;
     gap: 9px;
     margin-bottom: 20px;
-    color: #172b45;
+    color: #172B45;
     font-size: 15px;
     font-weight: 700;
 }
@@ -38,24 +98,34 @@
     object-fit: contain;
 }
 
+
+/* =====================================
+   عنوان صفحه
+===================================== */
+
 .auth-heading {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 .auth-heading h1 {
-    color: #172b45;
+    color: #172B45;
     font-size: 25px;
     font-weight: 800;
     margin-bottom: 10px;
 }
 
 .auth-heading p {
-    color: #84909f;
+    color: #84909F;
     font-size: 13px;
     margin: 0;
     line-height: 1.9;
 }
+
+
+/* =====================================
+   فرم ورود
+===================================== */
 
 .auth-form {
     display: flex;
@@ -66,7 +136,7 @@
 .auth-field label {
     display: block;
     margin-bottom: 9px;
-    color: #34445a;
+    color: #34445A;
     font-size: 13px;
     font-weight: 700;
 }
@@ -76,25 +146,33 @@
     width: 100%;
     height: 49px;
     padding: 0 14px;
-    border: 1px solid #dfe4eb;
+    border: 1px solid #DFE4EB;
     border-radius: 10px;
-    background: #fafbfd;
+    background: #FAFBFD;
     color: #263445;
     font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: border-color .2s, box-shadow .2s, background .2s;
+    transition:
+        border-color .2s,
+        box-shadow .2s,
+        background .2s;
 }
 
 .auth-field input:focus {
-    border-color: #c6a052;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(198, 160, 82, .13);
+    border-color: #C6A052;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, 0.13);
 }
 
 .auth-field input::placeholder {
-    color: #aab2bd;
+    color: #AAB2BD;
 }
+
+
+/* =====================================
+   دکمه ورود
+===================================== */
 
 .auth-submit-btn {
     width: 100%;
@@ -102,61 +180,93 @@
     margin-top: 5px;
     border: none;
     border-radius: 10px;
-    background: #172b45;
-    color: #fff;
+    background: #172B45;
+    color: #FFFFFF;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: background .2s, transform .2s;
+    transition:
+        background .2s,
+        transform .2s,
+        box-shadow .2s;
 }
 
 .auth-submit-btn:hover {
-    background: #243f60;
+    background: #243F60;
     transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(23, 43, 69, 0.15);
 }
+
+
+/* =====================================
+   پیام‌های خطا
+===================================== */
 
 .auth-error {
     display: flex;
     flex-direction: column;
     gap: 4px;
     margin-top: 7px;
-    color: #c0392b;
+    color: #C0392B;
     font-size: 12px;
 }
 
 .auth-general-error {
     padding: 11px 13px;
+    border: 1px solid #F3D0CD;
     border-radius: 8px;
-    background: #fff1f0;
+    background: #FFF1F0;
 }
+
+
+/* =====================================
+   لینک‌های پایین فرم
+===================================== */
 
 .auth-links {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 19px;
-    margin-top: 18px;
+    margin-top: 20px;
     font-size: 12px;
 }
 
 .auth-links a {
-    color: #a17b32;
+    color: #A17B32;
     text-decoration: none;
     font-weight: 700;
+    transition: color .2s;
 }
 
 .auth-links a:hover {
-    color: #172b45;
+    color: #172B45;
 }
 
 .auth-register {
-    color: #7d8794;
+    color: #7D8794;
 }
 
+
+/* =====================================
+   چپ‌چین شدن رمز عبور
+===================================== */
+
+.auth-field input[type="password"] {
+    direction: ltr;
+    text-align: left;
+}
+
+
+/* =====================================
+   نمایش در موبایل
+===================================== */
+
 @media (max-width: 480px) {
+
     .auth-page {
-        padding: 30px 14px 45px;
+        padding: 35px 14px 45px;
         min-height: auto;
     }
 
@@ -168,11 +278,58 @@
     .auth-heading h1 {
         font-size: 22px;
     }
+
+    .auth-page::before {
+        width: 200px;
+        height: 200px;
+    }
+
+    .auth-page::after {
+        width: 240px;
+        height: 240px;
+    }
+
+}
+
+/* یکدست شدن پس‌زمینه صفحه ورود */
+body:has(.auth-page) {
+    background: #F4F1E9 !important;
+}
+
+body:has(.auth-page) main {
+    background: #F4F1E9 !important;
+}
+
+.auth-page {
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(198, 160, 82, 0.13),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(23, 43, 69, 0.09),
+            transparent 32%
+        ),
+        linear-gradient(
+            135deg,
+            #F4F1E9 0%,
+            #FFFFFF 50%,
+            #F4F1E9 100%
+        );
 }
 
 
-/* چپ‌چین شدن رمز عبور */
-.auth-field input[type="password"] {
-    direction: ltr;
-    text-align: left;
+/* پس‌زمینه یکدست صفحه ورود */
+body:has(.auth-page) main {
+    background-color: transparent !important;
+}
+
+body:has(.auth-page) {
+    background-color: #F4F1E9;
+}
+
+.auth-page {
+    background: transparent;
 }

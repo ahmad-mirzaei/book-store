@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% load static %}
 
@@ -36,14 +37,21 @@
                 </div>
             </div>
 
-            <form method="post">
+            <div id="ticket-create-result" hidden></div>
+
+            <form method="post" id="ticket-create-form"
+                data-ajax-form="create" novalidate>
                 {% csrf_token %}
 
                 <div class="create-field">
                     <label for="{{ form.subject.id_for_label }}">
                         {{ form.subject.label }}
                     </label>
+
                     {{ form.subject }}
+
+                    <div class="ajax-field-errors" data-error-for="subject"></div>
+
                     {% for error in form.subject.errors %}
                         <div class="create-error">{{ error }}</div>
                     {% endfor %}
@@ -53,7 +61,11 @@
                     <label for="{{ form.category.id_for_label }}">
                         {{ form.category.label }}
                     </label>
+
                     {{ form.category }}
+
+                    <div class="ajax-field-errors" data-error-for="category"></div>
+
                     {% for error in form.category.errors %}
                         <div class="create-error">{{ error }}</div>
                     {% endfor %}
@@ -63,23 +75,30 @@
                     <label for="{{ form.message.id_for_label }}">
                         {{ form.message.label }}
                     </label>
+
                     {{ form.message }}
+
+                    <div class="ajax-field-errors" data-error-for="message"></div>
+
                     {% for error in form.message.errors %}
                         <div class="create-error">{{ error }}</div>
                     {% endfor %}
+
                     <small>حداقل ۱۰ کاراکتر وارد کنید.</small>
                 </div>
 
                 <div class="create-actions">
                     <button type="submit" class="create-submit-btn">
-                        ارسال تیکت
-                        <span>←</span>
+                        <span class="submit-text">ارسال تیکت</span>
+                        <span class="submit-arrow">←</span>
                     </button>
 
                     <a href="{% url 'support:ticket_list' %}" class="create-cancel-btn">
                         انصراف
                     </a>
                 </div>
+
+                <div class="ajax-general-error" role="alert"></div>
 
             </form>
         </div>
@@ -104,4 +123,8 @@
 
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'support/js/ticket_ajax.js' %}"></script>
 {% endblock %}

@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     'accounts',
     'config.project_apps.PersianAxesConfig',
     "support.apps.SupportConfig",
+    'notifications',
 
 ]
 
@@ -86,6 +87,7 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'config.urls'
 
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -100,6 +102,7 @@ TEMPLATES = [
                 'forum.context_processors.latest_forum_topic',
                 'forum.context_processors.latest_topics',
                 'forum.context_processors.site_statistics',
+                'notifications.context_processors.notification_context',
             ],
         },
     },
