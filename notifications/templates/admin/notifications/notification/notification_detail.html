@@ -1,0 +1,162 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% load jformat %}
+
+{% block title %}{{ title }} | پنل مدیریت{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'notifications/css/admin/notification_detail.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+
+<div class="notification-detail-page">
+
+    <!-- Header -->
+    <div class="notification-detail-header">
+        <div>
+            <span class="notification-detail-eyebrow">NOTIFICATION MANAGEMENT</span>
+            <h1>جزئیات اعلان</h1>
+            <p>مشاهده اطلاعات و مشخصات کامل اعلان</p>
+        </div>
+
+        <div class="notification-detail-actions">
+            <a href="{{ changelist_url }}" class="notification-back-btn">
+                <span class="material-symbols-outlined">arrow_back</span>
+                بازگشت به فهرست
+            </a>
+
+            {% if has_change_permission %}
+                <a href="{{ change_url }}" class="notification-edit-btn">
+                    <span class="material-symbols-outlined">edit</span>
+                    ویرایش اعلان
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="notification-detail-grid">
+
+        <!-- Notification Content -->
+        <section class="notification-detail-card notification-main-card">
+
+            <div class="notification-card-heading">
+                <span class="material-symbols-outlined">notifications</span>
+                <h2>محتوای اعلان</h2>
+            </div>
+
+            <div class="notification-title-section">
+                <span class="notification-field-label">عنوان اعلان</span>
+                <h3>{{ notification.title }}</h3>
+            </div>
+
+            <div class="notification-message-section">
+                <span class="notification-field-label">متن اعلان</span>
+                <div class="notification-message">
+                    {{ notification.message|linebreaksbr }}
+                </div>
+            </div>
+
+            {% if notification.target_url %}
+                <div class="notification-target-section">
+                    <span class="notification-field-label">لینک مقصد</span>
+
+                    <div class="notification-target-link" dir="ltr">
+                        {{ notification.target_url }}
+                    </div>
+
+                    <a href="{{ notification.target_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="notification-target-btn">
+                        <span class="material-symbols-outlined">open_in_new</span>
+                        مشاهده مقصد اعلان
+                    </a>
+                </div>
+            {% endif %}
+
+        </section>
+
+        <!-- Recipient Information -->
+        <section class="notification-detail-card">
+
+            <div class="notification-card-heading">
+                <span class="material-symbols-outlined">person</span>
+                <h2>اطلاعات دریافت‌کننده</h2>
+            </div>
+
+            <div class="notification-info-item">
+                <span class="notification-field-label">نام و نام خانوادگی</span>
+                <strong>
+                    {{ notification.recipient.full_name|default:"ثبت نشده" }}
+                </strong>
+            </div>
+
+            <div class="notification-info-item">
+                <span class="notification-field-label">شماره موبایل</span>
+                <strong dir="ltr">
+                    {{ notification.recipient.phone }}
+                </strong>
+            </div>
+
+            <div class="notification-info-item">
+                <span class="notification-field-label">شناسه کاربر</span>
+                <strong>#{{ notification.recipient_id }}</strong>
+            </div>
+
+        </section>
+
+        <!-- Notification Specifications -->
+        <section class="notification-detail-card">
+
+            <div class="notification-card-heading">
+                <span class="material-symbols-outlined">info</span>
+                <h2>مشخصات اعلان</h2>
+            </div>
+
+            <div class="notification-info-item">
+                <span class="notification-field-label">شناسه اعلان</span>
+                <strong>#{{ notification.pk }}</strong>
+            </div>
+
+            <div class="notification-info-item">
+                <span class="notification-field-label">نوع اعلان</span>
+                <strong>
+                    {{ notification.get_notification_type_display }}
+                </strong>
+            </div>
+
+            <div class="notification-info-item">
+                <span class="notification-field-label">وضعیت خوانده‌شدن</span>
+
+                {% if notification.is_read %}
+                    <span class="notification-status notification-status-read">
+                        <span class="material-symbols-outlined">check_circle</span>
+                        خوانده‌شده
+                    </span>
+                {% else %}
+                    <span class="notification-status notification-status-unread">
+                        <span class="material-symbols-outlined">mark_email_unread</span>
+                        خوانده‌نشده
+                    </span>
+                {% endif %}
+            </div>
+
+            <div class="notification-info-item">
+                <span class="notification-field-label">تاریخ ایجاد</span>
+                <strong>
+                    {{ notification.created_at|jformat:"%Y/%m/%d - %H:%M" }}
+                </strong>
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

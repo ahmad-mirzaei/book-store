@@ -4,7 +4,7 @@
 
 {% block extrastyle %}
     {{ block.super }}
-    <link rel="stylesheet" href="{% static 'css/admin_login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/admin_login.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -30,7 +30,7 @@
         <input type="hidden" name="next" value="{{ next }}">
 
         <div class="admin-auth-field">
-            <label for="{{ form.username.id_for_label }}">نام کاربری</label>
+            <label for="{{ form.username.id_for_label }}">شماره موبایل</label>
             {{ form.username }}
         </div>
 

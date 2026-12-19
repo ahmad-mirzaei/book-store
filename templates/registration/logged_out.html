@@ -1,0 +1,43 @@
+
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}خروج از پنل مدیریت{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin/admin_login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-auth-container">
+
+    <div class="admin-auth-brand">
+        <img src="{% static 'images/community-logo.svg' %}" alt="Python">
+        <p>پایتون، فراتر از کد</p>
+    </div>
+
+    <h2>با موفقیت خارج شدید</h2>
+
+    <p class="admin-logout-message">
+        از اینکه از پنل مدیریت استفاده کردید سپاسگزاریم.
+    </p>
+
+    <a href="{% url 'admin:login' %}"
+        class="admin-auth-button admin-logout-button">
+        ورود مجدد به پنل مدیریت
+    </a>
+
+    <a href="/"
+        class="admin-logout-home">
+        بازگشت به سایت
+    </a>
+
+    <p class="admin-auth-footer">
+        دسترسی محدود به مدیران و پشتیبانان سایت
+    </p>
+
+</div>
+
+{% endblock %}

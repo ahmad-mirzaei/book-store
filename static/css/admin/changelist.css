@@ -21,8 +21,8 @@
 ========================================= */
 
 #result_list thead th {
-    background: #172B45 !important;
-    color: #FFFFFF !important;
+    background: #F4F1E9 !important;
+    color: #172B45 !important;
     font-size: 12px;
     font-weight: 800 !important;
     padding: 15px 12px !important;
@@ -32,19 +32,20 @@
     border-bottom: 2px solid #C6A052 !important;
 }
 
-#result_list thead th a {
-    color: #FFFFFF !important;
-    font-weight: 800;
+#result_list thead th a,
+#result_list thead th .text {
+    color: #172B45 !important;
+    font-weight: 800 !important;
     text-decoration: none;
     transition: color .2s ease;
 }
 
 #result_list thead th a:hover {
-    color: #E7BD62 !important;
+    color: #C6A052 !important;
 }
 
 #result_list thead th .material-symbols-outlined {
-    color: #E7BD62 !important;
+    color: #C6A052 !important;
 }
 
 #result_list thead th:first-child {
@@ -74,7 +75,7 @@
 
 #result_list tbody td,
 #result_list tbody th {
-    color: #344256;
+    color: #344256 !important;
     font-size: 12px;
     padding: 12px !important;
     vertical-align: middle !important;
@@ -206,6 +207,7 @@
 
 /* =========================================
    9. وضعیت فعال / غیرفعال
+   حفظ ظاهر اصلی Unfold با رنگ آبی Bootstrap
 ========================================= */
 
 #result_list .field-is_active {
@@ -213,10 +215,19 @@
     text-align: center !important;
 }
 
-#result_list .field-is_active input[type="checkbox"] {
+#result_list tbody td.field-is_active input[type="checkbox"] {
     margin: 0 auto;
     cursor: pointer;
 }
+
+/* حالت فعال - آبی Bootstrap */
+#result_list tbody td.field-is_active input[type="checkbox"]:checked,
+#result_list tbody td.field-is_active input[type="checkbox"]:checked:hover {
+    background-color: #0d6efd !important;
+    border-color: #0d6efd !important;
+}
+
+/* حالت غیرفعال - حفظ رنگ پیش‌فرض Unfold */
 
 /* =========================================
    10. تاریخ ایجاد
@@ -226,11 +237,12 @@
     min-width: 170px;
     white-space: nowrap;
     font-size: 11px !important;
-    color: #64748B;
+    color: #64748B !important;
 }
 
 /* =========================================
-   11. چک‌باکس انتخاب
+   11. چک‌باکس انتخاب ردیف و انتخاب همه
+   فقط این چک‌باکس‌ها سفارشی می‌شوند
 ========================================= */
 
 #result_list .action-checkbox-column,
@@ -240,12 +252,58 @@
     text-align: center !important;
 }
 
-#result_list input[type="checkbox"] {
+#result_list .action-checkbox input[type="checkbox"],
+#result_list th.action-checkbox-column input[type="checkbox"],
+#action-toggle {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border: 2px solid #263548 !important;
+    border-radius: 5px !important;
+    background: #FFFFFF !important;
+    opacity: 1 !important;
+    position: relative !important;
+    vertical-align: middle;
     cursor: pointer;
+    box-shadow: none !important;
+}
+
+/* انتخاب‌شده - تم روشن */
+#result_list .action-checkbox input[type="checkbox"]:checked,
+#result_list th.action-checkbox-column input[type="checkbox"]:checked,
+#action-toggle:checked {
+    background: #C6A052 !important;
+    border-color: #C6A052 !important;
+}
+
+/* علامت تیک */
+#result_list .action-checkbox input[type="checkbox"]:checked::after,
+#result_list th.action-checkbox-column input[type="checkbox"]:checked::after,
+#action-toggle:checked::after {
+    content: "" !important;
+    position: absolute;
+    left: 4px;
+    top: 0;
+    width: 5px;
+    height: 10px;
+    border: solid #FFFFFF !important;
+    border-width: 0 2px 2px 0 !important;
+    transform: rotate(45deg);
+}
+
+/* Hover */
+#result_list .action-checkbox input[type="checkbox"]:hover,
+#result_list th.action-checkbox-column input[type="checkbox"]:hover,
+#action-toggle:hover {
+    border-color: #C6A052 !important;
 }
 
 /* =========================================
-   12. حالت تاریک
+   12. حالت تاریک جدول
 ========================================= */
 
 .dark #result_list {
@@ -254,17 +312,18 @@
 }
 
 .dark #result_list thead th {
-    background: #111C2B !important;
-    color: #F1F5F9 !important;
+    background: #263548 !important;
+    color: #E7BD62 !important;
     border-bottom-color: #C6A052 !important;
 }
 
-.dark #result_list thead th a {
-    color: #F1F5F9 !important;
+.dark #result_list thead th a,
+.dark #result_list thead th .text {
+    color: #E7BD62 !important;
 }
 
 .dark #result_list thead th a:hover {
-    color: #E7BD62 !important;
+    color: #FFFFFF !important;
 }
 
 .dark #result_list tbody tr,
@@ -282,7 +341,7 @@
 
 .dark #result_list tbody td,
 .dark #result_list tbody th {
-    color: #CBD5E1;
+    color: #CBD5E1 !important;
     border-top-color: #2D4055 !important;
 }
 
@@ -306,19 +365,39 @@
 }
 
 .dark #result_list .field-created_at {
-    color: #94A3B8;
+    color: #94A3B8 !important;
 }
 
 .dark #result_list .field-cover_preview img {
     border-color: #405168 !important;
 }
 
+/* چک‌باکس انتخاب ردیف و همه - تم تاریک */
+.dark #result_list .action-checkbox input[type="checkbox"],
+.dark #result_list th.action-checkbox-column input[type="checkbox"],
+.dark #action-toggle {
+    background: #263548 !important;
+    border: 2px solid #E7BD62 !important;
+}
+
+.dark #result_list .action-checkbox input[type="checkbox"]:checked,
+.dark #result_list th.action-checkbox-column input[type="checkbox"]:checked,
+.dark #action-toggle:checked {
+    background: #E7BD62 !important;
+    border-color: #E7BD62 !important;
+}
+
+.dark #result_list .action-checkbox input[type="checkbox"]:checked::after,
+.dark #result_list th.action-checkbox-column input[type="checkbox"]:checked::after,
+.dark #action-toggle:checked::after {
+    border-color: #172B45 !important;
+}
+
 /* =========================================
-   13. واکنش‌گرایی
+   13. واکنش‌گرایی جدول
 ========================================= */
 
 @media (max-width: 768px) {
-
     #result_list {
         min-width: 1050px;
     }
@@ -341,250 +420,341 @@
 }
 
 /* =========================================
-   Light Mode - Changelist Visibility Fix
+   14. اسکرول افقی جدول
 ========================================= */
 
-/* عنوان ستون‌ها */
-html:not(.dark) #result_list thead th,
-html:not(.dark) #result_list thead th a {
-    color: #FFFFFF !important;
+.rounded-default.overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #C6A052 #F4F1E9;
 }
 
-/* عنوان کتاب‌ها و لینک‌ها */
-html:not(.dark) #result_list .field-title,
-html:not(.dark) #result_list .field-title a {
-    color: #172B45 !important;
+.rounded-default.overflow-x-auto::-webkit-scrollbar {
+    height: 8px;
 }
 
-/* متن سایر ستون‌ها */
-html:not(.dark) #result_list tbody td,
-html:not(.dark) #result_list tbody th {
-    color: #344256 !important;
+.rounded-default.overflow-x-auto::-webkit-scrollbar-track {
+    background: #F4F1E9;
+    border-radius: 10px;
 }
 
-/* چک‌باکس انتخاب گروهی و انتخاب ردیف */
-html:not(.dark) #result_list input[type="checkbox"],
-html:not(.dark) #action-toggle {
-    accent-color: #172B45 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    cursor: pointer;
+.rounded-default.overflow-x-auto::-webkit-scrollbar-thumb {
+    background: #C6A052;
+    border-radius: 10px;
 }
 
-/* پس‌زمینه چک‌باکس‌ها */
-html:not(.dark) #result_list input[type="checkbox"],
-html:not(.dark) #action-toggle {
-    background-color: #FFFFFF !important;
-    border-color: #71849A !important;
+.dark .rounded-default.overflow-x-auto {
+    scrollbar-color: #C6A052 #263548;
 }
 
-/* عنوان‌های صفحه فهرست */
-html:not(.dark) #content-main h1,
-html:not(.dark) #content-main h2,
-html:not(.dark) #content-main h3 {
-    color: #172B45 !important;
-}
-
-/* متن سربرگ جدول */
-html:not(.dark) #result_list thead th {
-    background-color: #172B45 !important;
-}
-
-/* لینک‌های عمومی صفحه فهرست */
-html:not(.dark) #content-main a {
-    color: #172B45;
-}
-
-/* چک‌باکس انتخاب گروهی در تم روشن */
-html:not(.dark) #result_list thead input[type="checkbox"],
-html:not(.dark) #action-toggle {
-    appearance: none !important;
-    -webkit-appearance: none !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    border: 2px solid #172B45 !important;
-    border-radius: 4px !important;
-    background: #FFFFFF !important;
-    opacity: 1 !important;
-    cursor: pointer;
-    position: relative;
-    vertical-align: middle;
-}
-
-/* حالت انتخاب‌شده */
-html:not(.dark) #result_list thead input[type="checkbox"]:checked,
-html:not(.dark) #action-toggle:checked {
-    background: #C6A052 !important;
-    border-color: #C6A052 !important;
-}
-
-/* علامت تیک */
-html:not(.dark) #result_list thead input[type="checkbox"]:checked::after,
-html:not(.dark) #action-toggle:checked::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 0;
-    width: 5px;
-    height: 10px;
-    border: solid #FFFFFF;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
+.dark .rounded-default.overflow-x-auto::-webkit-scrollbar-track {
+    background: #263548;
 }
 
 /* =========================================
-   Light Mode - All Checkboxes
+   15. نوار عملیات گروهی
 ========================================= */
 
-html:not(.dark) #result_list input[type="checkbox"],
-html:not(.dark) #action-toggle {
-    appearance: none !important;
-    -webkit-appearance: none !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    border: 2px solid #71849A !important;
-    border-radius: 4px !important;
-    background: #FFFFFF !important;
-    opacity: 1 !important;
-    cursor: pointer;
-    position: relative;
-    vertical-align: middle;
+.admin-bulk-actions {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-/* حالت انتخاب‌شده */
-html:not(.dark) #result_list input[type="checkbox"]:checked,
-html:not(.dark) #action-toggle:checked {
+.admin-bulk-actions .changelist-actions,
+.admin-bulk-actions .actions {
+    min-width: 0;
+    width: 100%;
+}
+
+.admin-bulk-actions .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-bulk-actions .actions > div {
+    min-width: 180px;
+    flex: 1 1 220px;
+}
+
+.admin-bulk-actions select {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.admin-bulk-actions .actions button {
+    flex: 0 0 auto;
+    min-height: 40px;
     background: #172B45 !important;
-    border-color: #FFFFFF !important;
+    color: #FFFFFF !important;
+    border: 1px solid #172B45 !important;
+    border-radius: 8px !important;
+    padding: 9px 22px !important;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 5px rgba(23, 43, 69, .15);
+    transition: all .2s ease;
 }
 
-/* علامت تیک سفید */
-html:not(.dark) #result_list input[type="checkbox"]:checked::after,
-html:not(.dark) #action-toggle:checked::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 0;
-    width: 5px;
-    height: 10px;
-    border: solid #FFFFFF;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-}
-
-/* حالت هاور */
-html:not(.dark) #result_list input[type="checkbox"]:hover,
-html:not(.dark) #action-toggle:hover {
-    border-color: #C6A052 !important;
-}
-
-/* =========================================
-   Books Changelist - Table Headers
-========================================= */
-
-/* Light Mode */
-html:not(.dark) #result_list thead th {
-    background: #F4F1E9 !important;
-    border-bottom: 2px solid #C6A052 !important;
-}
-
-html:not(.dark) #result_list thead th,
-html:not(.dark) #result_list thead th a,
-html:not(.dark) #result_list thead th .text {
-    color: #172B45 !important;
-    font-weight: 800 !important;
-}
-
-/* Dark Mode */
-.dark #result_list thead th {
-    background: #263548 !important;
-    border-bottom: 2px solid #C6A052 !important;
-}
-
-.dark #result_list thead th,
-.dark #result_list thead th a,
-.dark #result_list thead th .text {
-    color: #E7BD62 !important;
-    font-weight: 800 !important;
-}
-
-/* Hover */
-#result_list thead th a:hover {
-    color: #C6A052 !important;
-}
-
-/* =========================================
-   Golden Checkboxes - Both Themes
-========================================= */
-
-/* Light Mode */
-html:not(.dark) #result_list input[type="checkbox"],
-html:not(.dark) #action-toggle {
-    appearance: none !important;
-    -webkit-appearance: none !important;
-    background: #FFFFFF !important;
-    border: 2px solid #263548 !important;
-    border-radius: 5px !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    opacity: 1 !important;
-    position: relative !important;
-    cursor: pointer;
-}
-
-html:not(.dark) #result_list input[type="checkbox"]:checked,
-html:not(.dark) #action-toggle:checked {
+.admin-bulk-actions .actions button:hover {
     background: #C6A052 !important;
+    color: #172B45 !important;
     border-color: #C6A052 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(198, 160, 82, .25);
 }
 
-html:not(.dark) #result_list input[type="checkbox"]:checked::after,
-html:not(.dark) #action-toggle:checked::after {
-    content: "" !important;
-    position: absolute;
-    left: 4px;
-    top: 0;
-    width: 5px;
-    height: 10px;
-    border: solid #FFFFFF !important;
-    border-width: 0 2px 2px 0 !important;
-    transform: rotate(45deg);
+.admin-bulk-actions .actions button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.admin-bulk-actions .action-counter {
+    flex: 1 1 150px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 13px;
 }
 
 /* Dark Mode */
-.dark #result_list input[type="checkbox"],
-.dark #action-toggle {
-    appearance: none !important;
-    -webkit-appearance: none !important;
-    background: #263548 !important;
-    border: 2px solid #E7BD62 !important;
-    border-radius: 5px !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    opacity: 1 !important;
-    position: relative !important;
-    cursor: pointer;
+.dark .admin-bulk-actions .actions button {
+    background: #C6A052 !important;
+    color: #172B45 !important;
+    border-color: #C6A052 !important;
 }
 
-.dark #result_list input[type="checkbox"]:checked,
-.dark #action-toggle:checked {
+.dark .admin-bulk-actions .actions button:hover {
     background: #E7BD62 !important;
     border-color: #E7BD62 !important;
 }
 
-.dark #result_list input[type="checkbox"]:checked::after,
-.dark #action-toggle:checked::after {
-    content: "" !important;
-    position: absolute;
-    left: 4px;
-    top: 0;
-    width: 5px;
-    height: 10px;
-    border: solid #172B45 !important;
-    border-width: 0 2px 2px 0 !important;
-    transform: rotate(45deg);
+/* =========================================
+   16. دکمه بازکردن فیلترها
+========================================= */
+
+.filter-open-button {
+    background: #FFFFFF !important;
+    color: #172B45 !important;
+    border: 1px solid #C6A052 !important;
+    border-radius: 8px !important;
+    padding: 9px 14px !important;
+    min-height: 40px;
+    font-family: inherit;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    gap: 9px;
+    transition: all .2s ease;
+}
+
+.filter-open-button:hover {
+    background: #F4F1E9 !important;
+    color: #172B45 !important;
+    border-color: #C6A052 !important;
+}
+
+.filter-open-button .material-symbols-outlined {
+    color: #C6A052 !important;
+    font-size: 20px;
+}
+
+/* Dark Mode */
+.dark .filter-open-button {
+    background: #263548 !important;
+    color: #E7BD62 !important;
+    border-color: #C6A052 !important;
+}
+
+.dark .filter-open-button:hover {
+    background: #34465C !important;
+    color: #FFFFFF !important;
+}
+
+.dark .filter-open-button .material-symbols-outlined {
+    color: #E7BD62 !important;
+}
+
+/* =========================================
+   17. پنل فیلترها
+========================================= */
+
+/* عنوان گروه‌های فیلتر */
+#changelist .overflow-auto h3 {
+    color: #172B45 !important;
+    font-size: 13px;
+    font-weight: 800 !important;
+    padding: 5px 2px;
+}
+
+/* لیست گزینه‌های فیلتر */
+#changelist .overflow-auto ul {
+    border: 1px solid #E5DFD2 !important;
+    border-radius: 9px !important;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+/* گزینه‌ها */
+#changelist .overflow-auto ul li {
+    transition: background .2s ease;
+}
+
+#changelist .overflow-auto ul li a {
+    display: block;
+    padding: 10px 12px;
+    color: #263445;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* Hover */
+#changelist .overflow-auto ul li:hover {
+    background: #F4F1E9;
+}
+
+/* گزینه فعال */
+#changelist .overflow-auto ul li.font-semibold {
+    background: #F4F1E9;
+    border-right: 3px solid #C6A052;
+}
+
+#changelist .overflow-auto ul li.font-semibold a {
+    color: #172B45 !important;
+    font-weight: 800;
+}
+
+/* دکمه پایین پنل */
+#changelist #changelist-filter-extra-actions a {
+    background: #172B45 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #172B45 !important;
+    border-radius: 8px !important;
+    font-weight: 700;
+    min-height: 40px;
+}
+
+/* Dark Mode */
+.dark #changelist .overflow-auto h3 {
+    color: #E7BD62 !important;
+}
+
+.dark #changelist .overflow-auto ul {
+    background: #263548 !important;
+    border-color: #43536A !important;
+}
+
+.dark #changelist .overflow-auto ul li a {
+    color: #E5EAF0;
+}
+
+.dark #changelist .overflow-auto ul li:hover {
+    background: #34465C;
+}
+
+.dark #changelist .overflow-auto ul li.font-semibold {
+    background: #34465C;
+    border-right-color: #E7BD62;
+}
+
+.dark #changelist .overflow-auto ul li.font-semibold a {
+    color: #E7BD62 !important;
+}
+
+.dark #changelist #changelist-filter-extra-actions a {
+    background: #C6A052 !important;
+    color: #172B45 !important;
+    border-color: #C6A052 !important;
+}
+
+/* =========================================
+   18. واکنش‌گرایی عملیات و فیلترها
+========================================= */
+
+@media (max-width: 768px) {
+    .admin-bulk-actions {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .admin-bulk-actions .actions {
+        gap: 8px;
+    }
+
+    .admin-bulk-actions .actions > div {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .admin-bulk-actions .actions button {
+        flex: 1 1 100%;
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .admin-bulk-actions .action-counter {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .filter-open-button {
+        width: 100%;
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    #changelist .overflow-auto ul li a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    #changelist #changelist-filter-extra-actions a {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-bulk-actions {
+        padding: 8px;
+    }
+
+    .admin-bulk-actions .actions {
+        gap: 7px;
+    }
+
+    .admin-bulk-actions .action-counter {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   19. بهینه‌سازی دستگاه‌های لمسی
+========================================= */
+
+@media (hover: none) {
+    #result_list .field-cover_preview img:hover {
+        transform: none;
+    }
+
+    .admin-bulk-actions .actions button:hover,
+    .filter-open-button:hover {
+        transform: none;
+    }
+
+    #changelist .overflow-auto ul li:hover {
+        background: transparent;
+    }
+
+    #changelist .overflow-auto ul li.font-semibold:hover {
+        background: #F4F1E9;
+    }
+
+    .dark #changelist .overflow-auto ul li.font-semibold:hover {
+        background: #34465C;
+    }
 }

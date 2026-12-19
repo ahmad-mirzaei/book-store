@@ -1390,3 +1390,66 @@ html:not(.dark) body.app-books fieldset > h2 {
     border-bottom: 2px solid #C6A052 !important;
     font-weight: 800 !important;
 }
+
+
+/* =========================================
+   Sidebar - Responsive Refinements
+========================================= */
+
+/* جلوگیری از بیرون‌زدگی محتوا */
+#nav-sidebar,
+#nav-sidebar-inner {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#nav-sidebar-apps {
+    min-width: 0;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+/* اندازه مناسب گزینه‌های منو */
+#nav-sidebar-apps ol li a {
+    min-height: 42px;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+/* جلوگیری از شکستن نام سایت */
+#nav-sidebar-inner #site-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* تبلت و موبایل */
+@media (max-width: 768px) {
+    #nav-sidebar-apps ol li a {
+        min-height: 44px;
+        padding-top: 9px;
+        padding-bottom: 9px;
+    }
+
+    #nav-sidebar-apps h2 {
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+    }
+}
+
+/* دستگاه‌های لمسی */
+@media (hover: none) {
+    #nav-sidebar-apps ol li a:hover {
+        transform: none;
+    }
+}
+
+/* اسکرول در حالت تاریک */
+.dark #nav-sidebar-apps {
+    scrollbar-color: #C6A052 #263548;
+}
+
+.dark #nav-sidebar-apps::-webkit-scrollbar-track {
+    background: #263548;
+}
