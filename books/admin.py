@@ -1,6 +1,10 @@
-from django.utils.safestring import mark_safe
+
 from django.contrib import admin
+from django.http import Http404
+from django.shortcuts import render
+from django.urls import path, reverse
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
 from unfold.admin import ModelAdmin, TabularInline
 
@@ -31,20 +35,111 @@ class CategoryAdmin(ModelAdmin):
     actions_on_top = True
     actions_on_bottom = True
     actions_selection_counter = True
-    
+
     list_display = (
         "name",
+        "book_count",
+        "detail_link",
     )
 
-    search_fields = (
-        "name",
-    )
+    list_display_links = ("name",)
 
-    ordering = (
-        "name",
-    )
-
+    search_fields = ("name",)
+    ordering = ("name",)
     list_per_page = 20
+
+    # ----------------------------------------------
+    # URL صفحه جزئیات دسته‌بندی
+    # ----------------------------------------------
+
+    def get_urls(self):
+
+        custom_urls = [
+            path(
+                "<path:object_id>/detail/",
+                self.admin_site.admin_view(self.detail_view),
+                name="books_category_detail",
+            ),
+        ]
+
+        return custom_urls + super().get_urls()
+
+    # ----------------------------------------------
+    # نمایش تعداد کتاب‌ها
+    # ----------------------------------------------
+
+    @admin.display(description="تعداد کتاب‌ها")
+    def book_count(self, obj):
+        return obj.books.count()
+
+    # ----------------------------------------------
+    # لینک صفحه جزئیات
+    # ----------------------------------------------
+
+    @admin.display(description="جزئیات")
+    def detail_link(self, obj):
+
+        url = reverse(
+            "admin:books_category_detail",
+            args=[obj.pk],
+        )
+
+        return format_html(
+            '<a href="{}" class="book-detail-link">'
+            '<span class="material-symbols-outlined">visibility</span>'
+            '<span>مشاهده</span>'
+            '</a>',
+            url,
+        )
+
+    # ----------------------------------------------
+    # صفحه جزئیات دسته‌بندی
+    # ----------------------------------------------
+
+    def detail_view(self, request, object_id):
+
+        category = self.get_object(request, object_id)
+
+        if category is None:
+            raise Http404("دسته‌بندی موردنظر پیدا نشد.")
+
+        if not self.has_view_permission(request, category):
+            raise Http404
+
+        books = category.books.select_related(
+            "category"
+        ).order_by("-created_at")
+
+        context = {
+            **self.admin_site.each_context(request),
+            "opts": self.model._meta,
+            "original": category,
+            "title": f"جزئیات دسته‌بندی: {category.name}",
+            "category": category,
+            "books": books,
+            "total_books": books.count(),
+            "active_books": books.filter(is_active=True).count(),
+            "unavailable_books": books.filter(stock__lte=0).count(),
+            "change_url": reverse(
+                "admin:books_category_change",
+                args=[category.pk],
+            ),
+            "changelist_url": reverse(
+                "admin:books_category_changelist",
+            ),
+            "has_change_permission": self.has_change_permission(
+                request,
+                category,
+            ),
+        }
+
+        request.current_app = self.admin_site.name
+
+        return render(
+            request,
+            "admin/books/category/detail.html",
+            context,
+        )
 
 
 # ==================================================
@@ -52,14 +147,8 @@ class CategoryAdmin(ModelAdmin):
 # ==================================================
 
 class BookImageInline(TabularInline):
-    
-    actions = ["delete_selected"]
-    actions_on_top = True
-    actions_on_bottom = True
-    actions_selection_counter = True
-    
-    model = BookImage
 
+    model = BookImage
     extra = 1
     tab = True
 
@@ -73,14 +162,13 @@ class BookImageInline(TabularInline):
 
 @admin.register(Book)
 class BookAdmin(ModelAdmin):
-    
 
     actions = ["delete_selected"]
     actions_on_top = True
     actions_on_bottom = True
     actions_selection_counter = True
     list_disable_select_all = False
-    
+
     list_display = (
         "cover_preview",
         "title",
@@ -94,6 +182,7 @@ class BookAdmin(ModelAdmin):
         "stock_status",
         "is_active",
         "created_at",
+        "detail_link",
     )
 
     list_display_links = (
@@ -173,21 +262,93 @@ class BookAdmin(ModelAdmin):
         ),
     )
 
-    inlines = (
-        BookImageInline,
-    )
+    inlines = (BookImageInline,)
 
-    list_select_related = (
-        "category",
-    )
+    list_select_related = ("category",)
 
-    ordering = (
-        "-created_at",
-    )
+    ordering = ("-created_at",)
 
     list_per_page = 20
 
     save_on_top = True
+
+    # ----------------------------------------------
+    # URL صفحه جزئیات
+    # ----------------------------------------------
+
+    def get_urls(self):
+
+        custom_urls = [
+            path(
+                "<path:object_id>/detail/",
+                self.admin_site.admin_view(self.detail_view),
+                name="books_book_detail",
+            ),
+        ]
+
+        return custom_urls + super().get_urls()
+
+    # ----------------------------------------------
+    # نمایش صفحه جزئیات
+    # ----------------------------------------------
+
+    def detail_view(self, request, object_id):
+
+        book = self.get_object(request, object_id)
+
+        if book is None:
+            raise Http404("کتاب موردنظر پیدا نشد.")
+
+        if not self.has_view_permission(request, book):
+            raise Http404
+
+        context = {
+            **self.admin_site.each_context(request),
+            "opts": self.model._meta,
+            "original": book,
+            "title": f"جزئیات کتاب: {book.title}",
+            "book": book,
+            "images": book.images.all(),
+            "change_url": reverse(
+                "admin:books_book_change",
+                args=[book.pk],
+            ),
+            "changelist_url": reverse(
+                "admin:books_book_changelist",
+            ),
+            "has_change_permission": self.has_change_permission(
+                request,
+                book,
+            ),
+        }
+
+        request.current_app = self.admin_site.name
+
+        return render(
+            request,
+            "admin/books/book/detail.html",
+            context,
+        )
+
+    # ----------------------------------------------
+    # لینک جزئیات
+    # ----------------------------------------------
+
+    @admin.display(description="جزئیات")
+    def detail_link(self, obj):
+
+        url = reverse(
+            "admin:books_book_detail",
+            args=[obj.pk],
+        )
+
+        return format_html(
+            '<a href="{}" class="book-detail-link">'
+            '<span class="material-symbols-outlined">visibility</span>'
+            '<span>مشاهده</span>'
+            '</a>',
+            url,
+        )
 
     # ----------------------------------------------
     # پیش نمایش جلد
@@ -277,12 +438,12 @@ class BookAdmin(ModelAdmin):
 
 @admin.register(BookReview)
 class BookReviewAdmin(ModelAdmin):
-    
+
     actions = ["delete_selected"]
     actions_on_top = True
     actions_on_bottom = True
     actions_selection_counter = True
-    
+
     list_display = (
         "id",
         "book",
@@ -293,10 +454,7 @@ class BookReviewAdmin(ModelAdmin):
         "created_at",
     )
 
-    list_display_links = (
-        "id",
-        "book",
-    )
+    list_display_links = ("id", "book")
 
     list_filter = (
         "is_approved",
@@ -311,13 +469,9 @@ class BookReviewAdmin(ModelAdmin):
         "comment",
     )
 
-    list_editable = (
-        "is_approved",
-    )
+    list_editable = ("is_approved",)
 
-    readonly_fields = (
-        "created_at",
-    )
+    readonly_fields = ("created_at",)
 
     list_select_related = (
         "book",
@@ -327,9 +481,7 @@ class BookReviewAdmin(ModelAdmin):
 
     date_hierarchy = "created_at"
 
-    ordering = (
-        "-created_at",
-    )
+    ordering = ("-created_at",)
 
     list_per_page = 30
 
@@ -395,9 +547,7 @@ class BookRatingAdmin(ModelAdmin):
         "user",
     )
 
-    ordering = (
-        "-created_at",
-    )
+    ordering = ("-created_at",)
 
     list_per_page = 30
 

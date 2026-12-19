@@ -1,0 +1,1392 @@
+
+/* =========================================
+   راست‌چین کردن پنل مدیریت Unfold
+========================================= */
+
+@font-face {
+    font-family: "Estedad";
+    src: url("../../fonts/Estedad/Estedad.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* فقط متن‌ها و کنترل‌های متنی */
+body,
+body button,
+body input,
+body select,
+body textarea,
+body table {
+    font-family: "Estedad", sans-serif !important;
+}
+
+
+html[dir="rtl"],
+body {
+    direction: rtl;
+}
+
+#nav-sidebar,
+#nav-sidebar *,
+#content-main,
+#content-main *,
+#header,
+#header * {
+    text-align: right;
+}
+
+#content-main {
+    direction: rtl !important;
+}
+
+/* راست‌چین کردن جداول پنل */
+
+#content-main table {
+    direction: rtl !important;
+}
+
+#content-main th,
+#content-main td {
+    text-align: right !important;
+}
+
+#content-main a {
+    text-align: right;
+}
+
+/* =========================================
+   داشبورد مدیریت
+========================================= */
+
+.dashboard {
+    direction: rtl;
+    text-align: right;
+    padding: 20px 0;
+}
+
+/* سربرگ داشبورد */
+
+.dashboard-header {
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1,
+.dashboard-section h2 {
+    color: #C6A052 !important;
+    font-weight: 800 !important;
+}
+
+.dashboard-header h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* =========================================
+   بخش‌های داشبورد
+========================================= */
+
+.dashboard-section {
+    margin-top: 35px;
+}
+
+.dashboard-section h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   کارت‌های آماری
+========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.dashboard-card {
+    direction: rtl;
+    text-align: right;
+    background: var(--color-base-100);
+    border: 1px solid var(--color-base-200);
+    border-radius: 12px;
+    padding: 22px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+.card-label {
+    color: #C6A052 !important;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.card-value {
+    color: var(--color-base-900);
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.card-note {
+    color: var(--color-base-500);
+    font-size: 12px;
+}
+
+/* =========================================
+   لینک‌های دسترسی سریع
+========================================= */
+
+.dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dashboard-links a {
+    display: inline-block;
+    text-align: center !important;
+    padding: 12px 18px;
+    border-radius: 9px;
+    background: #172B45;
+    color: #fff !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.dashboard-links a:hover {
+    background: #C6A052;
+    color: #172B45 !important;
+}
+
+/* =========================================
+   جدول آخرین سفارش‌ها
+========================================= */
+
+.dashboard-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-base-200);
+    border-radius: 12px;
+}
+
+.dashboard-table {
+    width: 100%;
+    direction: rtl;
+    border-collapse: collapse;
+    text-align: right;
+    font-size: 13px;
+}
+
+.dashboard-table th {
+    background: var(--color-base-200);
+    color: #C6A052;
+    font-weight: 800;
+    padding: 15px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dashboard-table td {
+    padding: 14px 15px;
+    border-top: 1px solid var(--color-base-200);
+    color: var(--color-base-700);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.dashboard-table a {
+    color: #C6A052;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dashboard-table a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   فهرست اپلیکیشن‌ها و مدل‌ها
+========================================= */
+
+#content-main .module table {
+    direction: rtl !important;
+    width: 100% !important;
+}
+
+#content-main .module table tr {
+    direction: rtl !important;
+}
+
+#content-main .module table th,
+#content-main .module table th a {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+#content-main .module table th {
+    padding-right: 16px !important;
+    padding-left: 8px !important;
+}
+
+#content-main .module table th a {
+    display: block !important;
+    width: 100% !important;
+}
+
+/* =========================================
+   طلایی کردن عنوان اپلیکیشن‌ها
+========================================= */
+
+#content-main a.block.font-semibold,
+a.block.font-semibold.mb-2.mt-4,
+a[href="/admin/axes/"],
+a[href="/admin/forum/"] {
+    color: #C6A052 !important;
+    -webkit-text-fill-color: #C6A052 !important;
+    font-weight: 800 !important;
+}
+
+.dark #content-main a.block.font-semibold,
+.dark a.block.font-semibold.mb-2.mt-4 {
+    color: #C6A052 !important;
+    -webkit-text-fill-color: #C6A052 !important;
+}
+
+/* عنوان‌های عمومی بخش‌های پنل */
+
+#content-main h1,
+#content-main h2,
+#content-main h3,
+#content-main caption,
+#content-main caption a {
+    color: #C6A052 !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================
+   نوار عملیات گروهی Unfold
+========================================= */
+
+/* ظرف اصلی نوار عملیات */
+
+#changelist-actions-wrapper {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+/* محتوای نوار عملیات */
+
+#changelist-actions-wrapper .actions {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: auto !important;
+    padding: 8px 0 !important;
+    margin: 0 !important;
+}
+
+/* فهرست انتخاب عملیات */
+
+#changelist-actions-wrapper select[name="action"] {
+    width: 220px !important;
+    min-width: 180px !important;
+    max-width: 220px !important;
+    flex: 0 1 220px !important;
+}
+
+/* دکمه اجرا */
+
+#changelist-actions-wrapper button[name="index"] {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+}
+
+/* شمارنده انتخاب */
+
+#changelist-actions-wrapper .action-counter {
+    display: inline-block !important;
+    white-space: nowrap !important;
+    margin: 0 5px !important;
+}
+
+/* =========================================
+   واکنش‌گرایی
+========================================= */
+
+@media (max-width: 640px) {
+
+    .dashboard-header h1 {
+        font-size: 21px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-links {
+        flex-direction: column;
+    }
+
+    .dashboard-links a {
+        text-align: center !important;
+    }
+
+    #changelist-actions-wrapper {
+        width: 100% !important;
+    }
+
+    #changelist-actions-wrapper .actions {
+        flex-wrap: wrap !important;
+        width: 100% !important;
+    }
+
+    #changelist-actions-wrapper select[name="action"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex-basis: 100% !important;
+    }
+}
+
+
+
+/* =========================================
+   Modern Light Theme - Unfold Admin
+========================================= */
+
+/* پس‌زمینه کلی پنل */
+
+html,
+body {
+    background-color: #F4F6F9 !important;
+    color: #263445 !important;
+}
+
+/* محتوای اصلی */
+
+#content,
+#content-main {
+    background-color: #F4F6F9 !important;
+}
+
+/* ناحیه اصلی صفحات */
+
+main,
+main > div {
+    background-color: #F4F6F9;
+}
+
+/* کارت‌ها و بخش‌های سفید */
+
+.bg-white,
+[class*="bg-base-100"] {
+    background-color: #FFFFFF !important;
+}
+
+/* کارت‌ها و پنل‌ها */
+
+#content-main .border,
+.dashboard-card,
+.dashboard-table-wrap {
+    border-color: #E5EAF0 !important;
+}
+
+/* فیلدهای فرم */
+
+#content-main input:not([type="checkbox"]):not([type="radio"]),
+#content-main select,
+#content-main textarea {
+    background-color: #FFFFFF !important;
+    color: #263445 !important;
+    border: 1px solid #DCE3EB !important;
+    border-radius: 9px !important;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+/* حالت فوکوس */
+
+#content-main input:focus,
+#content-main select:focus,
+#content-main textarea:focus {
+    border-color: #3776AB !important;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, .12) !important;
+    outline: none !important;
+}
+
+/* جدول‌ها */
+
+#content-main table {
+    background-color: #FFFFFF;
+}
+
+#content-main table thead th {
+    background-color: #F1F4F8 !important;
+    color: #34445A !important;
+}
+
+#content-main table tbody tr:hover {
+    background-color: #F7F9FC !important;
+}
+
+/* سایدبار */
+
+#nav-sidebar {
+    background-color: #FFFFFF !important;
+    border-left: 1px solid #E5EAF0 !important;
+}
+
+/* سربرگ */
+
+#header {
+    background-color: #FFFFFF !important;
+    border-bottom: 1px solid #E5EAF0 !important;
+}
+
+/* کارت‌های داشبورد */
+
+.dashboard-card {
+    background-color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(30, 50, 75, .035);
+}
+
+.dashboard-card:hover {
+    box-shadow: 0 8px 22px rgba(30, 50, 75, .08);
+}
+
+/* رنگ متن‌های کم‌رنگ */
+
+#content-main .text-gray-500,
+#content-main .text-base-500 {
+    color: #64748B !important;
+}
+
+/* برچسب‌های فرم */
+
+#content-main label {
+    color: #34445A;
+    font-weight: 600;
+}
+
+/* دکمه‌ها */
+
+#content-main button {
+    border-radius: 8px;
+}
+
+/* فاصله‌گذاری بخش‌های فرم */
+
+#content-main .border-b {
+    border-color: #E5EAF0 !important;
+}
+
+
+/* حاشیه واضح‌تر فیلدها در حالت عادی */
+
+#content-main input:not([type="checkbox"]):not([type="radio"]),
+#content-main select,
+#content-main textarea {
+    border: 1px solid #AAB7C6 !important;
+    background-color: #FFFFFF !important;
+    color: #263445 !important;
+}
+
+/* حالت قرار گرفتن نشانگر روی فیلد */
+
+#content-main input:hover,
+#content-main select:hover,
+#content-main textarea:hover {
+    border-color: #71849A !important;
+}
+
+/* حالت انتخاب و فوکوس */
+
+#content-main input:focus,
+#content-main select:focus,
+#content-main textarea:focus {
+    border-color: #3776AB !important;
+    box-shadow: 0 0 0 3px rgba(55, 118, 171, 0.13) !important;
+}
+
+
+/* =========================================
+   Sidebar - Custom Unfold Design
+========================================= */
+
+/* ساختار اصلی */
+#nav-sidebar,
+#nav-sidebar-inner {
+    background: #FFFFFF !important;
+    color: #263445 !important;
+    direction: rtl;
+}
+
+/* سربرگ سایدبار */
+#nav-sidebar-inner .group\/navigation-header {
+    border-bottom: 1px solid #E5EAF0 !important;
+    margin-bottom: 12px !important;
+}
+
+#nav-sidebar-inner #site-name a {
+    color: #172B45 !important;
+    font-weight: 800 !important;
+    font-size: 14px;
+}
+
+#nav-sidebar-inner .group\/navigation-header > div > a {
+    background: #172B45 !important;
+    border-radius: 10px !important;
+}
+
+#nav-sidebar-inner .group\/navigation-header > div > a:hover {
+    background: #C6A052 !important;
+    color: #172B45 !important;
+}
+
+/* جستجوی منو */
+#nav-sidebar-inner #nav-sidebar-apps + div {
+    border-top-color: #E5EAF0 !important;
+}
+
+#nav-sidebar-inner .group\/navigation-header + div {
+    margin-top: 4px;
+}
+
+/* عنوان گروه‌ها */
+#nav-sidebar-apps h2 {
+    color: #172B45 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    border-radius: 8px;
+    transition: color .2s ease, background .2s ease;
+}
+
+/* حالت هاور عنوان گروه */
+#nav-sidebar-apps h2:hover {
+    color: #B68B3C !important;
+    background: #FAF7EF;
+}
+
+/* فلش باز و بسته شدن گروه */
+#nav-sidebar-apps h2 .material-symbols-outlined {
+    color: #C6A052 !important;
+    transition: transform .2s ease, color .2s ease;
+}
+
+/* جداکننده گروه‌ها */
+#nav-sidebar-apps hr {
+    border-color: #E9EDF2 !important;
+    opacity: 1;
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+}
+
+/* گزینه‌های منو */
+#nav-sidebar-apps ol li a {
+    color: #46566A !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+    min-height: 38px;
+    border-radius: 8px !important;
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+/* آیکون گزینه‌ها */
+#nav-sidebar-apps ol li a .material-symbols-outlined {
+    color: #A58A54 !important;
+    font-size: 19px !important;
+    transition: color .2s ease;
+}
+
+/* هاور گزینه‌ها */
+#nav-sidebar-apps ol li a:hover {
+    background: #F7F4EC !important;
+    color: #172B45 !important;
+    transform: translateX(-2px);
+}
+
+#nav-sidebar-apps ol li a:hover .material-symbols-outlined {
+    color: #B68B3C !important;
+}
+
+/* گزینه فعال */
+#nav-sidebar-apps ol li a.active {
+    background: #F5EFDF !important;
+    color: #172B45 !important;
+    font-weight: 800 !important;
+    box-shadow: inset -3px 0 0 #C6A052;
+}
+
+#nav-sidebar-apps ol li a.active .material-symbols-outlined {
+    color: #B68B3C !important;
+}
+
+/* بخش کاربر در پایین سایدبار */
+#nav-sidebar-inner > div:last-child {
+    border-top-color: #E5EAF0 !important;
+}
+
+#nav-sidebar-inner .group\/navigation-user {
+    border-radius: 10px;
+}
+
+#nav-sidebar-inner .group\/navigation-user .font-semibold {
+    color: #172B45 !important;
+    font-size: 12px;
+}
+
+/* منوی کاربر */
+#nav-sidebar-inner nav.absolute {
+    border-color: #E5EAF0 !important;
+}
+
+#nav-sidebar-inner nav.absolute a {
+    font-size: 12px;
+    transition: background .2s ease;
+}
+
+#nav-sidebar-inner nav.absolute a:hover {
+    background: #F7F4EC !important;
+    color: #172B45 !important;
+}
+
+/* اسکرول سایدبار */
+#nav-sidebar-apps {
+    scrollbar-width: thin;
+    scrollbar-color: #C6A052 #F1F3F6;
+}
+
+#nav-sidebar-apps::-webkit-scrollbar {
+    width: 5px;
+}
+
+#nav-sidebar-apps::-webkit-scrollbar-thumb {
+    background: #C6A052;
+    border-radius: 10px;
+}
+
+#nav-sidebar-apps::-webkit-scrollbar-track {
+    background: #F1F3F6;
+}
+
+/* =========================================
+   Sidebar - Dark Mode
+========================================= */
+
+.dark #nav-sidebar,
+.dark #nav-sidebar-inner {
+    background: #111C2B !important;
+    color: #E2E8F0 !important;
+}
+
+.dark #nav-sidebar-inner .group\/navigation-header {
+    border-bottom-color: #29384A !important;
+}
+
+.dark #nav-sidebar-inner #site-name a {
+    color: #F1F5F9 !important;
+}
+
+.dark #nav-sidebar-apps h2 {
+    color: #E2E8F0 !important;
+}
+
+.dark #nav-sidebar-apps h2:hover {
+    color: #E7BD62 !important;
+    background: #1D2B3D;
+}
+
+.dark #nav-sidebar-apps hr {
+    border-color: #29384A !important;
+}
+
+.dark #nav-sidebar-apps ol li a {
+    color: #CBD5E1 !important;
+}
+
+.dark #nav-sidebar-apps ol li a .material-symbols-outlined {
+    color: #C6A052 !important;
+}
+
+.dark #nav-sidebar-apps ol li a:hover {
+    background: #26364A !important;
+    color: #FFFFFF !important;
+}
+
+.dark #nav-sidebar-apps ol li a.active {
+    background: #344052 !important;
+    color: #E7BD62 !important;
+    box-shadow: inset -3px 0 0 #C6A052;
+}
+
+.dark #nav-sidebar-apps ol li a.active .material-symbols-outlined {
+    color: #E7BD62 !important;
+}
+
+.dark #nav-sidebar-inner > div:last-child {
+    border-top-color: #29384A !important;
+}
+
+.dark #nav-sidebar-inner .group\/navigation-user .font-semibold {
+    color: #F1F5F9 !important;
+}
+
+.dark #nav-sidebar-inner nav.absolute {
+    background: #1D2B3D !important;
+    border-color: #35465A !important;
+}
+
+.dark #nav-sidebar-inner nav.absolute a:hover {
+    background: #344052 !important;
+    color: #FFFFFF !important;
+}
+
+.dark #nav-sidebar-apps {
+    scrollbar-color: #A9823D #1D2B3D;
+}
+
+.dark #nav-sidebar-apps::-webkit-scrollbar-track {
+    background: #1D2B3D;
+}
+
+/* واکنش‌گرایی */
+@media (max-width: 640px) {
+    #nav-sidebar-apps ol li a {
+        min-height: 40px;
+    }
+}
+
+/* =========================================
+   Dark Mode - Global Unfold Fix
+========================================= */
+
+/* پس‌زمینه کلی */
+.dark html,
+.dark body {
+    background-color: #0F1724 !important;
+    color: #E2E8F0 !important;
+}
+
+.dark #content,
+.dark #content-main,
+.dark main,
+.dark main > div {
+    background-color: #0F1724 !important;
+    color: #E2E8F0 !important;
+}
+
+/* کارت‌ها و پنل‌ها */
+.dark .bg-white,
+.dark [class*="bg-base-100"],
+.dark #content-main .border,
+.dark .dashboard-card,
+.dark .dashboard-table-wrap {
+    background-color: #172536 !important;
+    border-color: #2D4055 !important;
+    color: #E2E8F0 !important;
+}
+
+/* کارت‌های داشبورد */
+.dark .dashboard-card {
+    background-color: #172536 !important;
+    border-color: #2D4055 !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
+}
+
+.dark .dashboard-card:hover {
+    background-color: #1B2B3D !important;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, .25);
+}
+
+.dark .card-value {
+    color: #F1F5F9 !important;
+}
+
+.dark .card-note,
+.dark .dashboard-header p {
+    color: #94A3B8 !important;
+}
+
+/* عنوان‌ها */
+.dark #content-main h1,
+.dark #content-main h2,
+.dark #content-main h3,
+.dark #content-main caption,
+.dark #content-main caption a {
+    color: #E7BD62 !important;
+}
+
+/* متن‌های عمومی */
+.dark #content-main,
+.dark #content-main p,
+.dark #content-main span,
+.dark #content-main td,
+.dark #content-main th {
+    color: #CBD5E1;
+}
+
+.dark #content-main .text-gray-500,
+.dark #content-main .text-base-500,
+.dark #content-main .text-gray-400 {
+    color: #94A3B8 !important;
+}
+
+/* فرم‌ها */
+.dark #content-main input:not([type="checkbox"]):not([type="radio"]),
+.dark #content-main select,
+.dark #content-main textarea {
+    background-color: #111C2B !important;
+    color: #E2E8F0 !important;
+    border: 1px solid #405168 !important;
+}
+
+.dark #content-main input::placeholder,
+.dark #content-main textarea::placeholder {
+    color: #94A3B8 !important;
+}
+
+.dark #content-main input:hover,
+.dark #content-main select:hover,
+.dark #content-main textarea:hover {
+    border-color: #71849A !important;
+}
+
+.dark #content-main input:focus,
+.dark #content-main select:focus,
+.dark #content-main textarea:focus {
+    border-color: #C6A052 !important;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, .18) !important;
+}
+
+/* برچسب‌های فرم */
+.dark #content-main label {
+    color: #CBD5E1 !important;
+}
+
+/* جدول‌های عمومی */
+.dark #content-main table {
+    background-color: #172536 !important;
+    color: #CBD5E1 !important;
+}
+
+.dark #content-main table thead th {
+    background-color: #111C2B !important;
+    color: #E7BD62 !important;
+    border-color: #2D4055 !important;
+}
+
+.dark #content-main table tbody tr {
+    background-color: #172536 !important;
+}
+
+.dark #content-main table tbody tr:nth-child(even) {
+    background-color: #1B2B3D !important;
+}
+
+.dark #content-main table tbody tr:hover {
+    background-color: #26384D !important;
+}
+
+.dark #content-main table tbody td,
+.dark #content-main table tbody th {
+    color: #CBD5E1 !important;
+    border-color: #2D4055 !important;
+}
+
+/* لینک‌ها */
+.dark #content-main a {
+    color: #E7BD62;
+}
+
+.dark #content-main a:hover {
+    color: #F5D58B;
+}
+
+/* جداکننده‌ها */
+.dark #content-main .border-b,
+.dark #content-main .border-t,
+.dark #content-main hr {
+    border-color: #2D4055 !important;
+}
+
+/* جدول داشبورد */
+.dark .dashboard-table-wrap {
+    background-color: #172536 !important;
+    border-color: #2D4055 !important;
+}
+
+.dark .dashboard-table th {
+    background-color: #111C2B !important;
+    color: #E7BD62 !important;
+}
+
+.dark .dashboard-table td {
+    color: #CBD5E1 !important;
+    border-color: #2D4055 !important;
+}
+
+.dark .dashboard-table a {
+    color: #E7BD62 !important;
+}
+
+/* نوار عملیات گروهی */
+.dark #changelist-actions-wrapper {
+    color: #CBD5E1 !important;
+}
+
+.dark #changelist-actions-wrapper select[name="action"] {
+    background-color: #111C2B !important;
+    color: #E2E8F0 !important;
+    border-color: #405168 !important;
+}
+
+/* انتخابگرها و منوهای بازشونده */
+.dark #content-main option {
+    background-color: #172536;
+    color: #E2E8F0;
+}
+
+
+/* =========================================
+   1. ساختار اصلی فرم
+========================================= */
+
+#content-main #book_form {
+    direction: rtl;
+    color: #263445;
+}
+
+#book_form .module {
+    margin-bottom: 26px;
+}
+
+/* =========================================
+   2. عنوان بخش‌ها
+========================================= */
+
+#book_form fieldset > h2 {
+    background: #172B45 !important;
+    color: #E7BD62 !important;
+    border-right: 4px solid #C6A052;
+    border-radius: 9px !important;
+    min-height: 44px;
+    padding: 10px 16px !important;
+    font-size: 14px;
+    font-weight: 800 !important;
+    margin-bottom: 12px !important;
+}
+
+/* =========================================
+   3. کارت فیلدها
+========================================= */
+
+#book_form fieldset > .form-rows {
+    background: #FFFFFF;
+    border: 1px solid #E1E7EE !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(23, 43, 69, .04);
+}
+
+#book_form .form-row {
+    transition: background .2s ease;
+}
+
+#book_form .form-row:hover {
+    background: #FAFBFD;
+}
+
+#book_form .form-row:not(:last-child) {
+    border-bottom-color: #E8EDF2 !important;
+}
+
+/* =========================================
+   4. برچسب فیلدها
+========================================= */
+
+#book_form .form-row > div:first-child label {
+    color: #34445A !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+#book_form .form-row label.required {
+    color: #172B45 !important;
+}
+
+/* =========================================
+   5. ورودی‌ها
+========================================= */
+
+#book_form input:not([type="checkbox"]):not([type="file"]),
+#book_form select,
+#book_form textarea {
+    background: #FFFFFF !important;
+    color: #263445 !important;
+    border: 1px solid #C9D3DF !important;
+    border-radius: 8px !important;
+    min-height: 40px;
+    font-family: inherit;
+    font-size: 13px !important;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#book_form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+#book_form input:hover,
+#book_form select:hover,
+#book_form textarea:hover {
+    border-color: #8799AD !important;
+}
+
+#book_form input:focus,
+#book_form select:focus,
+#book_form textarea:focus {
+    border-color: #C6A052 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, .15) !important;
+}
+
+/* متن راهنما */
+#book_form .leading-relaxed {
+    color: #718096 !important;
+    font-size: 11px;
+}
+
+/* =========================================
+   6. انتخاب دسته‌بندی
+========================================= */
+
+#book_form .related-widget-wrapper select {
+    min-height: 40px;
+}
+
+#book_form .related-widget-wrapper > div > div[x-data] > div {
+    border-radius: 8px;
+    transition: all .2s ease;
+}
+
+#book_form .related-widget-wrapper > div > div[x-data] > div:hover {
+    border-color: #C6A052 !important;
+    color: #B68B3C !important;
+}
+
+/* =========================================
+   7. تصویر جلد و آپلود فایل
+========================================= */
+
+#book_form .form-row .bg-white.border.rounded-default {
+    border-color: #C9D3DF !important;
+    border-radius: 8px !important;
+}
+
+#book_form .form-row .readonly {
+    color: #64748B;
+    font-size: 12px;
+}
+
+/* =========================================
+   8. تب‌های فرم
+========================================= */
+
+#tabs-items {
+    background: #EDEFF3 !important;
+    border: 1px solid #E1E7EE;
+    border-radius: 10px !important;
+    padding: 5px !important;
+}
+
+#tabs-items > a {
+    color: #526176 !important;
+    border-radius: 7px !important;
+    font-size: 12px;
+    transition: all .2s ease;
+}
+
+#tabs-items > a:hover {
+    background: #FFFFFF !important;
+    color: #172B45 !important;
+}
+
+#tabs-items > a.active {
+    background: #FFFFFF !important;
+    color: #172B45 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 1px 5px rgba(23, 43, 69, .1);
+}
+
+/* =========================================
+   9. وضعیت فعال / غیرفعال
+========================================= */
+
+#book_form input[type="checkbox"] {
+    cursor: pointer;
+}
+
+/* =========================================
+   10. اطلاعات سیستمی
+========================================= */
+
+#book_form fieldset.collapse > details {
+    border: none;
+}
+
+#book_form fieldset.collapse summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+#book_form fieldset.collapse summary::-webkit-details-marker {
+    display: none;
+}
+
+/* =========================================
+   11. تصاویر تکمیلی کتاب
+========================================= */
+
+#images-group .formset-wrapper {
+    border-radius: 12px !important;
+    border-color: #E1E7EE !important;
+    background: #FFFFFF;
+    box-shadow: 0 3px 12px rgba(23, 43, 69, .04);
+}
+
+#images-data {
+    background: #FFFFFF !important;
+}
+
+#images-data thead th {
+    background: #172B45 !important;
+    color: #E7BD62 !important;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 14px 12px !important;
+}
+
+#images-data tbody td {
+    border-color: #E8EDF2 !important;
+    padding: 12px !important;
+}
+
+#images-data tbody tr:hover {
+    background: #FAFBFD;
+}
+
+#images-data .add-row {
+    color: #B68B3C !important;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+#images-data .add-row:hover {
+    color: #172B45 !important;
+}
+
+/* =========================================
+   12. دکمه‌های ذخیره
+========================================= */
+
+#submit-row button {
+    min-height: 40px;
+    padding: 9px 18px !important;
+    border-radius: 8px !important;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700 !important;
+    transition: all .2s ease;
+}
+
+#submit-row button[name="_save"] {
+    background: #172B45 !important;
+    color: #FFFFFF !important;
+    border-color: #172B45 !important;
+}
+
+#submit-row button[name="_save"]:hover {
+    background: #C6A052 !important;
+    color: #172B45 !important;
+}
+
+#submit-row button[name="_continue"],
+#submit-row button[name="_addanother"] {
+    background: #FFFFFF !important;
+    color: #34445A !important;
+    border: 1px solid #C9D3DF !important;
+}
+
+#submit-row button[name="_continue"]:hover,
+#submit-row button[name="_addanother"]:hover {
+    background: #F7F3E9 !important;
+    border-color: #C6A052 !important;
+    color: #172B45 !important;
+}
+
+/* =========================================
+   13. Dark Mode
+========================================= */
+
+.dark #book_form fieldset > h2 {
+    background: #1B2B3D !important;
+    color: #E7BD62 !important;
+    border-right-color: #C6A052;
+}
+
+.dark #book_form fieldset > .form-rows {
+    background: #172536 !important;
+    border-color: #2D4055 !important;
+}
+
+.dark #book_form .form-row:hover {
+    background: #1B2B3D !important;
+}
+
+.dark #book_form .form-row:not(:last-child) {
+    border-bottom-color: #2D4055 !important;
+}
+
+.dark #book_form .form-row > div:first-child label,
+.dark #book_form .form-row label.required {
+    color: #E2E8F0 !important;
+}
+
+.dark #book_form input:not([type="checkbox"]):not([type="file"]),
+.dark #book_form select,
+.dark #book_form textarea {
+    background: #111C2B !important;
+    color: #E2E8F0 !important;
+    border-color: #405168 !important;
+}
+
+.dark #book_form input:hover,
+.dark #book_form select:hover,
+.dark #book_form textarea:hover {
+    border-color: #71849A !important;
+}
+
+.dark #book_form input:focus,
+.dark #book_form select:focus,
+.dark #book_form textarea:focus {
+    border-color: #C6A052 !important;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, .18) !important;
+}
+
+.dark #book_form .leading-relaxed,
+.dark #book_form .readonly {
+    color: #94A3B8 !important;
+}
+
+.dark #tabs-items {
+    background: #111C2B !important;
+    border-color: #2D4055 !important;
+}
+
+.dark #tabs-items > a {
+    color: #CBD5E1 !important;
+}
+
+.dark #tabs-items > a.active {
+    background: #344052 !important;
+    color: #E7BD62 !important;
+}
+
+.dark #images-group .formset-wrapper,
+.dark #images-data {
+    background: #172536 !important;
+    border-color: #2D4055 !important;
+}
+
+.dark #images-data thead th {
+    background: #111C2B !important;
+    color: #E7BD62 !important;
+    border-color: #2D4055 !important;
+}
+
+.dark #images-data tbody td {
+    border-color: #2D4055 !important;
+    color: #CBD5E1 !important;
+}
+
+.dark #images-data tbody tr:hover {
+    background: #26384D !important;
+}
+
+.dark #submit-row button[name="_continue"],
+.dark #submit-row button[name="_addanother"] {
+    background: #172536 !important;
+    color: #E2E8F0 !important;
+    border-color: #405168 !important;
+}
+
+.dark #submit-row button[name="_continue"]:hover,
+.dark #submit-row button[name="_addanother"]:hover {
+    background: #26384D !important;
+    border-color: #C6A052 !important;
+}
+
+/* عنوان بخش‌های فرم در حالت Light */
+html:not(.dark) #book_form fieldset.module > h2,
+html:not(.dark) #book_form fieldset > h2 {
+    color: #172B45 !important;
+    background: #F4F1E9 !important;
+    border-bottom: 2px solid #C6A052 !important;
+    font-weight: 800 !important;
+}
+
+/* عنوان بخش‌های فرم در حالت Dark */
+.dark #book_form fieldset.module > h2,
+.dark #book_form fieldset > h2 {
+    color: #E7BD62 !important;
+    background: #263548 !important;
+    border-bottom: 2px solid #C6A052 !important;
+}
+
+/* =========================================
+   Books Admin - Section Headings
+========================================= */
+
+/* Light Mode */
+html:not(.dark) body.app-books fieldset.module > h2,
+html:not(.dark) body.app-books fieldset > h2 {
+    color: #172B45 !important;
+    background: #F4F1E9 !important;
+    border-bottom: 2px solid #C6A052 !important;
+    font-weight: 800 !important;
+}
+
+/* Dark Mode */
+.dark body.app-books fieldset.module > h2,
+.dark body.app-books fieldset > h2 {
+    color: #E7BD62 !important;
+    background: #263548 !important;
+    border-bottom: 2px solid #C6A052 !important;
+    font-weight: 800 !important;
+}

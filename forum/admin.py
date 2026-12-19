@@ -2,11 +2,11 @@
 from django.contrib import admin, messages
 from django.db import transaction
 from django.db.models import Count
-from django.urls import reverse
 from django.utils.html import format_html
-
+from django.http import Http404
+from django.shortcuts import render
+from django.urls import path, reverse
 from unfold.admin import ModelAdmin
-
 from .models import Category, Topic, Post, Vote, Notification
 from notifications.services import (
     create_notification as create_site_notification,
@@ -90,6 +90,7 @@ def notify_post_approved(post):
 # دسته‌بندی‌ها
 # ==================================================
 
+
 @admin.register(Category)
 class CategoryAdmin(ModelAdmin):
 
@@ -99,6 +100,7 @@ class CategoryAdmin(ModelAdmin):
         "topic_count",
         "active_status",
         "created_at",
+        "detail_link",
     )
 
     list_display_links = ("name",)
@@ -121,16 +123,122 @@ class CategoryAdmin(ModelAdmin):
     ordering = ("name",)
     list_per_page = 20
 
+    # ----------------------------------------------
+    # URL صفحه جزئیات
+    # ----------------------------------------------
+
+    def get_urls(self):
+
+        custom_urls = [
+            path(
+                "<path:object_id>/detail/",
+                self.admin_site.admin_view(self.detail_view),
+                name="forum_category_detail",
+            ),
+        ]
+
+        return custom_urls + super().get_urls()
+
+    # ----------------------------------------------
+    # تعداد پرسش‌ها
+    # ----------------------------------------------
+
     @admin.display(description="تعداد پرسش‌ها")
     def topic_count(self, obj):
         return obj.topics.count()
 
+    # ----------------------------------------------
+    # وضعیت دسته‌بندی
+    # ----------------------------------------------
+
     @admin.display(description="وضعیت")
     def active_status(self, obj):
+
         if obj.is_active:
             return status_badge("فعال", "success")
 
         return status_badge("غیرفعال", "danger")
+
+    # ----------------------------------------------
+    # لینک جزئیات
+    # ----------------------------------------------
+
+    @admin.display(description="جزئیات")
+    def detail_link(self, obj):
+
+        url = reverse(
+            "admin:forum_category_detail",
+            args=[obj.pk],
+        )
+
+        return format_html(
+            '<a href="{}" class="book-detail-link">'
+            '<span class="material-symbols-outlined">visibility</span>'
+            '<span>مشاهده</span>'
+            '</a>',
+            url,
+        )
+
+    # ----------------------------------------------
+    # صفحه جزئیات دسته‌بندی
+    # ----------------------------------------------
+
+    def detail_view(self, request, object_id):
+
+        category = self.get_object(request, object_id)
+
+        if category is None:
+            raise Http404("دسته‌بندی موردنظر پیدا نشد.")
+
+        if not self.has_view_permission(request, category):
+            raise Http404
+
+        topics = category.topics.select_related(
+            "author",
+        ).annotate(
+            _post_count=Count("posts"),
+        ).order_by("-created_at")
+
+        context = {
+            **self.admin_site.each_context(request),
+
+            "opts": self.model._meta,
+            "original": category,
+            "title": f"جزئیات دسته‌بندی: {category.name}",
+
+            "category": category,
+            "topics": topics,
+
+            "total_topics": topics.count(),
+            "approved_topics": topics.filter(
+                is_approved=True
+            ).count(),
+            "solved_topics": topics.filter(
+                is_solved=True
+            ).count(),
+
+            "change_url": reverse(
+                "admin:forum_category_change",
+                args=[category.pk],
+            ),
+
+            "changelist_url": reverse(
+                "admin:forum_category_changelist",
+            ),
+
+            "has_change_permission": self.has_change_permission(
+                request,
+                category,
+            ),
+        }
+
+        request.current_app = self.admin_site.name
+
+        return render(
+            request,
+            "admin/forum/category/category_detail.html",
+            context,
+        )
 
 
 # ==================================================
@@ -154,6 +262,7 @@ class TopicAdmin(ModelAdmin):
         "category",
         "author",
         "post_count",
+        "detail_link",
         "approval_status",
         "solution_status",
         "closed_status",
@@ -313,6 +422,106 @@ class TopicAdmin(ModelAdmin):
             f"{updated} پرسش باز شد.",
             messages.SUCCESS,
         )
+
+
+        
+    # ----------------------------------------------
+    # URL صفحه جزئیات پرسش
+    # ----------------------------------------------
+
+    def get_urls(self):
+
+        custom_urls = [
+            path(
+                "<path:object_id>/detail/",
+                self.admin_site.admin_view(self.detail_view),
+                name="forum_topic_detail",
+            ),
+        ]
+
+        return custom_urls + super().get_urls()
+
+
+    # ----------------------------------------------
+    # لینک جزئیات
+    # ----------------------------------------------
+
+    @admin.display(description="جزئیات")
+    def detail_link(self, obj):
+
+        url = reverse(
+            "admin:forum_topic_detail",
+            args=[obj.pk],
+        )
+
+        return format_html(
+            '<a href="{}" class="book-detail-link">'
+            '<span class="material-symbols-outlined">visibility</span>'
+            '<span>مشاهده</span>'
+            '</a>',
+            url,
+        )
+
+
+    # ----------------------------------------------
+    # صفحه جزئیات پرسش
+    # ----------------------------------------------
+
+    def detail_view(self, request, object_id):
+
+        topic = self.get_object(request, object_id)
+
+        if topic is None:
+            raise Http404("پرسش موردنظر پیدا نشد.")
+
+        if not self.has_view_permission(request, topic):
+            raise Http404
+
+        posts = topic.posts.select_related(
+            "author",
+        ).order_by("created_at")
+
+        context = {
+            **self.admin_site.each_context(request),
+
+            "opts": self.model._meta,
+            "original": topic,
+            "title": f"جزئیات پرسش: {topic.title}",
+
+            "topic": topic,
+            "posts": posts,
+
+            "total_posts": posts.count(),
+            "approved_posts": posts.filter(
+                is_approved=True
+            ).count(),
+            "accepted_posts": posts.filter(
+                is_accepted=True
+            ).count(),
+
+            "change_url": reverse(
+                "admin:forum_topic_change",
+                args=[topic.pk],
+            ),
+
+            "changelist_url": reverse(
+                "admin:forum_topic_changelist",
+            ),
+
+            "has_change_permission": self.has_change_permission(
+                request,
+                topic,
+            ),
+        }
+
+        request.current_app = self.admin_site.name
+
+        return render(
+            request,
+            "admin/forum/topic/topic_detail.html",
+            context,
+        )
+
 
 
 # ==================================================

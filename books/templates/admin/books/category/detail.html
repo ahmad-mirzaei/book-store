@@ -1,0 +1,200 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin/category_detail.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+
+<div class="book-detail-page category-detail-page">
+
+    <div class="book-detail-header">
+
+        <div>
+            <h1>جزئیات دسته‌بندی</h1>
+            <p>{{ category.name }}</p>
+        </div>
+
+        <div class="book-detail-actions">
+
+            {% if has_change_permission %}
+                <a href="{{ change_url }}" class="book-detail-button">
+                    <span class="material-symbols-outlined">edit</span>
+                    ویرایش دسته‌بندی
+                </a>
+            {% endif %}
+
+            <a href="{{ changelist_url }}" class="book-detail-button secondary">
+                <span class="material-symbols-outlined">arrow_back</span>
+                بازگشت به فهرست
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- آمار دسته‌بندی -->
+    <div class="book-detail-stats">
+
+        <div class="book-detail-stat-card">
+            <span class="material-symbols-outlined">menu_book</span>
+            <div>
+                <span>کل کتاب‌ها</span>
+                <strong>{{ total_books }}</strong>
+            </div>
+        </div>
+
+        <div class="book-detail-stat-card">
+            <span class="material-symbols-outlined">check_circle</span>
+            <div>
+                <span>کتاب‌های منتشرشده</span>
+                <strong>{{ active_books }}</strong>
+            </div>
+        </div>
+
+        <div class="book-detail-stat-card">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <div>
+                <span>کتاب‌های ناموجود</span>
+                <strong>{{ unavailable_books }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- اطلاعات دسته‌بندی -->
+    <div class="book-detail-card">
+
+        <div class="book-detail-card-header">
+            <h2>اطلاعات دسته‌بندی</h2>
+        </div>
+
+        <div class="book-detail-info-grid">
+
+            <div class="book-detail-info-item">
+                <span>نام دسته‌بندی</span>
+                <strong>{{ category.name }}</strong>
+            </div>
+
+            <div class="book-detail-info-item">
+                <span>شناسه</span>
+                <strong>{{ category.pk }}</strong>
+            </div>
+
+        </div>
+
+        <div class="book-detail-description">
+
+            <h3>توضیحات</h3>
+
+            {% if category.description %}
+                <p>{{ category.description|linebreaksbr }}</p>
+            {% else %}
+                <p class="empty-description">توضیحاتی ثبت نشده است.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- فهرست کتاب‌ها -->
+    <div class="book-detail-card category-books-card">
+
+        <div class="book-detail-card-header">
+            <h2>کتاب‌های این دسته‌بندی</h2>
+            <span>{{ total_books }} کتاب</span>
+        </div>
+
+        {% if books %}
+
+            <div class="category-books-table-wrapper">
+
+                <table class="category-books-table">
+
+                    <thead>
+                        <tr>
+                            <th>عنوان کتاب</th>
+                            <th>نویسنده</th>
+                            <th>قیمت</th>
+                            <th>موجودی</th>
+                            <th>وضعیت انتشار</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for book in books %}
+
+                            <tr>
+
+                                <td class="category-book-title">
+                                    {{ book.title }}
+                                </td>
+
+                                <td>{{ book.author }}</td>
+
+                                <td>
+                                    {{ book.price|floatformat:0 }}
+                                    تومان
+                                </td>
+
+                                <td>
+                                    {{ book.stock }}
+                                </td>
+
+                                <td>
+                                    {% if book.is_active %}
+                                        <span class="category-status active">
+                                            منتشر شده
+                                        </span>
+                                    {% else %}
+                                        <span class="category-status inactive">
+                                            پیش‌نویس
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if perms.books.change_book %}
+                                        <a
+                                            href="{% url 'admin:books_book_change' book.pk %}"
+                                            class="category-book-action"
+                                        >
+                                            ویرایش
+                                        </a>
+                                    {% else %}
+                                        <span class="category-no-access">—</span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="category-empty-state">
+                <span class="material-symbols-outlined">menu_book</span>
+                <p>هنوز کتابی در این دسته‌بندی ثبت نشده است.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

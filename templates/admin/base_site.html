@@ -4,7 +4,11 @@
 
 {% block extrastyle %}
     {{ block.super }}
-    <link rel="stylesheet" href="{% static 'css/custom_admin.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/admin/custom_admin.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/changelist.css' %}">
 {% endblock %}
 
 {% block extrahead %}

@@ -1,0 +1,228 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'orders/css/admin/order_detail.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+
+<div class="order-detail-page">
+
+    <!-- Header -->
+    <div class="order-detail-header">
+        <div>
+            <h1>جزئیات سفارش</h1>
+            <p>سفارش شماره {{ order.id }}</p>
+        </div>
+
+        <div class="order-detail-actions">
+
+            {% if has_change_permission %}
+                <a href="{{ change_url }}" class="order-detail-button">
+                    <span class="material-symbols-outlined">edit</span>
+                    ویرایش سفارش
+                </a>
+            {% endif %}
+
+            <a href="{{ changelist_url }}" class="order-detail-button secondary">
+                <span class="material-symbols-outlined">arrow_back</span>
+                بازگشت به فهرست
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- Status -->
+    <div class="order-detail-status-card">
+
+        <div>
+            <span class="order-detail-label">وضعیت سفارش</span>
+
+            {% if order.status == "paid" %}
+                <span class="order-status-badge paid">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    پرداخت شده
+                </span>
+
+            {% elif order.status == "pending" %}
+                <span class="order-status-badge pending">
+                    <span class="material-symbols-outlined">schedule</span>
+                    در انتظار پرداخت
+                </span>
+
+            {% elif order.status == "cancelled" %}
+                <span class="order-status-badge cancelled">
+                    <span class="material-symbols-outlined">cancel</span>
+                    لغو شده
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="order-tracking-info">
+            <span class="order-detail-label">کد پیگیری</span>
+            <strong>{{ order.tracking_code }}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- Statistics -->
+    <div class="order-detail-stats">
+
+        <div class="order-detail-stat-card">
+            <span class="material-symbols-outlined">menu_book</span>
+            <div>
+                <span>تعداد اقلام</span>
+                <strong>{{ items|length }}</strong>
+            </div>
+        </div>
+
+        <div class="order-detail-stat-card">
+            <span class="material-symbols-outlined">inventory_2</span>
+            <div>
+                <span>تعداد کل کتاب‌ها</span>
+                <strong>{{ total_quantity }}</strong>
+            </div>
+        </div>
+
+        <div class="order-detail-stat-card">
+            <span class="material-symbols-outlined">payments</span>
+            <div>
+                <span>مبلغ کل سفارش</span>
+                <strong>{{ total_price|floatformat:0 }} تومان</strong>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Customer Information -->
+    <div class="order-detail-card">
+
+        <div class="order-detail-card-header">
+            <h2>
+                <span class="material-symbols-outlined">person</span>
+                اطلاعات مشتری
+            </h2>
+        </div>
+
+        <div class="order-detail-info-grid">
+
+            <div class="order-detail-info-item">
+                <span>نام و نام خانوادگی</span>
+                <strong>{{ order.full_name }}</strong>
+            </div>
+
+            <div class="order-detail-info-item">
+                <span>شماره تماس</span>
+                <strong dir="ltr">{{ order.phone }}</strong>
+            </div>
+
+            <div class="order-detail-info-item">
+                <span>کد پستی</span>
+                <strong>{{ order.postal_code }}</strong>
+            </div>
+
+            <div class="order-detail-info-item">
+                <span>تاریخ ثبت سفارش</span>
+                <strong>{{ order.created_at_jalali }}</strong>
+            </div>
+
+            <div class="order-detail-info-item full-width">
+                <span>آدرس کامل</span>
+                <strong>{{ order.address|linebreaksbr }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Order Items -->
+    <div class="order-detail-card order-items-card">
+
+        <div class="order-detail-card-header">
+            <h2>
+                <span class="material-symbols-outlined">shopping_bag</span>
+                اقلام سفارش
+            </h2>
+
+            <span class="order-items-count">
+                {{ items|length }} قلم
+            </span>
+        </div>
+
+        {% if items %}
+
+            <div class="order-items-table-wrapper">
+
+                <table class="order-items-table">
+
+                    <thead>
+                        <tr>
+                            <th>ردیف</th>
+                            <th>عنوان کتاب</th>
+                            <th>قیمت واحد</th>
+                            <th>تعداد</th>
+                            <th>قیمت نهایی</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in items %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td class="order-book-title">
+                                    {{ item.book.title }}
+                                </td>
+
+                                <td>
+                                    {{ item.price|floatformat:0 }} تومان
+                                </td>
+
+                                <td>
+                                    {{ item.quantity }}
+                                </td>
+
+                                <td class="order-item-total">
+                                    {{ item.price|floatformat:0 }} × {{ item.quantity }}
+                                    =
+                                    {% widthratio item.price 1 item.quantity as item_total %}
+                                    {{ item_total|floatformat:0 }} تومان
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="4">مبلغ کل سفارش</td>
+                            <td>{{ total_price|floatformat:0 }} تومان</td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="order-empty-state">
+                <span class="material-symbols-outlined">shopping_bag</span>
+                <p>هیچ قلمی برای این سفارش ثبت نشده است.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

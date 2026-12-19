@@ -14,6 +14,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from datetime import timedelta
 from django.templatetags.static import static
+from django.urls import reverse_lazy
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -254,7 +255,7 @@ UNFOLD = {
     "SHOW_UI_WARNINGS": False,
 
     # حالت روشن برای کل پنل
-    "THEME": "light",
+    "THEME": None,
 
     # ظاهر
     "BORDER_RADIUS": "12px",
@@ -291,10 +292,224 @@ UNFOLD = {
         },
     },
 
+
     "SIDEBAR": {
         "show_search": True,
-        "show_all_applications": True,
+        "show_all_applications": False,
+
+        "navigation": [
+
+            # =========================================
+            # داشبورد
+            # =========================================
+
+            {
+                "title": "مدیریت اصلی",
+                "separator": True,
+                "collapsible": False,
+                "items": [
+                    {
+                        "title": "داشبورد",
+                        "icon": "dashboard",
+                        "link": reverse_lazy("admin:index"),
+                    },
+                ],
+            },
+
+            # =========================================
+            # مدیریت کاربران و امنیت
+            # =========================================
+
+            {
+                "title": "کاربران و امنیت",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "کاربران",
+                        "icon": "group",
+                        "link": reverse_lazy("admin:accounts_user_changelist"),
+                        "permission": lambda request: request.user.has_perm("accounts.view_user"),
+                    },
+                    {
+                        "title": "کدهای یک‌بارمصرف",
+                        "icon": "password",
+                        "link": reverse_lazy("admin:accounts_otpcode_changelist"),
+                        "permission": lambda request: request.user.has_perm("accounts.view_otpcode"),
+                    },
+                    {
+                        "title": "محدودیت درخواست کد",
+                        "icon": "lock",
+                        "link": reverse_lazy("admin:accounts_otprequestlock_changelist"),
+                        "permission": lambda request: request.user.has_perm("accounts.view_otprequestlock"),
+                    },
+                ],
+            },
+
+            # =========================================
+            # فروشگاه
+            # =========================================
+
+            {
+                "title": "فروشگاه",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "دسته‌بندی کتاب‌ها",
+                        "icon": "category",
+                        "link": reverse_lazy("admin:books_category_changelist"),
+                        "permission": lambda request: request.user.has_perm("books.view_category"),
+                    },
+                    {
+                        "title": "کتاب‌ها",
+                        "icon": "menu_book",
+                        "link": reverse_lazy("admin:books_book_changelist"),
+                        "permission": lambda request: request.user.has_perm("books.view_book"),
+                    },
+                    {
+                        "title": "نظرات و پرسش‌های کتاب",
+                        "icon": "rate_review",
+                        "link": reverse_lazy("admin:books_bookreview_changelist"),
+                        "permission": lambda request: request.user.has_perm("books.view_bookreview"),
+                    },
+                    {
+                        "title": "امتیازهای کتاب",
+                        "icon": "star",
+                        "link": reverse_lazy("admin:books_bookrating_changelist"),
+                        "permission": lambda request: request.user.has_perm("books.view_bookrating"),
+                    },
+                    {
+                        "title": "سفارش‌ها",
+                        "icon": "shopping_bag",
+                        "link": reverse_lazy("admin:orders_order_changelist"),
+                        "permission": lambda request: request.user.has_perm("orders.view_order"),
+                    },
+                ],
+            },
+
+            # =========================================
+            # انجمن برنامه‌نویسی
+            # =========================================
+
+            {
+                "title": "انجمن برنامه‌نویسی",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "دسته‌بندی‌های انجمن",
+                        "icon": "category",
+                        "link": reverse_lazy("admin:forum_category_changelist"),
+                        "permission": lambda request: request.user.has_perm("forum.view_category"),
+                    },
+                    {
+                        "title": "پرسش‌های کاربران",
+                        "icon": "forum",
+                        "link": reverse_lazy("admin:forum_topic_changelist"),
+                        "permission": lambda request: request.user.has_perm("forum.view_topic"),
+                    },
+                    {
+                        "title": "پاسخ‌های کاربران",
+                        "icon": "question_answer",
+                        "link": reverse_lazy("admin:forum_post_changelist"),
+                        "permission": lambda request: request.user.has_perm("forum.view_post"),
+                    },
+                    {
+                        "title": "رأی‌های کاربران",
+                        "icon": "how_to_vote",
+                        "link": reverse_lazy("admin:forum_vote_changelist"),
+                        "permission": lambda request: request.user.has_perm("forum.view_vote"),
+                    },
+                ],
+            },
+
+            # =========================================
+            # آموزش و تمرین
+            # =========================================
+
+            {
+                "title": "آموزش و تمرین",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "دسته‌بندی تمرین‌ها",
+                        "icon": "category",
+                        "link": reverse_lazy("admin:exercises_exercisecategory_changelist"),
+                        "permission": lambda request: request.user.has_perm("exercises.view_exercisecategory"),
+                    },
+                    {
+                        "title": "مدیریت تمرین‌ها",
+                        "icon": "school",
+                        "link": reverse_lazy("admin:exercises_exercise_changelist"),
+                        "permission": lambda request: request.user.has_perm("exercises.view_exercise"),
+                    },
+                    {
+                        "title": "پاسخ‌های کاربران",
+                        "icon": "assignment",
+                        "link": reverse_lazy("admin:exercises_exercisesubmission_changelist"),
+                        "permission": lambda request: request.user.has_perm("exercises.view_exercisesubmission"),
+                    },
+                ],
+            },
+
+            # =========================================
+            # ارتباط با کاربران
+            # =========================================
+
+            {
+                "title": "ارتباط با کاربران",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "پیام‌های تماس",
+                        "icon": "mail",
+                        "link": reverse_lazy("admin:contact_contactmessage_changelist"),
+                        "permission": lambda request: request.user.has_perm("contact.view_contactmessage"),
+                    },
+                    {
+                        "title": "تیکت‌های پشتیبانی",
+                        "icon": "support_agent",
+                        "link": reverse_lazy("admin:support_ticket_changelist"),
+                        "permission": lambda request: (
+                            request.user.is_superuser
+                            or (
+                                request.user.groups.filter(name="Support").exists()
+                                and request.user.has_perm("support.view_ticket")
+                            )
+                        ),
+                    },
+                    {
+                        "title": "پیام‌های تیکت‌ها",
+                        "icon": "chat",
+                        "link": reverse_lazy("admin:support_ticketmessage_changelist"),
+                        "permission": lambda request: (
+                            request.user.is_superuser
+                            or (
+                                request.user.groups.filter(name="Support").exists()
+                                and request.user.has_perm("support.view_ticketmessage")
+                            )
+                        ),
+                    },
+                    {
+                        "title": "اعلان‌های سایت",
+                        "icon": "notifications",
+                        "link": reverse_lazy("admin:notifications_notification_changelist"),
+                        "permission": lambda request: request.user.has_perm("notifications.view_notification"),
+                    },
+                    {
+                        "title": "اعلان‌های قدیمی انجمن",
+                        "icon": "notifications_active",
+                        "link": reverse_lazy("admin:forum_notification_changelist"),
+                        "permission": lambda request: request.user.has_perm("forum.view_notification"),
+                    },
+                ],
+            },
+        ],
     },
+
 
     "CHANGEFORM": {
         "show_actions": True,

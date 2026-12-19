@@ -32,7 +32,7 @@ class Book(models.Model):
     cover = models.ImageField(upload_to="books/covers/", blank=True, null=True, verbose_name = "تصویر")
     is_active = models.BooleanField(default=True, verbose_name = "فعال / غیرفعال")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
-    updated_at = models.DateTimeField(auto_now=True, verbose_name="تاریخ به روزرسانی")
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="تاریخ بروزرسانی")
     class Meta:
         verbose_name = "کتاب"
         verbose_name_plural = "کتاب‌ها"
@@ -42,10 +42,10 @@ class Book(models.Model):
 
 
 class BookImage(models.Model):
-    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="images")
-    image = models.ImageField(upload_to="books/gallery/")
-    alt_text = models.CharField(max_length=200, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True)
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="images", verbose_name="تصاویر")
+    image = models.ImageField(upload_to="books/gallery/", verbose_name="تصویر")
+    alt_text = models.CharField(max_length=200, blank=True, verbose_name="متن جایگزین")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
 
     def __str__(self):
         return f"تصویر {self.book.title}"
@@ -136,9 +136,9 @@ class BookRating(models.Model):
         verbose_name="امتیاز"
     )
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
 
-    updated_at = models.DateTimeField(auto_now=True)
+    updated_at = models.DateTimeField(auto_now=True, verbose_name="تاریخ بروزرسانی")
 
     class Meta:
         verbose_name = "امتیاز کتاب"

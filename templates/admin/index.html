@@ -200,7 +200,7 @@
             </div>
 
             <a href="{% url 'admin:notifications_notification_changelist' %}"
-                class="dashboard-view-all">
+               class="dashboard-view-all">
                 مدیریت اعلان‌ها
                 <span class="material-symbols-outlined">arrow_back</span>
             </a>
@@ -244,6 +244,28 @@
                 <div class="card-note">در انتظار مشاهده توسط کاربران</div>
             </div>
 
+            <!-- Today's Notifications -->
+            <div class="dashboard-card">
+                <div class="dashboard-card-top">
+                    <span class="dashboard-card-icon">
+                        <span class="material-symbols-outlined">
+                            today
+                        </span>
+                    </span>
+
+                    <span class="dashboard-card-caption">امروز</span>
+                </div>
+
+                <div class="card-label">اعلان‌های امروز</div>
+                <div class="card-value">{{ today_notifications }}</div>
+
+                <div class="card-note">تعداد اعلان‌های ایجادشده امروز</div>
+            </div>
+
+        </div>
+    </section>
+
+
     <!-- Recent Notifications -->
     <section class="dashboard-section">
 
@@ -280,7 +302,6 @@
 
                         <tr class="{% if not notification.is_read %}notification-unread-row{% endif %}">
 
-                            <!-- Notification Title -->
                             <td>
                                 <a class="dashboard-notification-title {% if not notification.is_read %}notification-unread-title{% endif %}"
                                    href="{% url 'admin:notifications_notification_change' notification.pk %}">
@@ -293,27 +314,18 @@
                                 </a>
                             </td>
 
-                            <!-- Recipient -->
                             <td>
                                 {{ notification.recipient.phone }}
                             </td>
 
-                            <!-- Notification Type -->
                             <td>
                                 <span class="notification-type">
                                     {{ notification.get_notification_type_display }}
                                 </span>
                             </td>
 
-                            <!-- Read Status -->
                             <td>
-                                <span class="dashboard-status
-                                    {% if notification.is_read %}
-                                        status-paid
-                                    {% else %}
-                                        status-pending
-                                    {% endif %}
-                                ">
+                                <span class="dashboard-status {% if notification.is_read %}status-paid{% else %}status-pending{% endif %}">
                                     {% if notification.is_read %}
                                         خوانده‌شده
                                     {% else %}
@@ -322,7 +334,6 @@
                                 </span>
                             </td>
 
-                            <!-- Date -->
                             <td>
                                 <span class="notification-date">
                                     {{ notification.created_at|jformat:"%Y/%m/%d - %H:%M" }}
@@ -347,27 +358,6 @@
                 </tbody>
 
             </table>
-
-        </div>
-    </section>
-
-            <!-- Today's Notifications -->
-            <div class="dashboard-card">
-                <div class="dashboard-card-top">
-                    <span class="dashboard-card-icon">
-                        <span class="material-symbols-outlined">
-                            today
-                        </span>
-                    </span>
-
-                    <span class="dashboard-card-caption">امروز</span>
-                </div>
-
-                <div class="card-label">اعلان‌های امروز</div>
-                <div class="card-value">{{ today_notifications }}</div>
-
-                <div class="card-note">تعداد اعلان‌های ایجادشده امروز</div>
-            </div>
 
         </div>
     </section>
@@ -561,15 +551,7 @@
                             </td>
 
                             <td>
-                                <span class="dashboard-status
-                                    {% if order.status == 'paid' %}
-                                        status-paid
-                                    {% elif order.status == 'pending' %}
-                                        status-pending
-                                    {% elif order.status == 'cancelled' %}
-                                        status-cancelled
-                                    {% endif %}
-                                ">
+                                <span class="dashboard-status {% if order.status == 'paid' %}status-paid{% elif order.status == 'pending' %}status-pending{% elif order.status == 'cancelled' %}status-cancelled{% endif %}">
                                     {{ order.get_status_display }}
                                 </span>
                             </td>
@@ -579,101 +561,14 @@
                         </tr>
 
                     {% empty %}
+
                         <tr>
                             <td colspan="6" class="dashboard-empty">
                                 <span class="material-symbols-outlined">inbox</span>
                                 <span>هنوز سفارشی ثبت نشده است.</span>
                             </td>
                         </tr>
-                    {% endfor %}
 
-                </tbody>
-
-            </table>
-
-        </div>
-    </section>
-
-
-    <!-- Recent Notifications -->
-    <section class="dashboard-section">
-
-        <div class="dashboard-section-heading">
-            <div>
-                <h2>آخرین اعلان‌ها</h2>
-                <p>آخرین اعلان‌های ارسال‌شده به کاربران</p>
-            </div>
-
-            <a href="{% url 'admin:notifications_notification_changelist' %}"
-               class="dashboard-view-all">
-                مشاهده همه
-                <span class="material-symbols-outlined">arrow_back</span>
-            </a>
-        </div>
-
-        <div class="dashboard-table-wrap">
-
-            <table class="dashboard-table">
-
-                <thead>
-                    <tr>
-                        <th>عنوان اعلان</th>
-                        <th>دریافت‌کننده</th>
-                        <th>نوع اعلان</th>
-                        <th>وضعیت</th>
-                        <th>تاریخ</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    {% for notification in recent_notifications %}
-                        <tr>
-
-                            <td>
-                                <a class="dashboard-order-id"
-                                   href="{% url 'admin:notifications_notification_change' notification.pk %}">
-                                    {{ notification.title }}
-                                </a>
-                            </td>
-
-                            <td>{{ notification.recipient.phone }}</td>
-
-                            <td>
-                                {{ notification.get_notification_type_display }}
-                            </td>
-
-                            <td>
-                                <span class="dashboard-status
-                                    {% if notification.is_read %}
-                                        status-paid
-                                    {% else %}
-                                        status-pending
-                                    {% endif %}
-                                ">
-                                    {% if notification.is_read %}
-                                        خوانده‌شده
-                                    {% else %}
-                                        خوانده‌نشده
-                                    {% endif %}
-                                </span>
-                            </td>
-
-                            <td>
-                                {{ notification.created_at|jformat:"%Y/%m/%d - %H:%M" }}
-                            </td>
-
-                        </tr>
-
-                    {% empty %}
-                        <tr>
-                            <td colspan="5" class="dashboard-empty">
-                                <span class="material-symbols-outlined">
-                                    notifications_off
-                                </span>
-                                <span>هنوز اعلانی ثبت نشده است.</span>
-                            </td>
-                        </tr>
                     {% endfor %}
 
                 </tbody>

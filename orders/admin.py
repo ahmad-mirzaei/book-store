@@ -1,5 +1,8 @@
 
 from django.contrib import admin
+from django.http import Http404
+from django.shortcuts import render
+from django.urls import path, reverse
 from django.utils.html import format_html
 
 from unfold.admin import ModelAdmin, TabularInline
@@ -50,6 +53,7 @@ class OrderAdmin(ModelAdmin):
         "status_badge",
         "tracking_code",
         "created_at_jalali",
+        "detail_link",
     )
 
     list_display_links = (
@@ -109,6 +113,22 @@ class OrderAdmin(ModelAdmin):
     save_on_top = True
 
     # ----------------------------------------------
+    # URL صفحه جزئیات سفارش
+    # ----------------------------------------------
+
+    def get_urls(self):
+
+        custom_urls = [
+            path(
+                "<path:object_id>/detail/",
+                self.admin_site.admin_view(self.detail_view),
+                name="orders_order_detail",
+            ),
+        ]
+
+        return custom_urls + super().get_urls()
+
+    # ----------------------------------------------
     # شناسه سفارش
     # ----------------------------------------------
 
@@ -117,6 +137,7 @@ class OrderAdmin(ModelAdmin):
         ordering="id",
     )
     def display_id(self, obj):
+
         return format_html(
             '<span style="font-weight:800; color:var(--color-primary-600);">'
             '#{}'
@@ -133,6 +154,7 @@ class OrderAdmin(ModelAdmin):
         ordering="full_name",
     )
     def customer_name(self, obj):
+
         return obj.full_name or "—"
 
     # ----------------------------------------------
@@ -143,6 +165,7 @@ class OrderAdmin(ModelAdmin):
         description="مبلغ سفارش",
     )
     def display_total_price(self, obj):
+
         return format_html(
             '<span style="font-weight:800; white-space:nowrap;">'
             '{} تومان'
@@ -214,4 +237,83 @@ class OrderAdmin(ModelAdmin):
         ordering="created_at",
     )
     def created_at_jalali(self, obj):
+
         return obj.created_at_jalali
+
+    # ----------------------------------------------
+    # لینک جزئیات سفارش
+    # ----------------------------------------------
+
+    @admin.display(description="جزئیات")
+    def detail_link(self, obj):
+
+        url = reverse(
+            "admin:orders_order_detail",
+            args=[obj.pk],
+        )
+
+        return format_html(
+            '<a href="{}" class="book-detail-link">'
+            '<span class="material-symbols-outlined">visibility</span>'
+            '<span>مشاهده</span>'
+            '</a>',
+            url,
+        )
+
+    # ----------------------------------------------
+    # صفحه جزئیات سفارش
+    # ----------------------------------------------
+
+    def detail_view(self, request, object_id):
+
+        order = self.get_object(request, object_id)
+
+        if order is None:
+            raise Http404("سفارش موردنظر پیدا نشد.")
+
+        if not self.has_view_permission(request, order):
+            raise Http404
+
+        items = order.items.select_related(
+            "book"
+        ).all()
+
+        total_quantity = sum(
+            item.quantity for item in items
+        )
+
+        context = {
+            **self.admin_site.each_context(request),
+
+            "opts": self.model._meta,
+            "original": order,
+            "title": f"جزئیات سفارش شماره {order.pk}",
+
+            "order": order,
+            "items": items,
+
+            "total_price": order.get_total_price(),
+            "total_quantity": total_quantity,
+
+            "change_url": reverse(
+                "admin:orders_order_change",
+                args=[order.pk],
+            ),
+
+            "changelist_url": reverse(
+                "admin:orders_order_changelist",
+            ),
+
+            "has_change_permission": self.has_change_permission(
+                request,
+                order,
+            ),
+        }
+
+        request.current_app = self.admin_site.name
+
+        return render(
+            request,
+            "admin/orders/order/detail.html",
+            context,
+        )

@@ -34,7 +34,7 @@ class Order(models.Model):
         related_name="orders",
         verbose_name="کاربر"
     )
-    
+        
     @property
     def created_at_jalali(self):
         if self.created_at:
@@ -44,7 +44,7 @@ class Order(models.Model):
             ).strftime('%Y/%m/%d - %H:%M')
 
         return '-'
-    
+        
     STATUS_CHOICES = [
         ("pending", "در انتظار پرداخت"),
         ("paid", "پرداخت شده"),
@@ -68,7 +68,7 @@ class Order(models.Model):
         max_length=10,
         verbose_name="کد پستی"
     )
-    
+        
     tracking_code = models.CharField(
         max_length=12,
         default=generate_tracking_code,
@@ -76,8 +76,8 @@ class Order(models.Model):
         editable=False,
         verbose_name="کد پیگیری"
     )
-    
-    # created_at = models.DateTimeField(auto_now_add=True, verbose_name = "تاریخ ایجاد")
+        
+# created_at = models.DateTimeField(auto_now_add=True, verbose_name = "تاریخ ایجاد")
 
     status = models.CharField(
         max_length=20,

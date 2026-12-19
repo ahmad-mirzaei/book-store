@@ -1,0 +1,223 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'forum/css/admin/category_detail.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+
+<div class="forum-category-detail">
+
+    <!-- Header -->
+    <div class="forum-detail-header">
+        <div>
+            <span class="forum-detail-eyebrow">FORUM MANAGEMENT</span>
+            <h1>جزئیات دسته‌بندی انجمن</h1>
+            <p>اطلاعات و پرسش‌های ثبت‌شده در این دسته‌بندی</p>
+        </div>
+
+        <div class="forum-detail-actions">
+            {% if has_change_permission %}
+                <a href="{{ change_url }}" class="forum-btn forum-btn-primary">
+                    <span class="material-symbols-outlined">edit</span>
+                    ویرایش دسته‌بندی
+                </a>
+            {% endif %}
+
+            <a href="{{ changelist_url }}" class="forum-btn forum-btn-secondary">
+                <span class="material-symbols-outlined">arrow_back</span>
+                بازگشت به فهرست
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="forum-detail-stats">
+
+        <div class="forum-stat-card">
+            <div class="forum-stat-icon navy">
+                <span class="material-symbols-outlined">forum</span>
+            </div>
+            <div>
+                <span class="forum-stat-label">کل پرسش‌ها</span>
+                <strong>{{ total_topics }}</strong>
+            </div>
+        </div>
+
+        <div class="forum-stat-card">
+            <div class="forum-stat-icon green">
+                <span class="material-symbols-outlined">verified</span>
+            </div>
+            <div>
+                <span class="forum-stat-label">پرسش‌های تأییدشده</span>
+                <strong>{{ approved_topics }}</strong>
+            </div>
+        </div>
+
+        <div class="forum-stat-card">
+            <div class="forum-stat-icon gold">
+                <span class="material-symbols-outlined">task_alt</span>
+            </div>
+            <div>
+                <span class="forum-stat-label">پرسش‌های حل‌شده</span>
+                <strong>{{ solved_topics }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Category Information -->
+    <section class="forum-detail-card">
+
+        <div class="forum-card-heading">
+            <span class="material-symbols-outlined">category</span>
+            <h2>اطلاعات دسته‌بندی</h2>
+        </div>
+
+        <div class="forum-category-info-grid">
+
+            <div class="forum-info-item">
+                <span>نام دسته‌بندی</span>
+                <strong>{{ category.name }}</strong>
+            </div>
+
+            <div class="forum-info-item">
+                <span>شناسه</span>
+                <strong>#{{ category.pk }}</strong>
+            </div>
+
+            <div class="forum-info-item">
+                <span>نامک</span>
+                <strong dir="ltr">{{ category.slug }}</strong>
+            </div>
+
+            <div class="forum-info-item">
+                <span>وضعیت</span>
+                {% if category.is_active %}
+                    <span class="forum-status active">فعال</span>
+                {% else %}
+                    <span class="forum-status inactive">غیرفعال</span>
+                {% endif %}
+            </div>
+
+            <div class="forum-info-item">
+                <span>تاریخ ایجاد</span>
+                <strong>{{ category.created_at|date:"Y/m/d - H:i" }}</strong>
+            </div>
+
+        </div>
+
+        <div class="forum-category-description">
+            <span>توضیحات</span>
+            <p>
+                {% if category.description %}
+                    {{ category.description|linebreaksbr }}
+                {% else %}
+                    توضیحاتی برای این دسته‌بندی ثبت نشده است.
+                {% endif %}
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Topics -->
+    <section class="forum-detail-card">
+
+        <div class="forum-card-heading">
+            <span class="material-symbols-outlined">forum</span>
+            <h2>پرسش‌های این دسته‌بندی</h2>
+            <span class="forum-heading-count">{{ total_topics }}</span>
+        </div>
+
+        {% if topics %}
+
+            <div class="forum-table-wrapper">
+                <table class="forum-detail-table">
+
+                    <thead>
+                        <tr>
+                            <th>عنوان پرسش</th>
+                            <th>نویسنده</th>
+                            <th>تعداد پاسخ</th>
+                            <th>وضعیت تأیید</th>
+                            <th>وضعیت حل</th>
+                            <th>امتیاز</th>
+                            <th>تاریخ ایجاد</th>
+                            <th>مدیریت</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for topic in topics %}
+                            <tr>
+
+                                <td class="topic-title-cell">
+                                    {{ topic.title }}
+                                </td>
+
+                                <td>
+                                    {{ topic.author }}
+                                </td>
+
+                                <td>
+                                    {{ topic._post_count }}
+                                </td>
+
+                                <td>
+                                    {% if topic.is_approved %}
+                                        <span class="forum-status active">تأییدشده</span>
+                                    {% else %}
+                                        <span class="forum-status inactive">در انتظار تأیید</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if topic.is_solved %}
+                                        <span class="forum-status active">حل‌شده</span>
+                                    {% else %}
+                                        <span class="forum-status pending">حل‌نشده</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <strong>{{ topic.score }}</strong>
+                                </td>
+
+                                <td>
+                                    {{ topic.created_at|date:"Y/m/d" }}
+                                </td>
+
+                                <td>
+                                    <a
+                                        href="{% url 'admin:forum_topic_change' topic.pk %}"
+                                        class="forum-table-link"
+                                    >
+                                        مشاهده و ویرایش
+                                    </a>
+                                </td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        {% else %}
+
+            <div class="forum-empty-state">
+                <span class="material-symbols-outlined">forum</span>
+                <strong>هنوز پرسشی ثبت نشده است.</strong>
+                <p>پرسش‌های مربوط به این دسته‌بندی در این قسمت نمایش داده می‌شوند.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

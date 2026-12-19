@@ -1,0 +1,278 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'forum/css/admin/topic_detail.css' %}?v=1">
+{% endblock %}
+
+{% block content %}
+
+<div class="forum-topic-detail">
+
+    <!-- Header -->
+    <div class="forum-detail-header">
+        <div>
+            <span class="forum-detail-eyebrow">FORUM MANAGEMENT</span>
+            <h1>جزئیات پرسش</h1>
+            <p>مشاهده اطلاعات کامل پرسش و پاسخ‌های کاربران</p>
+        </div>
+
+        <div class="forum-detail-actions">
+
+            {% if has_change_permission %}
+                <a href="{{ change_url }}" class="forum-btn forum-btn-primary">
+                    <span class="material-symbols-outlined">edit</span>
+                    ویرایش پرسش
+                </a>
+            {% endif %}
+
+            <a href="{{ changelist_url }}" class="forum-btn forum-btn-secondary">
+                <span class="material-symbols-outlined">arrow_back</span>
+                بازگشت به فهرست
+            </a>
+
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="forum-detail-stats">
+
+        <div class="forum-stat-card">
+            <div class="forum-stat-icon navy">
+                <span class="material-symbols-outlined">forum</span>
+            </div>
+            <div>
+                <span class="forum-stat-label">کل پاسخ‌ها</span>
+                <strong>{{ total_posts }}</strong>
+            </div>
+        </div>
+
+        <div class="forum-stat-card">
+            <div class="forum-stat-icon green">
+                <span class="material-symbols-outlined">verified</span>
+            </div>
+            <div>
+                <span class="forum-stat-label">پاسخ‌های تأییدشده</span>
+                <strong>{{ approved_posts }}</strong>
+            </div>
+        </div>
+
+        <div class="forum-stat-card">
+            <div class="forum-stat-icon gold">
+                <span class="material-symbols-outlined">task_alt</span>
+            </div>
+            <div>
+                <span class="forum-stat-label">پاسخ پذیرفته‌شده</span>
+                <strong>{{ accepted_posts }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Topic Information -->
+    <section class="forum-detail-card">
+
+        <div class="forum-card-heading">
+            <span class="material-symbols-outlined">help</span>
+            <h2>اطلاعات پرسش</h2>
+        </div>
+
+        <div class="forum-topic-title">
+            <h2>{{ topic.title }}</h2>
+        </div>
+
+        <div class="forum-topic-info-grid">
+
+            <div class="forum-info-item">
+                <span>شناسه پرسش</span>
+                <strong>#{{ topic.pk }}</strong>
+            </div>
+
+            <div class="forum-info-item">
+                <span>نویسنده</span>
+                <strong>{{ topic.author }}</strong>
+            </div>
+
+            <div class="forum-info-item">
+                <span>دسته‌بندی</span>
+                <strong>{{ topic.category.name }}</strong>
+            </div>
+
+            <div class="forum-info-item">
+                <span>امتیاز</span>
+                <strong>{{ topic.score }}</strong>
+            </div>
+
+            <div class="forum-info-item">
+                <span>تاریخ ایجاد</span>
+                <strong>{{ topic.created_at|date:"Y/m/d - H:i" }}</strong>
+            </div>
+
+            <div class="forum-info-item">
+                <span>آخرین ویرایش</span>
+                <strong>{{ topic.updated_at|date:"Y/m/d - H:i" }}</strong>
+            </div>
+
+        </div>
+
+        <!-- Topic Status -->
+        <div class="forum-topic-statuses">
+
+            <div class="forum-status-item">
+                <span>وضعیت تأیید</span>
+
+                {% if topic.is_approved %}
+                    <span class="forum-status active">تأییدشده</span>
+                {% else %}
+                    <span class="forum-status inactive">در انتظار تأیید</span>
+                {% endif %}
+            </div>
+
+            <div class="forum-status-item">
+                <span>وضعیت حل</span>
+
+                {% if topic.is_solved %}
+                    <span class="forum-status active">حل‌شده</span>
+                {% else %}
+                    <span class="forum-status pending">حل‌نشده</span>
+                {% endif %}
+            </div>
+
+            <div class="forum-status-item">
+                <span>وضعیت پرسش</span>
+
+                {% if topic.is_closed %}
+                    <span class="forum-status inactive">بسته‌شده</span>
+                {% else %}
+                    <span class="forum-status active">باز</span>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- Topic Content -->
+        <div class="forum-content-section">
+            <h3>
+                <span class="material-symbols-outlined">description</span>
+                متن پرسش
+            </h3>
+
+            <div class="forum-topic-content">
+                {{ topic.content|linebreaksbr }}
+            </div>
+        </div>
+
+        <!-- Topic Code -->
+        {% if topic.code %}
+            <div class="forum-code-section">
+                <h3>
+                    <span class="material-symbols-outlined">code</span>
+                    کد پایتون سؤال
+                </h3>
+
+                <pre class="forum-code-block"><code>{{ topic.code }}</code></pre>
+            </div>
+        {% endif %}
+
+    </section>
+
+    <!-- Posts -->
+    <section class="forum-detail-card">
+
+        <div class="forum-card-heading">
+            <span class="material-symbols-outlined">forum</span>
+            <h2>پاسخ‌های کاربران</h2>
+            <span class="forum-heading-count">{{ total_posts }}</span>
+        </div>
+
+        {% if posts %}
+
+            <div class="forum-post-list">
+
+                {% for post in posts %}
+
+                    <article class="forum-post-card">
+
+                        <div class="forum-post-header">
+
+                            <div class="forum-post-author">
+                                <span class="material-symbols-outlined">account_circle</span>
+
+                                <div>
+                                    <strong>{{ post.author }}</strong>
+                                    <span>پاسخ شماره {{ post.pk }}</span>
+                                </div>
+                            </div>
+
+                            <div class="forum-post-badges">
+
+                                {% if post.is_approved %}
+                                    <span class="forum-status active">تأییدشده</span>
+                                {% else %}
+                                    <span class="forum-status inactive">در انتظار تأیید</span>
+                                {% endif %}
+
+                                {% if post.is_accepted %}
+                                    <span class="forum-status accepted">پاسخ پذیرفته‌شده</span>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                        {% if post.content %}
+                            <div class="forum-post-content">
+                                {{ post.content|linebreaksbr }}
+                            </div>
+                        {% endif %}
+
+                        {% if post.code %}
+                            <div class="forum-post-code">
+                                <span class="forum-code-label">
+                                    <span class="material-symbols-outlined">code</span>
+                                    کد پایتون پاسخ
+                                </span>
+
+                                <pre class="forum-code-block"><code>{{ post.code }}</code></pre>
+                            </div>
+                        {% endif %}
+
+                        <div class="forum-post-footer">
+                            <span>
+                                <span class="material-symbols-outlined">thumb_up</span>
+                                امتیاز: {{ post.score }}
+                            </span>
+
+                            <span>
+                                <span class="material-symbols-outlined">schedule</span>
+                                {{ post.created_at|date:"Y/m/d - H:i" }}
+                            </span>
+
+                            <a href="{% url 'admin:forum_post_change' post.pk %}">
+                                مشاهده و ویرایش پاسخ
+                            </a>
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="forum-empty-state">
+                <span class="material-symbols-outlined">forum</span>
+                <strong>هنوز پاسخی برای این پرسش ثبت نشده است.</strong>
+                <p>پاسخ‌های کاربران در این قسمت نمایش داده می‌شوند.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
