@@ -1453,3 +1453,8 @@ html:not(.dark) body.app-books fieldset > h2 {
 .dark #nav-sidebar-apps::-webkit-scrollbar-track {
     background: #263548;
 }
+
+/* Hide Django's generic form error message */
+p.errornote {
+    display: none !important;
+}

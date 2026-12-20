@@ -1,4 +1,4 @@
-
+from django.core.exceptions import ValidationError
 from django.contrib import admin
 from django import forms
 from django.db import transaction
@@ -92,9 +92,24 @@ class ExerciseSubmissionAdminForm(forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
 
+        # جلوگیری از ویرایش پاسخ تأییدشده
+        if self.instance.pk:
+            current_status = (
+                ExerciseSubmission.objects
+                .filter(pk=self.instance.pk)
+                .values_list('status', flat=True)
+                .first()
+            )
+
+            if current_status == 'approved':
+                raise forms.ValidationError(
+                    'این پاسخ قبلاً تأیید شده است و امکان ویرایش آن وجود ندارد.'
+                )
+
         status = cleaned_data.get('status')
         reason = cleaned_data.get('rejection_reason', '')
 
+        # هنگام رد پاسخ، ثبت دلیل الزامی است
         if status == 'rejected' and not reason.strip():
             self.add_error(
                 'rejection_reason',
@@ -102,6 +117,8 @@ class ExerciseSubmissionAdminForm(forms.ModelForm):
             )
 
         return cleaned_data
+
+
 
 
 @admin.register(ExerciseSubmission)
@@ -174,21 +191,17 @@ class ExerciseSubmissionAdmin(admin.ModelAdmin):
 
         return readonly
 
+    
     def save_model(self, request, obj, form, change):
 
         if not request.user.is_staff and not request.user.is_superuser:
-            raise PermissionError('دسترسی غیرمجاز')
+            raise ValidationError('شما اجازه انجام این عملیات را ندارید.')
 
         old_status = None
 
         if change:
             old_obj = ExerciseSubmission.objects.get(pk=obj.pk)
             old_status = old_obj.status
-
-            if old_status == 'approved':
-                raise PermissionError(
-                    'پاسخ تأییدشده قابل تغییر نیست.'
-                )
 
         # تأیید از مسیر سرویس اختصاصی انجام می‌شود
         if change and obj.status == 'approved':

@@ -10,6 +10,7 @@
     font-style: normal;
 }
 
+
 :root {
     --navy: #172B45;
     --gold: #C6A052;
@@ -18,6 +19,7 @@
     --white: #FFFFFF;
     --text: #263445;
 }
+
 
 /* =========================================
    تنظیمات عمومی
@@ -31,7 +33,8 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-}
+} */
+
 
 main {
     flex: 1;
@@ -40,6 +43,7 @@ main {
     padding-bottom: 30px;
     background-color: var(--white);
 }
+
 
 /* =========================================
    هدر سایت
