@@ -21,6 +21,7 @@
             rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'notifications/css/notifications.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cookie-consent.css' %}">
 
     {% if request.resolver_match.namespace == 'forum' %}
         <link rel="stylesheet" href="{% static 'forum/css/forum.css' %}">
@@ -504,9 +505,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 پایتون، فراتر از کد می‌باشد و هرگونه کپی‌برداری
                 غیرمجاز محسوب خواهد شد.
             </span>
-
+            <button type="button"
+                    class="cookie-footer-settings"
+                    data-cookie-settings>
+                تنظیمات کوکی‌ها
+            </button>
         </div>
-
+        
     </div>
 
 </footer>
@@ -517,6 +522,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <button id="backToTop" class="back-to-top" aria-label="بازگشت به بالای صفحه">
     <i class="bi bi-arrow-up"></i>
 </button>
+
+
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -542,6 +549,97 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+
+
+
+
+<script src="{% static 'js/cookie-consent.js' %}" defer></script>
+
+
+<!-- Cookie Consent -->
+<div id="cookieConsent"
+        class="cookie-consent"
+        role="dialog"
+        aria-labelledby="cookieConsentTitle"
+        aria-describedby="cookieConsentDescription">
+
+    <h3 id="cookieConsentTitle">حریم خصوصی و کوکی‌ها</h3>
+
+    <p id="cookieConsentDescription">
+        ما برای عملکرد صحیح سایت از کوکی‌های ضروری استفاده می‌کنیم.
+        با اجازه شما، می‌توانیم تنظیمات شخصی را ذخیره کنیم و
+        برای بهبود تجربه کاربران از ابزارهای تحلیل بازدید استفاده کنیم.
+        <a href="{% url 'about_contact' %}">اطلاعات بیشتر</a>
+    </p>
+
+    <div class="cookie-consent-actions">
+
+        <button type="button"
+                class="cookie-settings-btn"
+                id="cookieSettingsBtn">
+            تنظیمات
+        </button>
+
+        <button type="button"
+                class="cookie-reject-btn"
+                id="cookieRejectBtn">
+            رد موارد غیرضروری
+        </button>
+
+        <button type="button"
+                class="cookie-accept-btn"
+                id="cookieAcceptBtn">
+            پذیرش همه
+        </button>
+
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="cookieSettingsPanel"
+         class="cookie-settings-panel"
+         hidden>
+
+        <h3>تنظیمات کوکی‌ها</h3>
+
+        <div class="cookie-option">
+            <label>
+                <input type="checkbox" checked disabled>
+                کوکی‌های ضروری
+            </label>
+            <small>
+                برای عملکرد اصلی سایت ضروری هستند.
+            </small>
+        </div>
+
+        <div class="cookie-option">
+            <label>
+                <input type="checkbox" id="functionalCookies">
+                کوکی‌های عملکردی
+            </label>
+            <small>
+                برای ذخیره تنظیمات و ترجیحات شما استفاده می‌شوند.
+            </small>
+        </div>
+
+        <div class="cookie-option">
+            <label>
+                <input type="checkbox" id="analyticsCookies">
+                کوکی‌های تحلیلی
+            </label>
+            <small>
+                برای تحلیل بازدید و بهبود عملکرد سایت استفاده می‌شوند.
+            </small>
+        </div>
+
+        <button type="button"
+                class="cookie-accept-btn"
+                id="saveCookieSettings">
+            ذخیره تنظیمات
+        </button>
+
+    </div>
+
+</div>
 
 </body>
 </html>

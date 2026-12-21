@@ -1,0 +1,307 @@
+
+/* =========================================
+   Cookie Consent
+========================================= */
+
+.cookie-consent {
+        position: fixed;
+        bottom: 24px;
+        right: 55px !important;
+        left: auto;
+        /* بقیه تنظیمات */
+    /* انتقال کمی به سمت چپ */
+    right: 40px;
+    left: auto;
+
+    z-index: 1100;
+    width: min(440px, calc(100% - 32px));
+
+    direction: rtl;
+    font-family: 'Estedad', sans-serif;
+    color: #263445;
+
+    background: #FFFFFF;
+    border: 1px solid rgba(198, 160, 82, .35);
+    border-radius: 16px;
+
+    box-shadow: 0 12px 40px rgba(23, 43, 69, .18);
+
+    padding: 22px;
+    box-sizing: border-box;
+
+    display: none;
+    animation: cookieSlideUp .35s ease;
+}
+
+.cookie-consent.show {
+    display: block;
+}
+
+/* =========================================
+   Header & Description
+========================================= */
+
+.cookie-consent h3 {
+    color: #172B45;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.cookie-consent p {
+    color: #526174;
+    font-size: 13px;
+    line-height: 2;
+    margin: 0 0 18px;
+}
+
+.cookie-consent a {
+    color: #9A762F;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+/* =========================================
+   Action Buttons
+========================================= */
+
+.cookie-consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cookie-consent-actions button,
+.cookie-settings-panel > button {
+    flex: 1;
+    min-width: 100px;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    padding: 9px 12px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.cookie-settings-btn {
+    color: #172B45;
+    background: #F4F1E9;
+    border-color: #E4D7B8 !important;
+}
+
+.cookie-reject-btn {
+    color: #172B45;
+    background: #FFFFFF;
+    border-color: #CBD3DC !important;
+}
+
+.cookie-accept-btn {
+    color: #FFFFFF;
+    background: #172B45;
+}
+
+.cookie-consent-actions button:hover,
+.cookie-settings-panel > button:hover {
+    transform: translateY(-2px);
+}
+
+.cookie-accept-btn:hover {
+    background: #263F60;
+}
+
+/* =========================================
+   Settings Panel
+========================================= */
+
+.cookie-settings-panel {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.cookie-settings-panel[hidden] {
+    display: none !important;
+}
+
+.cookie-settings-panel h3 {
+    font-size: 15px;
+    margin: 0 0 14px;
+}
+
+.cookie-option {
+    margin-bottom: 14px;
+}
+
+.cookie-option label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #172B45;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cookie-option input {
+    accent-color: #172B45;
+    cursor: pointer;
+}
+
+.cookie-option input:disabled {
+    cursor: not-allowed;
+}
+
+.cookie-option small {
+    display: block;
+    margin: 5px 25px 0 0;
+
+    color: #64748B;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.cookie-settings-panel > button {
+    width: 100%;
+    margin-top: 4px;
+}
+
+/* =========================================
+   Footer Settings Button
+========================================= */
+
+.cookie-footer-settings {
+    border: 0;
+    padding: 0;
+
+    background: transparent;
+    color: #C6A052;
+
+    font-family: inherit;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.cookie-footer-settings:hover {
+    color: #E7BD62;
+    text-decoration: underline;
+}
+
+/* =========================================
+   Focus Accessibility
+========================================= */
+
+.cookie-consent button:focus-visible,
+.cookie-consent a:focus-visible {
+    outline: 3px solid rgba(198, 160, 82, .65);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   Animation
+========================================= */
+
+@keyframes cookieSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 576px) {
+
+    .cookie-consent {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+
+        width: auto;
+        max-width: none;
+
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .cookie-consent h3 {
+        font-size: 15px;
+    }
+
+    .cookie-consent p {
+        font-size: 12px;
+        line-height: 1.9;
+        margin-bottom: 14px;
+    }
+
+    .cookie-consent-actions {
+        gap: 7px;
+    }
+
+    .cookie-consent-actions button {
+        flex: 1 1 30%;
+        min-width: 0;
+        padding: 10px 5px;
+        font-size: 10px;
+    }
+
+    .cookie-settings-panel {
+        margin-top: 14px;
+        padding-top: 13px;
+    }
+
+    .cookie-settings-panel h3 {
+        font-size: 14px;
+    }
+
+    .cookie-option label {
+        font-size: 12px;
+    }
+
+    .cookie-option small {
+        font-size: 10px;
+    }
+}
+
+/* =========================================
+   Reduced Motion
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cookie-consent,
+    .cookie-consent-actions button,
+    .cookie-settings-panel > button {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+@media (min-width: 577px) {
+    .cookie-consent {
+        right: 77px !important;
+        left: auto !important;
+    }
+}

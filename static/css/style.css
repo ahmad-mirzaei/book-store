@@ -15,7 +15,7 @@
     --navy: #172B45;
     --gold: #C6A052;
     --light-gold: #E7BD62;
-    --background: #F4F1E9;
+    --background: #                 ;
     --white: #FFFFFF;
     --text: #263445;
 }
@@ -33,7 +33,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-} */
+}
 
 
 main {
@@ -3919,5 +3919,41 @@ main {
         right: 15px;
         bottom: 15px;
         font-size: 19px;
+    }
+}
+
+/* ........................................ */
+/* =========================================
+   اصلاحات واکنش‌گرایی
+========================================= */
+
+/* حاشیه‌ی منفی لوگو در موبایل و تبلت */
+@media (max-width: 991px) {
+    .site-navbar .navbar-brand {
+        margin-right: 0 !important;
+    }
+}
+
+/* ارتفاع زیاد تصویر انجمن در موبایل */
+@media (max-width: 767px) {
+    .home-page .forum-intro-image {
+        flex: none;
+        align-self: center;
+        width: 100%;
+        max-width: 300px;
+        min-height: 0;
+    }
+}
+
+/* این دو قانون قبلاً به‌خاطر اولویت پایین اعمال نمی‌شدند */
+@media (max-width: 768px) {
+    .home-page .home-hero {
+        padding: 65px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-page .home-hero p {
+        font-size: 13px;
     }
 }
