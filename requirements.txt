@@ -7,3 +7,7 @@ psycopg2==2.9.13
 python-dotenv==1.2.4
 sqlparse==0.6.1
 tzdata==2026.6
+django-axes==9.1.0
+django-jalali==7.4.0
+django-unfold==0.112.0
+whitenoise==6.12.0

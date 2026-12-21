@@ -6,6 +6,8 @@ from django.contrib import messages
 from django.views.decorators.http import require_POST
 from orders.models import Order
 from books.models import Book
+from orders.cart import Cart
+from orders.services import order_matches_cart
 
 
 def payment_page(request, order_id):
@@ -16,6 +18,8 @@ def payment_page(request, order_id):
     )
     if request.session.get("pending_order_id") != order.id:
         return redirect("cart_detail")
+    if not order_matches_cart(order, Cart(request), request.user):
+        return redirect("create_order")
     return render(
         request,
         "payments/payment.html",
@@ -28,6 +32,14 @@ def payment_success(request, order_id):
     if request.session.get("pending_order_id") != order.id:
         return redirect("cart_detail")
     if request.method == "POST":
+        if order.status == "pending" and not order_matches_cart(
+            order, Cart(request), request.user
+        ):
+            messages.warning(
+                request,
+                "سبد خرید یا مشخصات شما تغییر کرده است. سفارش را دوباره ثبت کنید."
+            )
+            return redirect("create_order")
         try:
             with transaction.atomic():
                 # فقط یک بار اجازه پرداخت سفارش را می‌دهیم.

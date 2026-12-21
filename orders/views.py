@@ -6,6 +6,7 @@ from .cart import Cart
 from django.db import transaction
 from .models import Order, OrderItem
 from .forms import OrderCreateForm
+from .services import order_matches_cart
 from django.contrib.auth.decorators import login_required
 
 
@@ -128,7 +129,14 @@ def create_order(request):
         ).first()
 
         if pending_order:
-            return redirect("payment_page", order_id=pending_order.id)
+            if order_matches_cart(pending_order, cart, request.user):
+                return redirect("payment_page", order_id=pending_order.id)
+
+            # سبد یا مشخصات تغییر کرده است؛ سفارش قبلی لغو می‌شود
+            Order.objects.filter(
+                id=pending_order.id,
+                status="pending"
+            ).update(status="cancelled")
 
         request.session.pop("pending_order_id", None)
 
