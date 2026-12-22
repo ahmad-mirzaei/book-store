@@ -10,9 +10,9 @@ from notifications.services import create_notification
 
 
 LEVEL_THRESHOLDS = {
-    'beginner': 50,
-    'intermediate': 100,
-    'advanced': 200,
+    'beginner': 200,
+    'intermediate': 400,
+    'advanced': 600,
 }
 
 

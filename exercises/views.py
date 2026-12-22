@@ -11,7 +11,7 @@ from forum.views import get_forum_sidebar_data
 
 from .forms import ExerciseSubmissionForm
 from .models import Exercise, ExerciseCategory, ExerciseSubmission
-from .services import get_user_exercise_progress
+from .services import LEVEL_THRESHOLDS, get_user_exercise_progress
 from django.db.models.functions import RowNumber
 from django.http import JsonResponse
 from django.urls import reverse
@@ -180,9 +180,9 @@ def exercise_list(request):
     progress_levels = []
 
     level_settings = [
-        ('beginner', 'مقدماتی', 100),
-        ('intermediate', 'متوسط', 200),
-        ('advanced', 'پیشرفته', 300),
+        ('beginner', 'مقدماتی', LEVEL_THRESHOLDS['beginner']),
+        ('intermediate', 'متوسط', LEVEL_THRESHOLDS['intermediate']),
+        ('advanced', 'پیشرفته', LEVEL_THRESHOLDS['advanced']),
     ]
 
     for level, title, threshold in level_settings:

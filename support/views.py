@@ -176,6 +176,17 @@ def ticket_detail(request, ticket_number):
                     "closed_at",
                     "updated_at",
                 ])
+                notify_staff(
+                    title="پاسخ جدید در تیکت",
+                    message=(
+                        f"کاربر در تیکت {ticket.ticket_number} پیام جدیدی فرستاد."
+                    ),
+                    notification_type="ticket_reply",
+                    target_url=reverse(
+                        "admin:support_ticket_change",
+                        args=[ticket.pk]
+                    )
+                )
 
             if is_ajax_request(request):
 

@@ -27,6 +27,7 @@ from .models import Topic, Post, Vote, Notification
 
 from django.contrib.auth import get_user_model
 from exercises.models import ExerciseSubmission
+from notifications.services import create_notification
 
 User = get_user_model()
 
@@ -643,11 +644,15 @@ def vote_topic(request, topic_id):
                 score=F("score") + new_value
             )
 
-            Notification.objects.create(
+            create_notification(
                 recipient=topic.author,
-                actor=request.user,
-                notification_type="new_vote",
-                topic=topic,
+                title="رأی جدید",
+                message=f"به مطلب شما در موضوع «{topic.title}» رأی داده شد.",
+                notification_type="forum_vote",
+                target_url=reverse(
+                    "forum:topic_detail",
+                    kwargs={"slug": topic.slug}
+                ),
             )
 
             topic.refresh_from_db(
@@ -798,11 +803,15 @@ def vote_post(request, post_id):
                 score=F("score") + new_value
             )
 
-            Notification.objects.create(
+            create_notification(
                 recipient=post.author,
-                actor=request.user,
-                notification_type="new_vote",
-                topic=topic,
+                title="رأی جدید",
+                message=f"به مطلب شما در موضوع «{topic.title}» رأی داده شد.",
+                notification_type="forum_vote",
+                target_url=reverse(
+                    "forum:topic_detail",
+                    kwargs={"slug": topic.slug}
+                ),
             )
 
             post.refresh_from_db(
@@ -840,6 +849,11 @@ def search_topics(request):
     ).select_related(
         "category",
         "author",
+    ).annotate(
+        reply_count=Count(
+            "posts",
+            filter=Q(posts__is_approved=True)
+        )
     )
 
     if form.is_valid():
@@ -973,12 +987,15 @@ def accept_post(request, post_id):
             )
 
             if post.author_id != request.user.id:
-                Notification.objects.create(
+                create_notification(
                     recipient=post.author,
-                    actor=request.user,
-                    notification_type="accepted_answer",
-                    topic=topic,
-                    post=post,
+                    title="پاسخ شما پذیرفته شد",
+                    message=f"پاسخ شما در موضوع «{topic.title}» پذیرفته شد.",
+                    notification_type="forum_answer_accepted",
+                    target_url=reverse(
+                        "forum:topic_detail",
+                        kwargs={"slug": topic.slug}
+                    ),
                 )
 
         messages.success(

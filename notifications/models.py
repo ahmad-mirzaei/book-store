@@ -10,6 +10,8 @@ class Notification(models.Model):
         ('ticket_reply', 'پاسخ تیکت'),
         ('forum_topic_approved', 'تأیید موضوع انجمن'),
         ('forum_post_approved', 'تأیید پاسخ انجمن'),
+        ('forum_vote', 'رأی در انجمن'),
+        ('forum_answer_accepted', 'پذیرفته شدن پاسخ'),
         ('exercise_approved', 'تأیید پاسخ تمرین'),
         ('exercise_rejected', 'رد پاسخ تمرین'),
     ]
