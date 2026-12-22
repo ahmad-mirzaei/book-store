@@ -45,6 +45,40 @@ CSRF_COOKIE_SAMESITE = "Lax"
 
 SESSION_COOKIE_AGE = 7200
 
+
+# تنظیمات HTTPS؛ فقط روی سرور و بعد از فعال شدن SSL روشن شود
+def env_bool(name):
+    return os.getenv(name, "False").lower() == "true"
+
+
+SECURE_HTTPS = env_bool("SECURE_HTTPS")
+SESSION_COOKIE_SECURE = SECURE_HTTPS
+CSRF_COOKIE_SECURE = SECURE_HTTPS
+SECURE_SSL_REDIRECT = SECURE_HTTPS
+# بعد از اطمینان از HTTPS مقدار را کم‌کم زیاد کنید
+SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "0"))
+
+# فقط اگر هاست پشت پراکسی است و این هدر را خودش تنظیم می‌کند
+if env_bool("BEHIND_PROXY"):
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
+# ثبت خطاها در خروجی سرور، حتی وقتی DEBUG خاموش است
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "WARNING"},
+    "loggers": {
+        "django": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+    },
+}
+
 # Application definition
 
 INSTALLED_APPS = [
@@ -196,6 +230,9 @@ MEDIA_ROOT = BASE_DIR / "media"
 #         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
 #     },
 # }
+
+KAVENEGAR_API_KEY = os.getenv("KAVENEGAR_API_KEY", "")
+KAVENEGAR_TEMPLATE = os.getenv("KAVENEGAR_TEMPLATE", "")
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
