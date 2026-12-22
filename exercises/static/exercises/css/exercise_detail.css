@@ -596,3 +596,98 @@
     color: #C6A052;
     margin-left: 5px;
 }
+
+/* =========================================
+   برچسب سطح دشواری در جزئیات تمرین
+========================================= */
+
+.exercise-detail-header .exercise-level-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* مقدماتی */
+.exercise-detail-header .level-beginner {
+    color: #26734D;
+    background: #EAF6EE;
+    border: 1px solid #B9DEC7;
+}
+
+/* متوسط */
+.exercise-detail-header .level-intermediate {
+    color: #936A17;
+    background: #FBF3DF;
+    border: 1px solid #EAD9A8;
+}
+
+/* پیشرفته */
+.exercise-detail-header .level-advanced {
+    color: #A13D43;
+    background: #FCEDEE;
+    border: 1px solid #EBC4C7;
+}
+
+@media (max-width: 576px) {
+    .exercise-detail-header .exercise-level-badge {
+        padding: 5px 9px;
+        font-size: 10px;
+    }
+}
+
+/* باکس اصلی اطلاعات تمرین */
+.exercise-overview-box {
+    padding: 22px;
+    margin-bottom: 22px;
+    background: #FFFFFF;
+    border: 1.5px solid #64748B;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(23, 43, 69, 0.045);
+}
+
+.exercise-overview-box > .exercise-content-card:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+    .exercise-overview-box {
+        padding: 14px;
+        border-radius: 12px;
+    }
+}
+
+/* =========================================
+   حذف کادرهای داخلی اطلاعات تمرین
+========================================= */
+
+.exercise-overview-box > .exercise-content-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    padding: 20px 0;
+    margin: 0;
+
+}
+
+/* جداکننده ظریف بین بخش‌ها */
+.exercise-overview-box > .exercise-content-card + .exercise-content-card {
+    border-top: 1px solid #E5E7EB;
+}
+
+/* تنظیم فاصله عنوان تمرین */
+.exercise-overview-box .exercise-detail-header {
+    margin-bottom: 20px;
+}
+
+/* فاصله آخرین بخش */
+.exercise-overview-box > .exercise-content-card:last-child {
+    padding-bottom: 0;
+}
