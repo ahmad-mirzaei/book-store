@@ -117,17 +117,17 @@
 
                                     <tr>
 
-                                        <td>
+                                        <td data-label="کد پیگیری">
                                             <span class="tracking-code" dir="ltr">
                                                 {{ order.tracking_code }}
                                             </span>
                                         </td>
 
-                                        <td>
+                                        <td data-label="تاریخ ثبت">
                                             {{ order.created_at_jalali }}
                                         </td>
 
-                                        <td>
+                                        <td data-label="وضعیت">
                                             {% if order.status == "paid" %}
                                                 <span class="order-status status-paid">
                                                     پرداخت شده
@@ -145,7 +145,7 @@
                                             {% endif %}
                                         </td>
 
-                                        <td class="order-price">
+                                        <td data-label="مبلغ کل" class="order-price">
                                             {{ order.get_total_price|floatformat:0 }}
                                             <small>تومان</small>
                                         </td>

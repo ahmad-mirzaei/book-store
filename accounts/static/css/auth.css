@@ -1,0 +1,84 @@
+/* ظاهر مشترک ورود، ثبت‌نام و تأیید کد */
+body:has(.auth-page, .otp-page, .verify-page, .signup-page, .auth-container) > main {
+    display: flex; flex-direction: column; justify-content: center; padding: 0;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(231, 189, 98, .18), transparent 30%),
+        radial-gradient(circle at 10% 90%, rgba(55, 118, 171, .35), transparent 40%),
+        linear-gradient(135deg, #0f2138, #1f3b5c) !important;
+}
+main > .auth-page, main > .otp-page, main > .verify-page {
+    min-height: 0; margin: 0; padding: 48px 16px; background: none;
+    display: flex; justify-content: center;
+}
+.auth-page::before, .auth-page::after,
+.otp-page::before, .otp-page::after,
+.verify-page::before, .verify-page::after { display: none; }
+
+main .auth-card, main .otp-card, main .verify-card {
+    width: 100%; max-width: 420px; margin: 0; padding: 36px 32px;
+    background: #fff; border: 0; border-top: 4px solid #C6A052; border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .3);
+}
+main .otp-brand { flex-direction: column; justify-content: center; text-align: center; }
+main .otp-badge, main .verify-badge { display: none; }
+main .auth-card h1, main .otp-card h1, main .verify-card h1 {
+    color: #172B45; font-size: 24px; font-weight: 900;
+}
+
+main .auth-field input, main .otp-field input, main .verify-code-input {
+    width: 100%; min-height: 50px; border-radius: 12px;
+    background: #fbfaf7; border: 1px solid #ded8c9;
+    direction: ltr; text-align: center; font-size: 16px;
+}
+main .auth-field input:focus, main .otp-field input:focus, main .verify-code-input:focus {
+    background: #fff; border-color: #C6A052; outline: none;
+    box-shadow: 0 0 0 4px rgba(198, 160, 82, .2);
+}
+main .verify-code-input { font-size: 24px; letter-spacing: 8px; }
+
+main .auth-submit-btn, main .otp-submit, main .verify-submit {
+    width: 100%; min-height: 50px; border: 0; border-radius: 12px; margin-top: 8px;
+    background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; font-weight: 800;
+}
+main .auth-submit-btn:hover, main .otp-submit:hover, main .verify-submit:hover {
+    color: #172B45; filter: brightness(1.07);
+}
+
+@media (max-width: 480px) {
+    main .auth-card, main .otp-card, main .verify-card { padding: 28px 18px; }
+}
+
+/* تکمیل ثبت‌نام و تعیین رمز جدید */
+main > .signup-page { min-height: 0; padding: 48px 16px; background: none; display: flex; justify-content: center; }
+.signup-page::before, .signup-page::after { display: none; }
+main .signup-page .signup-card, main > .auth-container {
+    width: 100%; max-width: 460px; margin: 0 auto; padding: 36px 32px;
+    background: #fff; border: 0; border-top: 4px solid #C6A052; border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .3);
+}
+main > .auth-container { margin-block: 48px; max-width: min(460px, calc(100% - 32px)); }
+main .signup-step, main .signup-progress { display: none; }
+main .signup-card h2, main .auth-container h2 { color: #172B45; font-size: 23px; font-weight: 900; }
+main .signup-field input, main .auth-container input {
+    width: 100%; min-height: 50px; border-radius: 12px; background: #fbfaf7; border: 1px solid #ded8c9;
+}
+main .signup-field input:focus, main .auth-container input:focus {
+    background: #fff; border-color: #C6A052; outline: none; box-shadow: 0 0 0 4px rgba(198, 160, 82, .2);
+}
+main .signup-button, main .auth-container button {
+    width: 100%; min-height: 50px; border: 0; border-radius: 12px; margin-top: 8px;
+    background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; font-weight: 800;
+}
+main .signup-button:hover, main .auth-container button:hover { color: #172B45; filter: brightness(1.07); }
+.auth-container .helptext { display: block; font-size: 12px; color: #7a8593; }
+
+@media (max-width: 480px) {
+    main .signup-page .signup-card, main > .auth-container { padding: 28px 18px; }
+}
+
+main .signup-page .signup-card .signup-step,
+main .signup-page .signup-card .signup-progress { display: none; }
+main .signup-page .signup-card .signup-button {
+    background: linear-gradient(135deg, #C6A052, #E7BD62) !important;
+    color: #172B45 !important;
+}

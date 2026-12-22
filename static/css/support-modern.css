@@ -1,0 +1,47 @@
+/* ظاهر مشترک صفحه‌های پشتیبانی */
+.support-eyebrow, .create-eyebrow, .detail-eyebrow { display: none !important; }
+
+main .support-header, main .create-header, main .detail-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 26px 30px; margin-bottom: 20px; border: 0; border-radius: 22px;
+    background: linear-gradient(135deg, #10243d, #234566);
+}
+main .support-header h1, main .create-header h1, main .detail-header h1 { color: #fff; font-size: 25px; margin: 0 0 6px; }
+main .support-header p, main .create-header p, main .detail-header p { color: #cbd7e6; margin: 0; }
+
+main .support-create-btn, main .create-submit-btn, main .detail-send-btn {
+    border: 0; border-radius: 12px; font-weight: 800; color: #172B45;
+    background: linear-gradient(135deg, #C6A052, #E7BD62);
+}
+main .support-create-btn:hover, main .create-submit-btn:hover, main .detail-send-btn:hover { color: #172B45; filter: brightness(1.07); }
+main .create-back-btn, main .detail-back-btn {
+    border: 1px solid rgba(255, 255, 255, .3); border-radius: 12px; background: transparent; color: #fff;
+}
+main .create-back-btn:hover, main .detail-back-btn:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+main .support-summary, main .support-list-card, main .create-form-card, main .create-info-card,
+main .detail-ticket-card, main .detail-conversation, main .detail-reply-card {
+    border: 1px solid #e8e3d7; border-radius: 20px; box-shadow: 0 6px 22px rgba(23, 43, 69, .05);
+}
+main .create-form-card, main .detail-ticket-card { border-top: 4px solid #C6A052; }
+
+main .create-field :is(input, select, textarea), main .detail-reply-field textarea {
+    border-radius: 12px; border: 1px solid #ded8c9; background: #fbfaf7;
+}
+main .create-field :is(input, select, textarea):focus, main .detail-reply-field textarea:focus {
+    background: #fff; border-color: #C6A052; outline: none; box-shadow: 0 0 0 4px rgba(198, 160, 82, .2);
+}
+main .support-view-btn { border-radius: 30px; border: 1px solid #C6A052; background: transparent; color: #7d5f1c; }
+main .support-view-btn:hover { background: #172B45; border-color: #172B45; color: #E7BD62; }
+main .support-ticket-number { direction: ltr; display: inline-block; font-weight: 800; }
+.ajax-general-error:empty { display: none; }
+
+@media (max-width: 576px) {
+    main .support-header, main .create-header, main .detail-header { padding: 20px 18px; }
+    main .support-table { min-width: 0; display: block; }
+    main .support-table thead { display: none; }
+    main .support-table tbody, main .support-table tr { display: block; }
+    main .support-table tr { padding: 8px 0; border-bottom: 1px solid #e8e3d7; }
+    main .support-table td { display: flex; justify-content: space-between; gap: 12px; padding: 7px 14px; border: 0; }
+    main .support-table td::before { content: attr(data-label); color: #7a8593; font-size: 12px; font-weight: 700; }
+}

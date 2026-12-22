@@ -28,7 +28,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: 105px 0 110px;
+    padding: 72px 0;
     background:
         radial-gradient(circle at 85% 20%, rgba(198, 160, 82, .18), transparent 28%),
         linear-gradient(120deg, #10243d, #203b5a);
@@ -105,7 +105,7 @@
 
 .about-hero h1 {
     color: #fff;
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(30px, 4.2vw, 44px);
     font-weight: 900;
     line-height: 1.7;
     margin: 0 0 18px;
@@ -178,22 +178,20 @@
 
     box-shadow: 0 25px 60px rgba(0, 0, 0, .25);
 
-    transform: rotate(-5deg);
+    transform: rotate(-3deg);
 
     transition:
         transform .45s ease,
         border-color .4s ease,
         box-shadow .4s ease,
         background .4s ease;
-
-    cursor: pointer;
     outline: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
 
 .hero-code-card:hover {
-    transform: translateY(-12px) rotate(5deg) scale(1.04);
+    transform: translateY(-6px) rotate(0deg);
 
     border-color: var(--about-light-gold);
 
@@ -283,8 +281,8 @@
 ===================================== */
 
 .about-main {
-    padding-top: 85px;
-    padding-bottom: 90px;
+    padding-top: 72px;
+    padding-bottom: 72px;
 }
 
 /* =====================================
@@ -296,7 +294,7 @@
     grid-template-columns: .8fr 1.2fr;
     gap: 60px;
     align-items: start;
-    margin-bottom: 100px;
+    margin-bottom: 80px;
 }
 
 .about-section-heading h2,
@@ -324,195 +322,68 @@
    Services
 ===================================== */
 
-.about-services-section {
-    margin-bottom: 110px;
+.about-services-section { margin-bottom: 80px; }
+.about-section-heading.centered { text-align: center; margin-bottom: 36px; }
+.about-section-heading h2 { color: var(--about-navy); }
+.about-section-heading.centered h2 { font-size: 29px; margin-bottom: 8px; }
+.about-section-heading.centered h2::after {
+    content: ""; display: block; width: 64px; height: 4px; margin: 10px auto 0;
+    border-radius: 4px; background: var(--about-gold);
 }
-
-.about-section-heading.centered {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.about-section-heading.centered h2 {
-    font-size: 29px;
-    margin-bottom: 10px;
-}
-
-.about-section-heading.centered > p {
-    color: var(--about-muted);
-    font-size: 14px;
-}
-
-.about-services {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
+.about-section-heading.centered > p { color: var(--about-muted); font-size: 14px; }
+.about-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .about-service-card {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    min-height: 265px;
-    padding: 30px 25px;
-    background: #fff;
-    border: 1px solid rgba(23, 43, 69, .07);
-    border-radius: 17px;
-    box-shadow: 0 8px 30px rgba(23, 43, 69, .045);
-    transition: transform .3s ease, box-shadow .3s ease;
+    position: relative; display: flex; align-items: flex-start; gap: 20px; padding: 28px;
+    background: #fff; border: 1px solid #ebe6da; border-radius: 18px;
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
 }
-
-.about-service-card::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    width: 140px;
-    height: 140px;
-    left: -65px;
-    bottom: -75px;
-    border-radius: 50%;
-    background: rgba(198, 160, 82, .13);
-    transition: transform .4s ease, background .4s ease;
+.about-service-card:has(a):hover {
+    border-color: var(--about-gold); background: #fffdf8;
+    box-shadow: 0 14px 32px rgba(23, 43, 69, .1);
 }
-
-.about-service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 18px 40px rgba(23, 43, 69, .1);
-}
-
-.about-service-card:hover::after {
-    transform: scale(1.7);
-    background: rgba(198, 160, 82, .28);
-}   
-
 .about-service-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 58px;
-    height: 58px;
-    margin-bottom: 23px;
-    border-radius: 15px;
-    background: rgba(198, 160, 82, .15);
-    color: var(--about-navy);
-    font-size: 26px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 58px; height: 58px; border-radius: 16px; font-size: 26px;
+    background: linear-gradient(145deg, #172B45, #2a4a6e);
 }
-
-.service-number {
-    position: absolute;
-    top: 28px;
-    left: 25px;
-    color: #d7dce2;
-    font-size: 25px;
-    font-weight: 900;
-}
-
-.about-service-card h3 {
-    color: var(--about-navy);
-    font-size: 18px;
-    font-weight: 800;
-    margin-bottom: 12px;
-}
-
-.about-service-card p {
-    color: var(--about-muted);
-    font-size: 13px;
-    line-height: 2.2;
-    margin: 0;
-}
+.about-service-card h3 { color: var(--about-navy); font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.about-service-card p { color: var(--about-muted); font-size: 13px; line-height: 2.1; margin: 0; }
+/* کل کارت قابل کلیک است */
+.service-link { display: inline-block; margin-top: 12px; color: #8a6a22; font-size: 13px; font-weight: 800; text-decoration: none; }
+.service-link::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.service-link:focus-visible::after { outline: 3px solid var(--about-gold); }
 
 /* =====================================
    Contact Section
 ===================================== */
 
 .contact-section {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 55px;
-    align-items: center;
-    padding: 55px;
-    border-radius: 25px;
+    display: grid; grid-template-columns: .9fr 1.1fr; gap: 40px; align-items: center;
+    padding: 44px; border-radius: 26px; color: #fff;
     background:
-        radial-gradient(circle at 10% 90%, rgba(198, 160, 82, .12), transparent 28%),
-        #fff;
-    box-shadow: 0 15px 50px rgba(23, 43, 69, .07);
+        radial-gradient(circle at 100% 0, rgba(198, 160, 82, .22), transparent 40%),
+        linear-gradient(140deg, #10243d, #223f61);
 }
-
-.contact-intro h2 {
-    color: var(--about-navy);
-    font-size: 32px;
-    font-weight: 900;
-    line-height: 1.8;
-    margin-bottom: 17px;
-}
-
-.contact-intro h2 span {
-    display: block;
-    color: var(--about-gold);
-}
-
-.contact-intro > p {
-    color: var(--about-muted);
-    font-size: 14px;
-    line-height: 2.3;
-    margin-bottom: 30px;
-}
-
-/* Contact Info */
-
-.contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
-
+.contact-intro h2 { font-size: 30px; font-weight: 900; line-height: 1.8; margin-bottom: 14px; color: #fff; }
+.contact-intro h2 span { display: block; color: var(--about-light-gold); }
+.contact-intro > p { color: #c9d4e2; font-size: 14px; line-height: 2.3; margin-bottom: 28px; }
+.contact-info { display: flex; flex-direction: column; gap: 14px; }
 .contact-info-item {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 14px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .1);
 }
-
 .contact-info-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    border-radius: 13px;
-    background: var(--about-navy);
-    color: var(--about-light-gold);
-    font-size: 21px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 46px; height: 46px; border-radius: 12px; font-size: 20px;
+    background: var(--about-gold); color: var(--about-navy);
 }
-
-.contact-info-item strong {
-    display: block;
-    color: var(--about-navy);
-    font-size: 14px;
-    margin-bottom: 5px;
-}
-
-.contact-info-item p {
-    color: var(--about-muted);
-    font-size: 12px;
-    line-height: 1.9;
-    margin: 0;
-}
-
-.contact-note {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 35px;
-    padding-top: 22px;
-    border-top: 1px solid #ece9e1;
-    color: var(--about-muted);
-    font-size: 12px;
-}
-
-.contact-note span {
-    color: var(--about-gold);
-    font-size: 20px;
+.contact-info-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.contact-info-item p { color: #c9d4e2; font-size: 12px; line-height: 1.9; margin: 0; }
+.contact-note { display: flex; gap: 10px; margin-top: 24px; color: #c9d4e2; font-size: 12px; }
+.contact-note span { color: var(--about-light-gold); }
+.contact-form-wrapper {
+    padding: 32px; border-radius: 20px; background: #fff; color: var(--about-text);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .22);
 }
 
 /* =====================================
@@ -782,7 +653,7 @@
     }
 
     .hero-code-card:hover {
-        transform: rotate(-5deg);
+        transform: rotate(-3deg);
     }
 }
 
@@ -835,25 +706,66 @@
     color: #052c65;
 }
 
-/* سفید کردن فضای بیرونی صفحه درباره ما و تماس با ما */
+.contact-notice.error {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f1aeb5;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin: 0 0 15px;
+    font-size: 14px;
+}
+
+.contact-notice.error p {
+    margin: 0;
+}
+
+.contact-form-field input[type="email"] {
+    direction: ltr;
+    text-align: right;
+}
+
+.about-hero-btn:focus-visible,
+.contact-submit-btn:focus-visible {
+    outline: 3px solid var(--about-light-gold);
+    outline-offset: 3px;
+}
+
+#about-us {
+    scroll-margin-top: 24px;
+}
+
+/* پس‌زمینه سفید و چسبیدن بنر به هدر و فوتر */
+body:has(.about-contact-page),
 body:has(.about-contact-page) > main {
-    background: #fff;
+    background: #fff !important;
 }
 
-/* سفید کردن پس‌زمینه کل صفحه */
-body:has(.about-contact-page) {
-    background-color: #fff !important;
-}
-
-body:has(.about-contact-page) .about-contact-page {
-    background-color: #fff !important;
-}
-
-/* پس‌زمینه اصلی صفحه درباره ما و تماس با ما */
 body:has(.about-contact-page) > main {
-    background-color: #fff !important;
+    padding: 0;
 }
 
-body:has(.about-contact-page) .about-contact-page {
-    background-color: #fff !important;
+/* برچسب‌های انگلیسی تکراری بالای عنوان‌ها */
+.about-section-label,
+.contact-form-heading > span {
+    display: none;
+}
+
+/* بافت ملایم صفحه کد در بنر */
+.about-hero {
+    background:
+        repeating-linear-gradient(0deg, transparent 0 39px, rgba(255, 255, 255, .035) 39px 40px),
+        radial-gradient(circle at 85% 20%, rgba(198, 160, 82, .22), transparent 32%),
+        linear-gradient(120deg, #10243d, #203b5a);
+}
+
+@media (max-width: 767px) {
+    .about-services {
+        grid-template-columns: 1fr;
+    }
+
+    .about-service-card {
+        padding: 22px 18px;
+        gap: 14px;
+    }
 }

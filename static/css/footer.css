@@ -1,0 +1,77 @@
+/* فوتر سایت */
+.site-footer {
+    padding: 56px 0 20px;
+    border-top: 0;
+    background:
+        radial-gradient(circle at 85% 0, rgba(198, 160, 82, .14), transparent 30%),
+        linear-gradient(160deg, #0d1c31, #172f4d);
+}
+.site-footer::before {
+    top: 0; right: 0; width: 100%; height: 3px; border-radius: 0;
+    background: linear-gradient(90deg, transparent, #E7BD62, #3776AB, transparent);
+}
+.site-footer::after { display: none; }
+.site-footer .footer-main { gap: 24px; align-items: stretch; padding-bottom: 28px; }
+
+/* ستون‌ها به شکل کارت */
+.site-footer .footer-feedback,
+.site-footer .footer-brand,
+.site-footer .footer-trust {
+    padding: 24px; border-radius: 20px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .09);
+}
+.site-footer h3 { font-size: 15px; }
+
+/* فرم نظرات */
+.site-footer .footer-feedback textarea { border-radius: 12px; background: rgba(7, 18, 33, .5); }
+.site-footer .footer-feedback button {
+    border: 0; border-radius: 12px;
+    background: linear-gradient(135deg, #C6A052, #E7BD62);
+}
+.site-footer .footer-feedback button::before,
+.site-footer .footer-feedback button::after { display: none; }
+.site-footer .footer-feedback button:hover { filter: brightness(1.08); }
+
+/* آمار: عددها همیشه دیده می‌شوند */
+.site-footer .footer-site-stats { margin-top: 28px; }
+.site-footer .footer-stats-grid { gap: 10px; }
+.site-footer .footer-stat-item {
+    align-items: center; gap: 2px; padding: 12px 8px; border-radius: 14px; text-align: center;
+}
+.site-footer .footer-stat-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.site-footer .footer-stat-item::before { display: none; }
+.site-footer .footer-stat-item .stat-hover-number {
+    position: static; order: -1; opacity: 1; color: #E7BD62; font-size: 22px;
+}
+
+/* برند و موضوعات */
+.site-footer .footer-label { display: none; }
+.site-footer .footer-brand h2 { font-size: clamp(24px, 2.6vw, 32px); }
+.site-footer .footer-topic-card { border-radius: 12px; }
+.site-footer .footer-topic-card:hover { background: rgba(231, 189, 98, .12); }
+
+/* اعتماد */
+.site-footer .footer-trust { align-items: center; text-align: center; }
+.site-footer .footer-enamad { justify-content: center; gap: 14px; margin: 0; }
+.site-footer .footer-enamad a { width: 120px; height: 120px; padding: 8px; border-radius: 16px; background: #fff; }
+.site-footer .footer-enamad img { max-width: 100%; max-height: 100%; }
+.site-footer .footer-about p { text-align: center; }
+.site-footer .footer-about-link {
+    margin-top: auto; padding: 10px 20px; border-radius: 30px;
+    border: 1px solid rgba(231, 189, 98, .5);
+}
+.site-footer .footer-about-link:hover { background: #E7BD62; color: #172B45; }
+
+/* پایین فوتر */
+.site-footer .footer-bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+
+@media (max-width: 576px) {
+    .site-footer { padding-top: 36px; }
+    .site-footer .footer-feedback,
+    .site-footer .footer-brand,
+    .site-footer .footer-trust { padding: 20px 16px; }
+    .site-footer .footer-bottom { justify-content: center; }
+}

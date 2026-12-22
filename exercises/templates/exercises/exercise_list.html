@@ -179,131 +179,137 @@
             </div>
 
             <!-- کارت تمرین‌ها -->
-            {% for exercise in exercises %}
+                            
+                {% for exercise in exercises %}
 
-                <article class="exercise-card
-                    {% if not exercise.can_access %}exercise-card-locked{% endif %}">
+                    <article class="exercise-card
+                        {% if not exercise.can_access %}exercise-card-locked{% endif %}">
 
-                    <div class="exercise-card-header">
+                        <!-- ردیف اول: شماره، مبحث و امتیاز -->
+                        <div class="exercise-card-header">
+                            <span class="exercise-number">تمرین {{ exercise.number }}</span>
 
-                        <span class="exercise-number">
-                                تمرین {{ exercise.number }}
-                        </span>
+                                <span class="exercise-level-badge level-{{ exercise.category.level }}">
+                                    {{ exercise.category.get_level_display }}
+                                </span>
 
-                        <span class="exercise-level-badge level-{{ exercise.category.level }}">
-                            {{ exercise.category.name }}
-                        </span>
+                                {% if exercise.topic %}
+                                    <span class="exercise-topic-badge">
+                                        <i class="bi bi-bookmark-fill"></i>
+                                        {{ exercise.topic.name }}
+                                    </span>
+                                {% endif %}
 
-                        <span class="exercise-points">
-                            <i class="bi bi-trophy"></i>
-                            {{ exercise.points }} امتیاز
-                        </span>
-
-                    </div>
-
-                    <h5>
-                        <a href="{% url 'exercises:exercise_detail' exercise.slug %}">
-                            {{ exercise.title }}
-                        </a>
-                    </h5>
-
-                    {% if exercise.can_access %}
-
-                        <p class="exercise-description">
-                            {{ exercise.statement|striptags|truncatechars:180 }}
-                        </p>
-
-                    {% else %}
-
-                        <div class="exercise-locked-message">
-                            <i class="bi bi-lock-fill"></i>
-                            <span>
-                                این تمرین قفل است. برای دسترسی باید امتیاز لازم
-                                از سطح قبلی را کسب کنید.
-                            </span>
+                                <span class="exercise-points">
+                                    <i class="bi bi-trophy"></i>
+                                    {{ exercise.points }} امتیاز
+                                </span>
                         </div>
 
-                    {% endif %}
+                        <!-- عنوان تمرین -->
+                        <h5>
+                            <a href="{% url 'exercises:exercise_detail' exercise.slug %}">
+                                {{ exercise.title }}
+                            </a>
+                        </h5>
 
-                <div class="exercise-card-footer">
-
-                    <!-- دکمه سمت راست -->
-                    <a
-                        href="{% url 'exercises:exercise_detail' exercise.slug %}"
-                        class="btn-exercise-view">
-
+                        <!-- توضیحات یا پیام قفل بودن -->
                         {% if exercise.can_access %}
-                            <i class="bi bi-arrow-left-circle"></i>
-                            مشاهده تمرین
+
+                            <p class="exercise-description">
+                                {{ exercise.statement|striptags|truncatechars:180 }}
+                            </p>
+
                         {% else %}
-                            <i class="bi bi-lock-fill"></i>
-                            مشاهده وضعیت قفل
+
+                            <div class="exercise-locked-message">
+                                <i class="bi bi-lock-fill"></i>
+                                <span>
+                                    این تمرین قفل است. برای دسترسی باید امتیاز لازم
+                                    از سطح قبلی را کسب کنید.
+                                </span>
+                            </div>
+
                         {% endif %}
 
-                    </a>
+                        <!-- پایین کارت -->
+                        <div class="exercise-card-footer">
 
-                    <!-- اطلاعات سمت چپ -->
-                    <div class="exercise-card-meta">
+                            <a
+                                href="{% url 'exercises:exercise_detail' exercise.slug %}"
+                                class="btn-exercise-view">
 
-                        <span>
-                            <i class="bi bi-calendar3"></i>
-                            {{ exercise.created_at|jformat:"%Y/%m/%d" }}
-                        </span>
+                                {% if exercise.can_access %}
+                                    <i class="bi bi-arrow-left-circle"></i>
+                                    مشاهده تمرین
+                                {% else %}
+                                    <i class="bi bi-lock-fill"></i>
+                                    مشاهده وضعیت قفل
+                                {% endif %}
 
-                        <span>
-                            <i class="bi bi-chat-dots"></i>
-                            {{ exercise.submissions.count }} پاسخ
-                        </span>
+                            </a>
+
+                            <div class="exercise-card-meta">
+
+                                <span>
+                                    <i class="bi bi-calendar3"></i>
+                                    {{ exercise.created_at|jformat:"%Y/%m/%d" }}
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-chat-dots"></i>
+                                    {{ exercise.submissions.count }} پاسخ
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                                <div class="exercise-empty-state">
+                                    <i class="bi bi-journal-x"></i>
+                                    <h5>تمرینی پیدا نشد</h5>
+                                    <p>
+                                        در این سطح هنوز تمرینی منتشر نشده است.
+                                    </p>
+                                </div>
+
+                            {% endfor %}
+
+                            <!-- صفحه‌بندی -->
+                            {% if page_obj.has_other_pages %}
+
+                                <nav class="exercise-pagination">
+
+                                    {% if page_obj.has_previous %}
+                                        <a href="?level={{ selected_level }}&page={{ page_obj.previous_page_number }}">
+                                            قبلی
+                                        </a>
+                                    {% endif %}
+
+                                    <span>
+                                        صفحه {{ page_obj.number }}
+                                        از {{ page_obj.paginator.num_pages }}
+                                    </span>
+
+                                    {% if page_obj.has_next %}
+                                        <a href="?level={{ selected_level }}&page={{ page_obj.next_page_number }}">
+                                            بعدی
+                                        </a>
+                                    {% endif %}
+
+                                </nav>
+
+                            {% endif %}
+
+                        </main>
 
                     </div>
 
-                </div>
-
-                </article>
-
-            {% empty %}
-
-                <div class="exercise-empty-state">
-                    <i class="bi bi-journal-x"></i>
-                    <h5>تمرینی پیدا نشد</h5>
-                    <p>
-                        در این سطح هنوز تمرینی منتشر نشده است.
-                    </p>
-                </div>
-
-            {% endfor %}
-
-            <!-- صفحه‌بندی -->
-            {% if page_obj.has_other_pages %}
-
-                <nav class="exercise-pagination">
-
-                    {% if page_obj.has_previous %}
-                        <a href="?level={{ selected_level }}&page={{ page_obj.previous_page_number }}">
-                            قبلی
-                        </a>
-                    {% endif %}
-
-                    <span>
-                        صفحه {{ page_obj.number }}
-                        از {{ page_obj.paginator.num_pages }}
-                    </span>
-
-                    {% if page_obj.has_next %}
-                        <a href="?level={{ selected_level }}&page={{ page_obj.next_page_number }}">
-                            بعدی
-                        </a>
-                    {% endif %}
-
-                </nav>
-
-            {% endif %}
-
-        </main>
-
-    </div>
-
-</div>
+            </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

@@ -67,7 +67,7 @@
         </div>
     </section>
 
-    <main class="container about-main">
+    <div class="container about-main">
 
         <!-- درباره ما -->
         <section class="about-section" id="about-us">
@@ -107,37 +107,37 @@
             </div>
 
             <div class="about-services">
-
                 <article class="about-service-card">
-                    <div class="about-service-icon">⌨</div>
-                    <span class="service-number">01</span>
-                    <h3>انجمن برنامه‌نویسی</h3>
-                    <p>
-                        سؤال بپرسید، تجربه‌هایتان را به اشتراک بگذارید
-                        و در حل مسائل برنامه‌نویسی به یکدیگر کمک کنید.
-                    </p>
+                    <div class="about-service-icon" aria-hidden="true">💬</div>
+                    <div>
+                        <h3>انجمن برنامه‌نویسی</h3>
+                        <p>سؤال بپرسید، تجربه‌هایتان را به اشتراک بگذارید و در حل مسائل برنامه‌نویسی به یکدیگر کمک کنید.</p>
+                        <a class="service-link" href="{% url 'forum:topic_list' %}">ورود به انجمن</a>
+                    </div>
                 </article>
-
                 <article class="about-service-card">
-                    <div class="about-service-icon">📚</div>
-                    <span class="service-number">02</span>
-                    <h3>کتاب‌های آموزشی</h3>
-                    <p>
-                        با استفاده از منابع و کتاب‌های آموزشی،
-                        دانش و مهارت برنامه‌نویسی خود را تقویت کنید.
-                    </p>
+                    <div class="about-service-icon" aria-hidden="true">🧩</div>
+                    <div>
+                        <h3>تمرین‌های پایتون</h3>
+                        <p>از سطح مقدماتی تا پیشرفته تمرین حل کنید، پاسخ بفرستید و با تأیید آن امتیاز بگیرید.</p>
+                        <a class="service-link" href="{% url 'exercises:exercise_list' %}">دیدن تمرین‌ها</a>
+                    </div>
                 </article>
-
                 <article class="about-service-card">
-                    <div class="about-service-icon">🌱</div>
-                    <span class="service-number">03</span>
-                    <h3>یادگیری مستمر</h3>
-                    <p>
-                        قدم‌به‌قدم پیش بروید، تمرین کنید و با
-                        یادگیری مداوم مهارت‌های تازه به دست آورید.
-                    </p>
+                    <div class="about-service-icon" aria-hidden="true">📚</div>
+                    <div>
+                        <h3>کتاب‌های آموزشی</h3>
+                        <p>با استفاده از منابع و کتاب‌های آموزشی، دانش و مهارت برنامه‌نویسی خود را تقویت کنید.</p>
+                        <a class="service-link" href="/#books">دیدن کتاب‌ها</a>
+                    </div>
                 </article>
-
+                <article class="about-service-card">
+                    <div class="about-service-icon" aria-hidden="true">🌱</div>
+                    <div>
+                        <h3>یادگیری مستمر</h3>
+                        <p>قدم‌به‌قدم پیش بروید، تمرین کنید و با یادگیری مداوم مهارت‌های تازه به دست آورید.</p>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -276,7 +276,7 @@
 
         </section>
 
-    </main>
+    </div>
 
 </div>
 

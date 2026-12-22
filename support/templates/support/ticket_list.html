@@ -8,6 +8,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'support/css/ticket_list.css' %}">
+<link rel="stylesheet" href="{% static 'css/support-modern.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -64,31 +65,31 @@
                     <tbody>
                         {% for ticket in tickets %}
                         <tr>
-                            <td>
+                            <td data-label="شماره تیکت">
                                 <span class="support-ticket-number">
                                     {{ ticket.ticket_number }}
                                 </span>
                             </td>
 
-                            <td>
+                            <td data-label="موضوع">
                                 <strong class="support-subject">
                                     {{ ticket.subject }}
                                 </strong>
                             </td>
 
-                            <td>{{ ticket.get_category_display }}</td>
+                            <td data-label="دسته‌بندی">{{ ticket.get_category_display }}</td>
 
-                            <td>
+                            <td data-label="وضعیت">
                                 <span class="support-status support-status-{{ ticket.status }}">
                                     {{ ticket.get_status_display }}
                                 </span>
                             </td>
 
-                            <td class="support-date">
+                            <td data-label="آخرین بروزرسانی" class="support-date">
                                 {{ ticket.updated_at|jformat:"%Y/%m/%d - %H:%M" }}
                             </td>
 
-                            <td>
+                            <td data-label="جزئیات">
                                 <a href="{% url 'support:ticket_detail' ticket.ticket_number %}"
                                     class="support-view-btn">
                                     مشاهده

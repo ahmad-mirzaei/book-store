@@ -105,3 +105,70 @@
         height: 85px;
     }
 }
+
+
+/* ظاهر جدید اطلاعات حساب */
+.profile-page .profile-eyebrow { display: none; }
+.profile-page .profile-page-header { margin-bottom: 24px !important; }
+.profile-page .profile-side-card {
+    height: auto; position: sticky; top: 100px; border: 0; border-top: 4px solid #C6A052; border-radius: 22px;
+}
+.profile-page .profile-side-links { gap: 6px; }
+.profile-page .profile-side-link {
+    width: 100%; justify-content: flex-start; margin: 0; padding: 12px 14px; border: 0; border-radius: 12px;
+    background: transparent; color: #dbe6f3; font: 600 13px/1.8 inherit; font-family: inherit; text-align: right;
+}
+.profile-page .profile-side-link:hover { background: rgba(255, 255, 255, .09); color: #E7BD62; }
+.profile-page .profile-side-link.active { background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; }
+.profile-page .profile-logout-link, .profile-page .profile-logout-link:hover { color: #ff9b9b; }
+
+.profile-page .profile-form-card { height: auto; border-radius: 22px; }
+.profile-page .profile-phone-field { background: #f8f6f0; border-color: #ebe5d6; }
+.profile-page .profile-phone-field input { direction: ltr; text-align: right; color: #6b7786; }
+.profile-page .profile-image-section { border: 2px dashed #d9cfb4; background: #fdfcf8; border-radius: 16px; }
+.profile-page .profile-fields-grid > .profile-field:first-child { grid-column: 1 / -1; }
+.profile-page .profile-field :is(input, select, textarea) { border-radius: 12px; border-color: #ded8c9; background: #fbfaf7; }
+.profile-page .profile-field :is(input, select, textarea):focus {
+    background: #fff; border-color: #C6A052; box-shadow: 0 0 0 4px rgba(198, 160, 82, .2);
+}
+.profile-page .profile-save-btn {
+    background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; border: 0; min-height: 50px;
+}
+.profile-page .profile-save-btn:hover { filter: brightness(1.07); color: #172B45; }
+
+@media (max-width: 991px) {
+    .profile-page .profile-side-card { position: relative; top: 0; }
+}
+
+
+/* سفارش‌های من */
+.profile-page .orders-header {
+    padding: 22px 26px; border-radius: 22px; color: #fff; background: linear-gradient(135deg, #10243d, #234566);
+}
+.profile-page .orders-header h3 { color: #fff; margin-bottom: 6px; }
+.profile-page .orders-header p { color: #cbd7e6; }
+.profile-page .orders-count { background: #E7BD62; color: #172B45; font-weight: 800; }
+
+/* هر سفارش یک کارت */
+.profile-page .orders-card { background: transparent; border: 0; box-shadow: none; }
+.profile-page .orders-card:has(.orders-empty) { background: #fff; border-radius: 22px; }
+.profile-page .orders-table { min-width: 0; border-collapse: separate; border-spacing: 0 12px; }
+.profile-page .orders-table thead { background: transparent; }
+.profile-page .orders-table thead th { padding: 0 18px; border: 0; background: transparent; }
+.profile-page .orders-table tbody td { padding: 18px; background: #fff; border-block: 1px solid #e8e3d7; border-inline: 0; box-shadow: none; }
+.profile-page .orders-table tbody td:first-child { border-inline-start: 4px solid #C6A052; border-start-start-radius: 14px; border-end-start-radius: 14px; }
+.profile-page .orders-table tbody td:last-child { border-inline-end: 1px solid #e8e3d7; border-start-end-radius: 14px; border-end-end-radius: 14px; }
+.profile-page .orders-table tbody tr:hover td { background: #fffdf7; }
+.profile-page .orders-shop-btn { background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; font-weight: 800; }
+
+@media (max-width: 576px) {
+    .profile-page .orders-table thead { display: none; }
+    .profile-page .orders-table, .profile-page .orders-table tbody, .profile-page .orders-table tr { display: block; }
+    .profile-page .orders-table tr {
+        margin-bottom: 12px; padding: 6px 0; background: #fff; border: 1px solid #e8e3d7; border-top: 4px solid #C6A052; border-radius: 16px;
+    }
+    .profile-page .orders-table tbody td {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border: 0 !important;
+    }
+    .profile-page .orders-table tbody td::before { content: attr(data-label); color: #7a8593; font-size: 12px; font-weight: 700; }
+}

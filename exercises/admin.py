@@ -1,3 +1,4 @@
+
 from django.core.exceptions import ValidationError
 from django.contrib import admin
 from django import forms
@@ -9,6 +10,7 @@ from unfold.admin import ModelAdmin
 
 from .models import (
     ExerciseCategory,
+    ExerciseTopic,
     Exercise,
     ExerciseSubmission,
 )
@@ -39,6 +41,31 @@ class ExerciseCategoryAdmin(admin.ModelAdmin):
     }
 
 
+@admin.register(ExerciseTopic)
+class ExerciseTopicAdmin(ModelAdmin):
+
+    list_display = (
+        'name',
+        'slug',
+        'is_active',
+        'created_at',
+    )
+
+    list_filter = (
+        'is_active',
+    )
+
+    search_fields = (
+        'name',
+        'description',
+    )
+
+    readonly_fields = (
+        'slug',
+        'created_at',
+    )
+
+
 @admin.register(Exercise)
 class ExerciseAdmin(ModelAdmin):
 
@@ -57,11 +84,15 @@ class ExerciseAdmin(ModelAdmin):
 
         return form
 
-    readonly_fields = ('slug', 'number')
+    readonly_fields = (
+        'slug',
+        'number',
+    )
 
     list_display = (
         'title',
         'category',
+        'topic',
         'points',
         'is_published',
         'created_at',
@@ -69,12 +100,14 @@ class ExerciseAdmin(ModelAdmin):
 
     list_filter = (
         'category',
+        'topic',
         'is_published',
     )
 
     search_fields = (
         'title',
         'statement',
+        'topic__name',
     )
 
     list_editable = (
@@ -117,8 +150,6 @@ class ExerciseSubmissionAdminForm(forms.ModelForm):
             )
 
         return cleaned_data
-
-
 
 
 @admin.register(ExerciseSubmission)
@@ -191,7 +222,6 @@ class ExerciseSubmissionAdmin(admin.ModelAdmin):
 
         return readonly
 
-    
     def save_model(self, request, obj, form, change):
 
         if not request.user.is_staff and not request.user.is_superuser:

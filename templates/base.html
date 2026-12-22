@@ -29,12 +29,18 @@
     
     {% block extra_css %}
     {% endblock %}
+
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    {% if request.resolver_match.namespace == "forum" %}
+        <link rel="stylesheet" href="{% static 'css/forum-modern.css' %}">
+    {% endif %}
 </head>
 
 <body>
 
 <!-- هدر -->
-<nav class="navbar navbar-expand-lg site-navbar">
+<nav class="navbar navbar-expand-xl site-navbar">
     <div class="container header-layout">
 
         <a class="navbar-brand d-flex align-items-center gap-2"
@@ -43,8 +49,7 @@
             <img
                 src="{% static 'images/community-logo.svg' %}"
                 alt="لوگوی پایتون، فراتر از کد"
-                class="site-brand-logo"
-                style="width: 65px; height: 80px; max-width: 80px; display: block; object-fit: contain;">
+                class="site-brand-logo">
 
             <span class="brand-text">
                 <span class="brand-python">پایتون،</span>
@@ -69,31 +74,31 @@
             <ul class="navbar-nav header-menu">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'home' %}">
+                    <a class="nav-link{% if request.resolver_match.url_name == 'home' %} active{% endif %}" href="{% url 'home' %}">
                         صفحه اصلی
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'forum:topic_list' %}">
+                    <a class="nav-link{% if request.resolver_match.namespace == 'forum' %} active{% endif %}" href="{% url 'forum:topic_list' %}">
                         انجمن برنامه نویسی
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'exercises:exercise_list' %}">
+                    <a class="nav-link{% if request.resolver_match.namespace == 'exercises' %} active{% endif %}" href="{% url 'exercises:exercise_list' %}">
                         تمرین ها
                     </a>
                 </li>
 
                 <li class="nav-item">
-                        <a class="nav-link" href="{% url 'about_contact' %}">
+                        <a class="nav-link{% if request.resolver_match.url_name == 'about_contact' %} active{% endif %}" href="{% url 'about_contact' %}">
                         درباره ما | تماس با ما
                         </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link cart-link"
+                    <a class="nav-link cart-link{% if request.resolver_match.url_name == 'cart_detail' %} active{% endif %}"
                         href="{% url 'cart_detail' %}"
                         aria-label="سبد خرید"
                         title="سبد خرید">
@@ -185,20 +190,18 @@
                             {{ user.full_name|default:user.phone }}
                         </span>
 
-                        <span class="ms-1">⚙</span>
+                        <i class="bi bi-person-circle" aria-hidden="true"></i>
                     </a>
                 </li>
                 <li class="nav-item user-nav-item">
                     <form method="post" action="{% url 'accounts:logout' %}">
                         {% csrf_token %}
-                        <button type="submit" class="nav-link logout-btn">
-                            خروج از حساب
-                        </button>
+                        <button type="submit" class="nav-link logout-btn" title="خروج از حساب"><i class="bi bi-box-arrow-left" aria-hidden="true"></i> <span>خروج از حساب</span></button>
                     </form>
                 </li>
             {% else %}
                 <li class="nav-item user-nav-item">
-                    <a class="nav-link" href="{% url 'accounts:login' %}">
+                    <a class="nav-link login-link" href="{% url 'accounts:login' %}">
                         ورود | ثبت‌نام
                     </a>
                 </li>
@@ -351,11 +354,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <div class="footer-stat-item">
             <small>موضوعات انجمن</small>
-            <span class="stat-hover-number">{{ site_stats.topics }}</span>
-        </div>
-        
-        <div class="footer-stat-item">
-            <small>پرسش‌ها</small>
             <span class="stat-hover-number">{{ site_stats.topics }}</span>
         </div>
 

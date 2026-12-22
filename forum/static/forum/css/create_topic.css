@@ -1,4 +1,3 @@
-
 /* =====================================================
    1. ساختار اصلی صفحه
 ===================================================== */
@@ -407,4 +406,34 @@
     font-family: inherit !important;
     direction: ltr;
     text-align: left;
+}
+
+/* ظاهر جدید صفحه ایجاد موضوع */
+.topic-create-page .topic-create-header {
+    padding: 28px 30px; border-radius: 22px;
+    background: radial-gradient(circle at 8% 20%, rgba(231, 189, 98, .25), transparent 35%),
+        linear-gradient(135deg, #10243d, #234566);
+}
+.topic-create-page .topic-create-header h3 { color: #fff; margin-bottom: 8px; }
+.topic-create-page .topic-create-header p { color: #cbd7e6; margin: 0; }
+.topic-create-page .topic-create-card { border: 1px solid #e8e3d7; border-top: 4px solid #C6A052; border-radius: 22px; }
+.topic-create-page .form-label { font-weight: 800; color: #172B45; }
+.topic-create-page :is(input, select, textarea) { border-radius: 12px; background-color: #fbfaf7; border-color: #ded8c9; }
+.topic-create-page :is(input, select, textarea):focus {
+    background-color: #fff; border-color: #C6A052; box-shadow: 0 0 0 4px rgba(198, 160, 82, .18);
+}
+
+/* کادر کد: چپ‌به‌راست و شبیه ویرایشگر */
+.topic-create-page textarea[name="code"],
+.topic-create-page textarea[name="code"]:focus {
+    direction: ltr; text-align: left; tab-size: 4;
+    font: 14px/1.8 Consolas, Monaco, monospace;
+    background: #10213a !important; color: #e6edf6 !important; border-color: #10213a !important;
+}
+.topic-create-page textarea[name="code"]::placeholder { direction: rtl; text-align: right; color: #8fa3bd; }
+
+.topic-create-page .topic-submit-btn { background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; border: 0; }
+
+@media (max-width: 576px) {
+    .topic-create-page .topic-create-header { padding: 22px 18px; }
 }

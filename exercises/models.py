@@ -58,6 +58,49 @@ class ExerciseCategory(models.Model):
         return self.name
 
 
+class ExerciseTopic(models.Model):
+
+    name = models.CharField(
+        max_length=150,
+        unique=True,
+        verbose_name='نام مبحث'
+    )
+
+    slug = models.SlugField(
+        max_length=170,
+        unique=True,
+        blank=True,
+        verbose_name='نامک'
+    )
+
+    description = models.TextField(
+        blank=True,
+        verbose_name='توضیحات مبحث'
+    )
+
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='فعال'
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='تاریخ ایجاد'
+    )
+
+    class Meta:
+        verbose_name = 'مبحث پایتون'
+        verbose_name_plural = 'مباحث پایتون'
+        ordering = ['name']
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.name, allow_unicode=True)
+
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
 
 
 class Exercise(models.Model):
@@ -67,6 +110,15 @@ class Exercise(models.Model):
         on_delete=models.PROTECT,
         related_name='exercises',
         verbose_name='سطح تمرین'
+    )
+
+    topic = models.ForeignKey(
+        ExerciseTopic,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='exercises',
+        verbose_name='مبحث پایتون'
     )
 
     number = models.PositiveIntegerField(
@@ -187,7 +239,6 @@ class Exercise(models.Model):
                 Exercise.objects.filter(
                     pk=self.pk
                 ).update(slug=new_slug)
-
 
 
 
@@ -349,7 +400,6 @@ class ExerciseSubmission(models.Model):
 
     def __str__(self):
         return f'{self.user} - {self.exercise}'
-
 
 
 

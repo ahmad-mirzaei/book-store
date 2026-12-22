@@ -44,23 +44,20 @@ def get_user_exercise_progress(user):
         if level in scores:
             scores[level] = item['total'] or 0
 
-    # باز شدن دائمی سطح متوسط
-    if scores['beginner'] >= LEVEL_THRESHOLDS['beginner']:
-        progress.intermediate_unlocked = True
+    # تعیین دسترسی بر اساس امتیاز فعلی
+    progress.intermediate_unlocked = (
+        scores['beginner'] >= LEVEL_THRESHOLDS['beginner']
+    )
 
-    # باز شدن دائمی سطح پیشرفته
-    if (
+    progress.advanced_unlocked = (
         progress.intermediate_unlocked
         and scores['intermediate'] >= LEVEL_THRESHOLDS['intermediate']
-    ):
-        progress.advanced_unlocked = True
+    )
 
-    # فعال شدن جایزه نهایی
-    if (
+    progress.final_reward_unlocked = (
         progress.advanced_unlocked
         and scores['advanced'] >= LEVEL_THRESHOLDS['advanced']
-    ):
-        progress.final_reward_unlocked = True
+    )
 
     progress.save()
 

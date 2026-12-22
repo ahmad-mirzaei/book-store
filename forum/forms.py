@@ -47,6 +47,7 @@ class TopicForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["category"].empty_label = "انتخاب دسته‌بندی"
 
         self.fields["category"].queryset = (
             self.fields["category"].queryset.filter(is_active=True)
