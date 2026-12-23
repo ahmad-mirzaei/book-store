@@ -437,3 +437,27 @@
 @media (max-width: 576px) {
     .topic-create-page .topic-create-header { padding: 22px 18px; }
 }
+
+
+/* پیام کنار دکمه‌ها */
+.topic-create-page .topic-create-actions { flex-wrap: wrap; }
+.topic-create-page .topic-inline-message {
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; line-height: 1.8;
+}
+.topic-create-page .topic-inline-message[hidden] { display: none; }
+.topic-create-page .topic-inline-message[data-type="success"] { background: #e6f5ec; color: #1f7a47; }
+.topic-create-page .topic-inline-message[data-type="error"] { background: #fdecea; color: #b3362a; }
+
+/* کادر کد روشن */
+.topic-create-page textarea[name="code"],
+.topic-create-page textarea[name="code"]:focus {
+    background: #f5f8fc !important; color: #1f2d3d !important; border-color: #cfdbe8 !important;
+}
+.topic-create-page textarea[name="code"]:focus { border-color: #C6A052 !important; }
+.topic-create-page textarea[name="code"]::placeholder { color: #8a99ab; }
+
+.topic-create-page .is-invalid { border-color: #d9534f !important; }
+.topic-create-page .field-errors { font-size: 13px; font-weight: 700; }
+
+/* پیام بالای دکمه‌ها */
+.topic-create-page .topic-inline-message:not([hidden]) { display: block; margin-bottom: 14px; text-align: center; }

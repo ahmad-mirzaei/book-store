@@ -137,14 +137,13 @@
                         </label>
 
                         <input
-                            type="number"
+                            type="text"
+                            inputmode="numeric"
+                            autocomplete="off"
                             id="exercise-number-input"
                             name="exercise_number"
-                            min="1"
-                            step="1"
                             value="{{ exercise_number_search }}"
                             placeholder="شماره تمرین را وارد کنید..."
-                            required
                         >
 
                     </div>
@@ -335,8 +334,20 @@ document.addEventListener('DOMContentLoaded', function () {
         errorTimer = setTimeout(() => {
             errorBox.hidden = true;
             errorBox.textContent = '';
-        }, 2000);
+        }, 3000);
     }
+
+        // تبدیل عددهای فارسی و عربی به انگلیسی
+    function toEnglishDigits(value) {
+        return value.replace(/[۰-۹٠-٩]/g, digit => digit.charCodeAt(0) & 15);
+    }
+
+    // خطا هنگام تایپ هر چیزی جز عدد
+    input.addEventListener('input', function () {
+        if (/[^0-9]/.test(toEnglishDigits(input.value))) {
+            showError('لطفاً فقط عدد وارد کنید.');
+        }
+    });
 
     form.addEventListener('submit', async function (event) {
 
@@ -347,14 +358,15 @@ document.addEventListener('DOMContentLoaded', function () {
         errorBox.hidden = true;
         errorBox.textContent = '';
 
-        const number = input.value.trim();
+        const number = toEnglishDigits(input.value.trim());
 
-        if (!number || !/^[1-9]\d*$/.test(number)) {
-            showError('لطفاً یک شماره تمرین معتبر وارد کنید.');
+        if (!/^[1-9]\d*$/.test(number)) {
+            showError('لطفاً فقط شماره تمرین را به عدد وارد کنید.');
             return;
         }
 
         const params = new URLSearchParams(new FormData(form));
+        params.set('exercise_number', number);
 
         button.disabled = true;
 

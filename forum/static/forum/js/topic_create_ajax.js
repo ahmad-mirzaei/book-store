@@ -1,4 +1,3 @@
-
 console.log("Topic AJAX: فایل بارگذاری شد");
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -7,10 +6,28 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!form) return;
 
     const button = form.querySelector('button[type="submit"]');
-    const resultBox = document.getElementById("topic-create-result");
-    const generalError = form.querySelector(".ajax-general-error");
+    if (!button) return;
 
-    if (!button || !resultBox) return;
+    // پیام بالای دکمه‌ها که بعد از ۳ ثانیه پنهان می‌شود
+    const message = document.createElement("span");
+    message.className = "topic-inline-message";
+    message.setAttribute("role", "status");
+    message.setAttribute("aria-live", "polite");
+    message.hidden = true;
+    const actions = form.querySelector(".topic-create-actions");
+    actions.before(message);
+
+    let messageTimer;
+
+    function showMessage(text, type) {
+        clearTimeout(messageTimer);
+        message.textContent = text;
+        message.dataset.type = type;
+        message.hidden = false;
+        messageTimer = setTimeout(function () {
+            message.hidden = true;
+        }, 3000);
+    }
 
     form.addEventListener("submit", async function (event) {
 
@@ -27,13 +44,52 @@ document.addEventListener("DOMContentLoaded", function () {
             element.replaceChildren();
         });
 
-        if (generalError) {
-            generalError.textContent = "";
-            generalError.hidden = true;
+        clearTimeout(messageTimer);
+        message.hidden = true;
+
+        // بررسی فیلدهای الزامی پیش از ارسال
+        const required = [
+            ["category", "لطفاً دسته‌بندی را انتخاب کنید."],
+            ["title", "لطفاً عنوان موضوع را وارد کنید."]
+        ];
+        const missing = [];
+
+        required.forEach(([name, text]) => {
+            const field = form.elements[name];
+            const empty = !field.value.trim();
+
+            field.classList.toggle("is-invalid", empty);
+
+            if (empty) {
+                missing.push(field);
+                const error = document.createElement("div");
+                error.textContent = text;
+                form.querySelector(`[data-error-for="${name}"]`).appendChild(error);
+            }
+        });
+
+        if (missing.length) {
+            showMessage(
+                missing.length === required.length
+                    ? "لطفاً دسته‌بندی و عنوان موضوع را مشخص کنید."
+                    : form.querySelector(`[data-error-for="${missing[0].name}"]`).textContent,
+                "error"
+            );
+            missing[0].focus();
+            return;
         }
 
-        resultBox.replaceChildren();
-        resultBox.hidden = true;
+        // حداقل یکی از کد یا توضیحات لازم است
+        const code = form.elements.code;
+        const content = form.elements.content;
+
+        if (!code.value.trim() && !content.value.trim()) {
+            code.classList.add("is-invalid");
+            content.classList.add("is-invalid");
+            showMessage("لطفاً کد نمونه یا توضیحات سؤال را بنویسید.", "error");
+            content.focus();
+            return;
+        }
 
         form.dataset.submitting = "true";
         button.disabled = true;
@@ -88,65 +144,27 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
                 }
 
-                if (generalError) {
-                    if (data.message) {
-                        generalError.textContent = data.message;
-                        generalError.hidden = false;
-                    } else if (!hasFieldErrors) {
-                        generalError.textContent =
-                            "ثبت موضوع انجام نشد. لطفاً دوباره تلاش کنید.";
-                        generalError.hidden = false;
-                    }
-                }
+                showMessage(
+                    data.message || (hasFieldErrors
+                        ? "لطفاً خطاهای فرم را برطرف کنید."
+                        : "ثبت موضوع انجام نشد. لطفاً دوباره تلاش کنید."),
+                    "error"
+                );
 
                 return;
             }
 
-            if (!data.topic_url) {
-                throw new Error("آدرس موضوع در پاسخ سرور وجود ندارد.");
-            }
-
-            // ساختار پیام موفقیت
-            const icon = document.createElement("div");
-            icon.className = "topic-success-icon";
-            icon.textContent = "✓";
-
-            const heading = document.createElement("h4");
-            heading.textContent = "موضوع شما با موفقیت ثبت شد.";
-
-            const description = document.createElement("p");
-            description.textContent = data.message ||
-                "سؤال شما ثبت شد و پس از تأیید مدیر در انجمن نمایش داده می‌شود.";
-
-            const link = document.createElement("a");
-            link.href = data.topic_url;
-            link.className = "topic-success-link";
-            link.textContent = "مشاهده موضوع";
-
-            resultBox.replaceChildren(icon, heading, description, link);
-
-            resultBox.hidden = false;
-            resultBox.style.removeProperty("display");
-
-            form.hidden = true;
-
-            const header = document.querySelector(".topic-create-header");
-            if (header) {
-                header.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }
+            form.reset();
+            showMessage(data.message || "موضوع شما ثبت شد.", "success");
 
         } catch (error) {
 
             console.error("Topic AJAX Error:", error);
 
-            if (generalError) {
-                generalError.textContent =
-                    "در ارتباط با سرور مشکلی رخ داد. لطفاً دوباره تلاش کنید.";
-                generalError.hidden = false;
-            }
+            showMessage(
+                "در ارتباط با سرور مشکلی رخ داد. لطفاً دوباره تلاش کنید.",
+                "error"
+            );
 
         } finally {
 
@@ -161,6 +179,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
         }
 
+    });
+
+    // با پر کردن فیلد، خطای آن پاک می‌شود
+    form.addEventListener("input", function (event) {
+        const field = event.target;
+
+        // با نوشتن در یکی از این دو، خطای هر دو پاک می‌شود
+        if ((field.name === "code" || field.name === "content") && field.value.trim()) {
+            form.elements.code.classList.remove("is-invalid");
+            form.elements.content.classList.remove("is-invalid");
+            return;
+        }
+        if (!field.classList.contains("is-invalid") || !field.value.trim()) return;
+
+        field.classList.remove("is-invalid");
+        form.querySelector(`[data-error-for="${field.name}"]`).replaceChildren();
     });
 
     // درج چهار فاصله با Tab در فیلد کد

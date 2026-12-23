@@ -61,3 +61,27 @@ main .exercise-card-header .exercise-points { margin-inline-start: auto; }
 
 /* مثال داخل همان کارت صورت مسئله */
 main .exercise-example-block { margin-top: 24px; padding-top: 20px; border-top: 1px dashed #ddd6c4; }
+
+/* کادرهای کد روشن */
+main .sample-input-code,
+main .sample-output-code {
+    background: #f5f8fc;
+    color: #1f2d3d;
+    border: 1px solid #cfdbe8;
+}
+
+main .exercise-content-card textarea[name="code"],
+main .exercise-content-card textarea.exercise-code {
+    background: #f5f8fc !important;
+    color: #1f2d3d !important;
+    border: 1px solid #cfdbe8 !important;
+}
+
+main .exercise-content-card textarea[name="code"]:focus,
+main .exercise-content-card textarea.exercise-code:focus {
+    border-color: #C6A052 !important;
+}
+
+main .exercise-content-card textarea[name="code"]::placeholder {
+    color: #8a99ab;
+}
