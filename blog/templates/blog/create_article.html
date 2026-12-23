@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+{% block title %}نوشتن مقاله | پایتون، فراتر از کد{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'blog/css/create_article.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="blog-create-wrapper">
+
+        <div class="blog-create-header">
+            <h1>نوشتن مقاله جدید</h1>
+            <p>دانشت را با جامعه برنامه‌نویسان به اشتراک بگذار.</p>
+        </div>
+
+        <form method="post"
+                enctype="multipart/form-data"
+                id="article-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="mb-4">
+                <label class="form-label">عنوان مقاله</label>
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">دسته‌بندی</label>
+                {{ form.category }}
+                {{ form.category.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">خلاصه مقاله</label>
+                {{ form.excerpt }}
+                {{ form.excerpt.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">تصویر مقاله</label>
+                {{ form.cover }}
+                {{ form.cover.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">متن مقاله</label>
+
+                <div class="blog-editor-container">
+                    <div id="editorjs"></div>
+                </div>
+
+                <input type="hidden" name="content" id="article-content">
+                <div id="editor-error" class="text-danger mt-2"></div>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary"
+                    id="submit-article">
+                ارسال مقاله برای بررسی
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/header@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/list@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/code@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const editor = new EditorJS({
+        holder: "editorjs",
+
+        placeholder: "مقاله خود را اینجا بنویسید...",
+
+        tools: {
+            header: {
+                class: Header,
+                inlineToolbar: true,
+                config: {
+                    levels: [2, 3, 4],
+                    defaultLevel: 2,
+                    placeholder: "عنوان بخش"
+                }
+            },
+
+            list: {
+                class: EditorjsList,
+                inlineToolbar: true
+            },
+
+            code: {
+                class: CodeTool,
+                config: {
+                    placeholder: "کد خود را وارد کنید..."
+                }
+            }
+        }
+    });
+
+    const form = document.getElementById("article-form");
+    const contentInput = document.getElementById("article-content");
+    const submitButton = document.getElementById("submit-article");
+    const errorBox = document.getElementById("editor-error");
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        errorBox.textContent = "";
+        submitButton.disabled = true;
+        submitButton.textContent = "در حال ارسال...";
+
+        try {
+            await editor.isReady;
+
+            const data = await editor.save();
+
+            if (!data.blocks || data.blocks.length === 0) {
+                throw new Error("لطفاً متن مقاله را وارد کنید.");
+            }
+
+            contentInput.value = JSON.stringify(data);
+
+            form.submit();
+
+        } catch (error) {
+            errorBox.textContent =
+                error.message || "خطا در ذخیره محتوای مقاله.";
+
+            submitButton.disabled = false;
+            submitButton.textContent = "ارسال مقاله برای بررسی";
+        }
+    });
+
+});
+</script>
+
+{% endblock %}
