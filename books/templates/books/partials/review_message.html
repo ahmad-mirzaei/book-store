@@ -10,11 +10,11 @@
 
             {% if review.user.profile_image %}
                 <img src="{{ review.user.profile_image.url }}"
-                     alt="{{ review.user.phone }}"
+                     alt="{{ review.user.full_name|default:'کاربر' }}"
                      class="review-avatar">
             {% else %}
                 <div class="review-avatar-placeholder">
-                    {{ review.user.phone|first|upper }}
+                    {{ review.user.full_name|default:'ک'|first }}
                 </div>
             {% endif %}
 
@@ -23,7 +23,7 @@
                 <div class="review-user-name">
 
                     <strong>
-                        {{ review.user.full_name|default:review.user.phone }}
+                        {{ review.user.full_name|default:'کاربر' }}
                     </strong>
 
                     {% if review.user.is_superuser or review.user.is_staff %}

@@ -32,6 +32,7 @@ urlpatterns = [
     path("support/", include("support.urls")),
     path('exercises/', include('exercises.urls')),
     path('notifications/', include('notifications.urls')),
+    path("blog/", include("blog.urls")),
     
 ]
 

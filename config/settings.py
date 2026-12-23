@@ -106,6 +106,7 @@ INSTALLED_APPS = [
     'config.project_apps.PersianAxesConfig',
     "support.apps.SupportConfig",
     'notifications',
+    'blog',
 
 ]
 
@@ -466,6 +467,30 @@ UNFOLD = {
                 ],
             },
 
+            
+            # =========================================
+            # وبلاگ و مقالات
+            # =========================================
+
+            {
+                "title": "وبلاگ و مقالات",
+                "separator": True,
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": "دسته‌بندی مقالات",
+                        "icon": "category",
+                        "link": reverse_lazy("admin:blog_blogcategory_changelist"),
+                        "permission": lambda request: request.user.has_perm("blog.view_blogcategory"),
+                    },
+                    {
+                        "title": "مقالات",
+                        "icon": "article",
+                        "link": reverse_lazy("admin:blog_article_changelist"),
+                        "permission": lambda request: request.user.has_perm("blog.view_article"),
+                    },
+                ],
+            },
             # =========================================
             # آموزش و تمرین
             # =========================================
