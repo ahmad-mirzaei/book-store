@@ -71,19 +71,32 @@ def notify_topic_approved(topic):
 
 
 def notify_post_approved(post):
+    topic = post.topic
+    target_url = reverse(
+        "forum:topic_detail",
+        kwargs={"slug": topic.slug},
+    )
+
     create_site_notification(
         recipient=post.author,
         title="پاسخ شما تأیید شد",
         message=(
-            f"پاسخ شما در موضوع «{post.topic.title}» "
+            f"پاسخ شما در موضوع «{topic.title}» "
             "توسط مدیریت تأیید شد."
         ),
         notification_type="forum_post_approved",
-        target_url=reverse(
-            "forum:topic_detail",
-            kwargs={"slug": post.topic.slug},
-        ),
+        target_url=target_url,
     )
+
+    # صاحب سؤال هم از پاسخ جدید باخبر شود
+    if topic.author_id != post.author_id:
+        create_site_notification(
+            recipient=topic.author,
+            title="پاسخ جدید برای سؤال شما",
+            message=f"برای سؤال «{topic.title}» پاسخ جدیدی ثبت شد.",
+            notification_type="forum_new_reply",
+            target_url=target_url,
+        )
 
 
 # ==================================================

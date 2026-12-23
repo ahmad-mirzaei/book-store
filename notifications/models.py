@@ -10,9 +10,13 @@ class Notification(models.Model):
         ('ticket_reply', 'پاسخ تیکت'),
         ('forum_topic_approved', 'تأیید موضوع انجمن'),
         ('forum_post_approved', 'تأیید پاسخ انجمن'),
+        ('forum_new_reply', 'پاسخ جدید در انجمن'),
+        ('forum_topic_pending', 'سؤال در انتظار تأیید'),
+        ('forum_post_pending', 'پاسخ در انتظار تأیید'),
         ('forum_vote', 'رأی در انجمن'),
         ('forum_answer_accepted', 'پذیرفته شدن پاسخ'),
         ('exercise_approved', 'تأیید پاسخ تمرین'),
+        ('exercise_pending', 'تمرین در انتظار بررسی'),
         ('exercise_rejected', 'رد پاسخ تمرین'),
     ]
 

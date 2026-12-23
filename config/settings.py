@@ -37,6 +37,9 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+# پرداخت آزمایشی فقط در حالت توسعه فعال است
+PAYMENT_TEST_MODE = DEBUG
+
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
 
@@ -91,6 +94,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "django.contrib.humanize",
     # Local apps
     'books.apps.BooksConfig',
     'orders.apps.OrdersConfig',

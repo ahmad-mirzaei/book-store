@@ -1,0 +1,42 @@
+/* سبد خرید */
+.cart-page .cart-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 24px 28px; border-radius: 22px; background: linear-gradient(135deg, #10243d, #234566); }
+.cart-page .cart-header h2 { color: #fff; }
+.cart-page .cart-header p { color: #cbd7e6; }
+.cart-page .cart-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+
+/* هر کتاب یک ردیف کارتی */
+.cart-page .cart-main-card { background: transparent; border: 0; box-shadow: none; }
+.cart-page .cart-table { min-width: 0; background: transparent; }
+.cart-page .cart-table thead { display: none; }
+.cart-page .cart-table tbody { display: flex; flex-direction: column; gap: 14px; }
+.cart-page .cart-table tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px;
+    padding: 8px 12px; background: #fff; border: 1px solid #e8e3d7; border-radius: 18px;
+}
+.cart-page .cart-table tbody td { padding: 10px; border: 0; background: transparent; box-shadow: none; }
+.cart-page .cart-product { min-width: 0; }
+.cart-page .cart-book-image, .cart-page .cart-book-no-image { width: 72px; height: 96px; border-color: #e8e3d7; }
+.cart-page .cart-quantity-input { border-radius: 10px; border-color: #ded8c9; }
+.cart-page .cart-update-btn { border-radius: 10px; background: #f4efe2; color: #6f551a; font-weight: 700; }
+.cart-page .cart-item-price { font-size: 16px; color: #172B45; }
+.cart-page .cart-remove-btn { border-radius: 10px; }
+
+/* خلاصه‌ی خرید */
+.cart-page .cart-bottom { position: sticky; top: 100px; flex-direction: column-reverse; align-items: stretch; margin: 0; gap: 14px; }
+.cart-page .cart-summary { flex-direction: column; align-items: stretch; gap: 18px; padding: 24px; border: 0; border-top: 4px solid #C6A052; border-radius: 20px; }
+.cart-page .cart-summary-info strong { font-size: 24px; color: #172B45; }
+.cart-page .cart-checkout-btn { background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; padding: 14px; border-radius: 12px; font-size: 15px; }
+.cart-page .cart-checkout-btn:hover { color: #172B45; filter: brightness(1.07); }
+.cart-page .cart-continue-link { text-align: center; }
+
+@media (max-width: 991px) {
+    .cart-page .cart-layout { grid-template-columns: 1fr; }
+    .cart-page .cart-bottom { position: static; }
+}
+
+@media (max-width: 576px) {
+    .cart-page .cart-table tr { grid-template-columns: 1fr auto; }
+    .cart-page .cart-table tr td:first-child { grid-column: 1 / -1; }
+    .cart-page .cart-table tr td:last-child { grid-column: 2; }
+    .cart-page .cart-header { padding: 18px; }
+}

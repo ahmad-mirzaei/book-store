@@ -27,7 +27,7 @@ from .models import Topic, Post, Vote, Notification
 
 from django.contrib.auth import get_user_model
 from exercises.models import ExerciseSubmission
-from notifications.services import create_notification
+from notifications.services import create_notification, notify_staff
 
 User = get_user_model()
 
@@ -278,6 +278,17 @@ def create_topic(request):
             topic = form.save(commit=False)
             topic.author = request.user
             topic.save()
+            
+            if not is_admin(request.user):
+                notify_staff(
+                    title="سؤال جدید در انتظار تأیید",
+                    message=f"سؤال «{topic.title}» منتظر تأیید است.",
+                    notification_type="forum_topic_pending",
+                    target_url=reverse(
+                        "admin:forum_topic_change",
+                        args=[topic.pk]
+                    ),
+                )
 
             topic_url = reverse(
                 "forum:topic_detail",
@@ -481,6 +492,30 @@ def create_post(request, slug):
     post.is_approved = is_admin(request.user)
 
     post.save()
+    
+    if not post.is_approved:
+        # پاسخ عضو عادی: مدیر باید تأیید کند
+        notify_staff(
+            title="پاسخ جدید در انتظار تأیید",
+            message=f"پاسخی برای «{topic.title}» منتظر تأیید است.",
+            notification_type="forum_post_pending",
+            target_url=reverse(
+                "admin:forum_post_change",
+                args=[post.pk]
+            ),
+        )
+    elif topic.author_id != post.author_id:
+        # پاسخ مدیر فوراً منتشر می‌شود: صاحب سؤال باخبر شود
+        create_notification(
+            recipient=topic.author,
+            title="پاسخ جدید برای سؤال شما",
+            message=f"برای سؤال «{topic.title}» پاسخ جدیدی ثبت شد.",
+            notification_type="forum_new_reply",
+            target_url=reverse(
+                "forum:topic_detail",
+                kwargs={"slug": topic.slug}
+            ),
+        )
 
     if post.is_approved:
         success_message = (

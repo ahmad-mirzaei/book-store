@@ -362,3 +362,45 @@
         width: 100%;
     }
 }
+
+/* ظاهر جدید صفحه اعلان‌ها */
+.notification-page .notification-page-header {
+    padding: 24px 28px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #10243d, #234566);
+}
+.notification-page .notification-page-header h2 { color: #fff; }
+.notification-page .notification-page-header p { color: #cbd7e6; margin: 0; }
+.notification-page .notification-mark-all,
+.notification-page .notification-open {
+    border: 0;
+    border-radius: 12px;
+    padding: 9px 18px;
+    font-weight: 800;
+    color: #172B45;
+    background: linear-gradient(135deg, #C6A052, #E7BD62);
+}
+.notification-page .notification-page-item {
+    margin-bottom: 12px;
+    border: 1px solid #e8e3d7;
+    border-radius: 16px;
+    background: #fff;
+}
+.notification-page .notification-page-item.unread {
+    border-inline-start: 4px solid #C6A052;
+    background: #fffaf0;
+}
+.notification-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+}
+.notification-pagination a {
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #172B45;
+    color: #E7BD62;
+    text-decoration: none;
+}

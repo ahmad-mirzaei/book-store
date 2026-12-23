@@ -3,6 +3,12 @@
 
 {% block title %}سبد خرید{% endblock %}
 
+{% load static humanize %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'orders/css/cart.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="container py-5 cart-page">
 
@@ -15,7 +21,8 @@
 
     {% if cart %}
 
-        <div class="cart-main-card">
+        <div class="cart-layout">
+<div class="cart-main-card">
 
             <div class="table-responsive">
                 <table class="table cart-table align-middle mb-0">
@@ -74,7 +81,7 @@
 
                             <td>
                                 <strong class="cart-item-price">
-                                    {{ item.total_price }}
+                                    {{ item.total_price|intcomma:False }}
                                     <small>تومان</small>
                                 </strong>
                             </td>
@@ -110,7 +117,7 @@
                 <div class="cart-summary-info">
                     <span>مجموع قابل پرداخت</span>
                     <strong>
-                        {{ cart.get_total_price }}
+                        {{ cart.get_total_price|intcomma:False }}
                         <small>تومان</small>
                     </strong>
                 </div>
@@ -123,7 +130,7 @@
             </div>
 
         </div>
-
+</div>
 {% else %}
 
     <div class="cart-empty">

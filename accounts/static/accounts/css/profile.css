@@ -172,3 +172,9 @@
     }
     .profile-page .orders-table tbody td::before { content: attr(data-label); color: #7a8593; font-size: 12px; font-weight: 700; }
 }
+
+/* تغییر رمز عبور */
+.profile-page .profile-field input[type="password"] { width: 100%; min-height: 50px; }
+.profile-page .profile-field .form-text { display: block; margin-top: 10px; font-size: 12px; line-height: 2; }
+.profile-page .profile-field .form-text ul { margin: 0; padding: 12px 28px 12px 14px; border-radius: 12px; background: #f8f6f0; border: 1px solid #ebe5d6; }
+.profile-page .profile-field .errorlist { margin: 0; padding: 0; list-style: none; }

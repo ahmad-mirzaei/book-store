@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% load static %}
 {% load jformat %}
@@ -10,9 +9,7 @@
 {% endblock %}
 
 {% block content %}
-
 <div class="container py-5">
-
     <div class="notification-page">
 
         <div class="notification-page-header">
@@ -21,58 +18,52 @@
                 <p>آخرین رویدادها و اطلاع‌رسانی‌های حساب کاربری شما</p>
             </div>
 
-            {% if notifications %}
-                <form method="post"
-                        action="{% url 'notifications:mark_all_as_read' %}">
+            {% if unread_notification_count %}
+                <form method="post" action="{% url 'notifications:mark_all_as_read' %}">
                     {% csrf_token %}
-                    <button type="submit" class="notification-mark-all">
-                        خواندن همه اعلان‌ها
-                    </button>
+                    <button type="submit" class="notification-mark-all">خواندن همه اعلان‌ها</button>
                 </form>
             {% endif %}
         </div>
 
         <div class="notification-page-list">
-
             {% for notification in notifications %}
-
-                <div class="notification-page-item
-                    {% if not notification.is_read %}unread{% endif %}">
-
+                <div class="notification-page-item {% if not notification.is_read %}unread{% endif %}">
                     <div class="notification-page-content">
                         <h5>{{ notification.title }}</h5>
                         <p>{{ notification.message }}</p>
-
-                        <span>
-                            {{ notification.created_at|jformat:"%Y/%m/%d - %H:%M" }}
-                        </span>
+                        <span>{{ notification.created_at|jformat:"%Y/%m/%d - %H:%M" }}</span>
                     </div>
 
-                    {% if notification.target_url %}
-                        <form method="post"
-                                action="{% url 'notifications:mark_as_read' notification.id %}">
+                    {% if notification.target_url or not notification.is_read %}
+                        <form method="post" action="{% url 'notifications:mark_as_read' notification.id %}">
                             {% csrf_token %}
                             <button type="submit" class="notification-open">
-                                مشاهده
+                                {% if notification.target_url %}مشاهده{% else %}خواندم{% endif %}
                             </button>
                         </form>
                     {% endif %}
-
                 </div>
-
             {% empty %}
-
                 <div class="notification-page-empty">
                     <i class="bi bi-bell-slash"></i>
                     <p>هنوز اعلانی دریافت نکرده‌اید.</p>
                 </div>
-
             {% endfor %}
-
         </div>
 
+        {% if notifications.has_other_pages %}
+            <nav class="notification-pagination" aria-label="صفحه‌بندی">
+                {% if notifications.has_previous %}
+                    <a href="?page={{ notifications.previous_page_number }}">قبلی</a>
+                {% endif %}
+                <span>صفحه {{ notifications.number }} از {{ notifications.paginator.num_pages }}</span>
+                {% if notifications.has_next %}
+                    <a href="?page={{ notifications.next_page_number }}">بعدی</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+
     </div>
-
 </div>
-
 {% endblock %}

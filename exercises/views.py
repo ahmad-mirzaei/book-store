@@ -15,7 +15,7 @@ from .services import LEVEL_THRESHOLDS, get_user_exercise_progress
 from django.db.models.functions import RowNumber
 from django.http import JsonResponse
 from django.urls import reverse
-
+from notifications.services import notify_staff
 
 
 
@@ -366,8 +366,6 @@ def exercise_detail(request, slug):
 
 
 
-
-
 @login_required
 @require_POST
 def submit_exercise(request, slug):
@@ -470,6 +468,19 @@ def submit_exercise(request, slug):
             submission.reviewed_at = None
 
             submission.save()
+            
+            notify_staff(
+                title="راه‌حل تمرین در انتظار بررسی",
+                message=(
+                    f"راه‌حلی برای تمرین «{exercise.title}» "
+                    "منتظر بررسی است."
+                ),
+                notification_type="exercise_pending",
+                target_url=reverse(
+                    "admin:exercises_exercisesubmission_change",
+                    args=[submission.pk]
+                ),
+            )
 
         success_message = (
             'پاسخ شما با موفقیت ارسال شد و در انتظار بررسی مدیر است.'

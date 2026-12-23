@@ -1,0 +1,63 @@
+/* ظاهر مشترک صفحه‌های تمرین */
+main .exercise-hero { border: 0; border-radius: 22px; }
+main .exercise-hero-label { background: #E7BD62; color: #172B45; border: 0; }
+
+main .exercise-progress-card, main .exercise-filter-card, main .exercise-card,
+main .exercise-content-card, main .exercise-detail-header, main .exercise-number-search, main .exercise-empty-state {
+    border: 1px solid #e8e3d7 !important; border-radius: 20px; box-shadow: 0 6px 22px rgba(23, 43, 69, .05);
+}
+main .exercise-detail-header { border-top: 4px solid #C6A052 !important; }
+
+/* رنگ هر سطح */
+main .exercise-progress-bar.level-beginner { background: #2e9e5b !important; }
+main .exercise-progress-bar.level-intermediate { background: #f2c230 !important; }
+main .exercise-progress-bar.level-advanced { background: #e8622c !important; }
+main .exercise-progress-item:has(.level-beginner) .exercise-progress-track { background: #dcf0e3; }
+main .exercise-progress-item:has(.level-intermediate) .exercise-progress-track { background: #fbf0cb; }
+main .exercise-progress-item:has(.level-advanced) .exercise-progress-track { background: #fbdfd3; }
+main .exercise-progress-info strong::before {
+    content: ""; display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; border-radius: 50%;
+}
+main .exercise-progress-item:has(.level-beginner) strong::before { background: #2e9e5b; }
+main .exercise-progress-item:has(.level-intermediate) strong::before { background: #f2c230; }
+main .exercise-progress-item:has(.level-advanced) strong::before { background: #e8622c; }
+main .exercise-filter-link { border-radius: 30px; }
+
+/* کارت تمرین */
+main .exercise-card { transition: box-shadow .2s ease, border-color .2s ease; }
+main .exercise-card:hover { border-color: #C6A052 !important; box-shadow: 0 14px 32px rgba(23, 43, 69, .11); }
+main .btn-exercise-view, main .exercise-submit-btn {
+    border: 0; border-radius: 12px; font-weight: 800; color: #172B45;
+    background: linear-gradient(135deg, #C6A052, #E7BD62);
+}
+main .btn-exercise-view:hover, main .exercise-submit-btn:hover { color: #172B45; filter: brightness(1.07); }
+
+/* نمونه و کد */
+main .sample-input-code, main .sample-output-code {
+    direction: ltr; text-align: left; border-radius: 12px; background: #10213a; color: #e6edf6;
+}
+main .sample-input-code code, main .sample-output-code code { color: inherit; }
+main .exercise-content-card textarea[name="code"], main .exercise-content-card textarea.exercise-code {
+    direction: ltr; text-align: left; tab-size: 4; font: 14px/1.8 Consolas, Monaco, monospace;
+    background: #10213a !important; color: #e6edf6 !important; border-radius: 12px;
+}
+main .exercise-content-card textarea[name="code"]::placeholder { direction: rtl; text-align: right; color: #8fa3bd; }
+
+main .exercise-card .btn-exercise-view { background: linear-gradient(135deg, #C6A052, #E7BD62) !important; color: #172B45 !important; border: 0 !important; }
+main .exercise-content-card textarea[name="code"]::placeholder { font-family: Estedad, sans-serif; }
+
+/* سربرگ کارت: شماره، سطح و مبحث در یک ردیف؛ امتیاز در سمت دیگر */
+main .exercise-card-header {
+    display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px;
+    padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #efebe0;
+}
+main .exercise-card-header > span {
+    display: inline-flex; align-items: center; gap: 6px; height: 32px; margin: 0; padding: 0 14px;
+    border-radius: 30px; font-size: 12px; font-weight: 700; line-height: 1;
+}
+main .exercise-card-header .exercise-number { background: #172B45; color: #fff; border: 0; }
+main .exercise-card-header .exercise-topic { background: #eaf2f9; color: #285d8a; }
+main .exercise-card-header .exercise-points { margin-inline-start: auto; }
+
+/* مثال داخل همان کارت صورت مسئله */
+main .exercise-example-block { margin-top: 24px; padding-top: 20px; border-top: 1px dashed #ddd6c4; }

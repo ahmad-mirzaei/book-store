@@ -7,6 +7,7 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'exercises/css/exercise_list.css' %}">
 <link rel="stylesheet" href="{% static 'exercises/css/exercise_detail.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'exercises/css/exercise_modern.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -23,237 +24,224 @@
         <!-- محتوای اصلی -->
         <main class="col-lg-8 exercise-main">
 
+            <!-- عنوان تمرین -->
+            <section class="exercise-detail-header">
+
+                <div class="exercise-card-header">
+
+                    <span class="exercise-number">
+                        تمرین {{ exercise.number }}
+                    </span>
+
+                    <span class="exercise-level-badge level-{{ exercise.category.level }}">
+                        {{ exercise.category.name }}
+                    </span>
+
+                    {% if exercise.topic %}
+                    <span class="exercise-topic">مبحث: {{ exercise.topic }}</span>
+                    {% endif %}
+
+                    <span class="exercise-points">
+                        <i class="bi bi-trophy"></i>
+                        {{ exercise.points }} امتیاز
+                    </span>
+
+                </div>
+
+                <h1>{{ exercise.title }}</h1>
+
+                <div class="exercise-meta">
+                    <span>
+                        <i class="bi bi-calendar3"></i>
+                        {{ exercise.created_at|jformat:"%Y/%m/%d" }}
+                    </span>
+                </div>
+
+            </section>
+
             {% if can_access_exercise %}
 
-                <!-- باکس اصلی اطلاعات تمرین -->
-                <div class="exercise-overview-box">
+                <!-- صورت مسئله -->
+                <section class="exercise-content-card">
 
-                    <!-- عنوان تمرین -->
-                    <section class="exercise-detail-header">
+                    <h4>
+                        <i class="bi bi-card-text"></i>
+                        صورت مسئله
+                    </h4>
 
-                        <div class="exercise-card-header">
+                    <div class="exercise-statement">
+                        {{ exercise.statement|linebreaksbr }}
+                    </div>
 
-                            <span class="exercise-number">
-                                تمرین {{ exercise.number }}
-                            </span>
 
-                            <span class="exercise-level-badge level-{{ exercise.category.level }}">
-                                {{ exercise.category.name }}
-                            </span>
-
-                            <span class="exercise-points">
-                                <i class="bi bi-trophy"></i>
-                                {{ exercise.points }} امتیاز
-                            </span>
-
-                        </div>
-
-                        <h1>{{ exercise.title }}</h1>
-
-                        <div class="exercise-meta">
-
-                            {% if exercise.topic %}
-                                <span class="exercise-topic">
-                                    <i class="bi bi-bookmark"></i>
-                                    مبحث:
-                                    <strong>{{ exercise.topic.name }}</strong>
-                                </span>
-                            {% endif %}
-
-                            <span>
-                                <i class="bi bi-calendar3"></i>
-                                {{ exercise.created_at|jformat:"%Y/%m/%d" }}
-                            </span>
-
-                        </div>
-
-                    </section>
-
-                    <!-- صورت مسئله -->
-                    <section class="exercise-content-card">
+            <!-- مثال ورودی و خروجی -->
+            {% if exercise.sample_input or exercise.sample_output %}
+            <div class="exercise-example-block">
 
                         <h4>
-                            <i class="bi bi-card-text"></i>
-                            صورت مسئله
+                            <i class="bi bi-terminal"></i>
+                            مثال
                         </h4>
 
-                        <div class="exercise-statement">
-                            {{ exercise.statement|linebreaksbr }}
+                        <div class="row g-3">
+
+                            {% if exercise.sample_input %}
+                                <div class="col-12">
+                                    <label class="exercise-example-label">
+                                        ورودی نمونه
+                                    </label>
+
+                                    <pre class="exercise-code sample-input-code" dir="ltr"><code dir="ltr">{{ exercise.sample_input }}</code></pre>
+                                </div>
+                            {% endif %}
+
+                            {% if exercise.sample_output %}
+                                <div class="col-12">
+                                    <label class="exercise-example-label">
+                                        خروجی نمونه
+                                    </label>
+
+                                    <pre class="exercise-code sample-output-code" dir="ltr"><code dir="ltr">{{ exercise.sample_output }}</code></pre>
+                                </div>
+                            {% endif %}
+
                         </div>
 
-                    </section>
+                        {% if exercise.explanation %}
+                            <div class="exercise-example-explanation">
+                                {{ exercise.explanation|linebreaksbr }}
+                            </div>
+                        {% endif %}
 
-                    <!-- مثال ورودی و خروجی -->
-                    {% if exercise.sample_input or exercise.sample_output %}
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+                    <!-- وضعیت پاسخ قبلی -->
+                    {% if submission %}
 
                         <section class="exercise-content-card">
 
                             <h4>
-                                <i class="bi bi-terminal"></i>
-                                مثال
+                                <i class="bi bi-clipboard-check"></i>
+                                وضعیت پاسخ شما
                             </h4>
 
-                            <div class="row g-3">
+                            {% if submission.status == 'pending' %}
 
-                                {% if exercise.sample_input %}
-                                    <div class="col-12">
-                                        <label class="exercise-example-label">
-                                            ورودی نمونه
-                                        </label>
-
-                                        <pre class="exercise-code sample-input-code" dir="ltr"><code dir="ltr">{{ exercise.sample_input }}</code></pre>
-                                    </div>
-                                {% endif %}
-
-                                {% if exercise.sample_output %}
-                                    <div class="col-12">
-                                        <label class="exercise-example-label">
-                                            خروجی نمونه
-                                        </label>
-
-                                        <pre class="exercise-code sample-output-code" dir="ltr"><code dir="ltr">{{ exercise.sample_output }}</code></pre>
-                                    </div>
-                                {% endif %}
-
-                            </div>
-
-                            {% if exercise.explanation %}
-                                <div class="exercise-example-explanation">
-                                    {{ exercise.explanation|linebreaksbr }}
+                                <div class="exercise-status status-pending">
+                                    پاسخ شما در انتظار بررسی مدیر است.
                                 </div>
+
+                            {% elif submission.status == 'approved' %}
+
+                                <div class="exercise-status status-approved">
+                                    پاسخ شما تأیید شده است.
+                                </div>
+
+                                <p class="exercise-awarded-points">
+                                    امتیاز کسب‌شده:
+                                    <strong>{{ submission.awarded_points }}</strong>
+                                </p>
+
+                            {% elif submission.status == 'rejected' %}
+
+                                <div class="exercise-status status-rejected">
+                                    پاسخ شما تأیید نشده است. می‌توانید آن را اصلاح کنید.
+                                </div>
+
+                                {% if submission.rejection_reason %}
+                                    <div class="exercise-rejection-reason mt-3 mb-0">
+
+                                        <strong>
+                                            <i class="bi bi-exclamation-triangle"></i>
+                                            دلیل رد پاسخ:
+                                        </strong>
+
+                                        <div class="mt-2">
+                                            {{ submission.rejection_reason|linebreaksbr }}
+                                        </div>
+
+                                    </div>
+                                {% endif %}
+
                             {% endif %}
 
                         </section>
 
                     {% endif %}
 
-                </div>
-                <!-- پایان باکس اصلی اطلاعات تمرین -->
 
+                    <!-- فرم ارسال پاسخ -->
+                    {% if not user.is_authenticated %}
 
-                <!-- وضعیت پاسخ قبلی -->
-                {% if submission %}
+                        <section class="exercise-content-card">
 
-                    <section class="exercise-content-card">
+                            <h4>
+                                <i class="bi bi-code-slash"></i>
+                                ارسال پاسخ
+                            </h4>
 
-                        <h4>
-                            <i class="bi bi-clipboard-check"></i>
-                            وضعیت پاسخ شما
-                        </h4>
-
-                        {% if submission.status == 'pending' %}
-
-                            <div class="exercise-status status-pending">
-                                پاسخ شما در انتظار بررسی مدیر است.
-                            </div>
-
-                        {% elif submission.status == 'approved' %}
-
-                            <div class="exercise-status status-approved">
-                                پاسخ شما تأیید شده است.
-                            </div>
-
-                            <p class="exercise-awarded-points">
-                                امتیاز کسب‌شده:
-                                <strong>{{ submission.awarded_points }}</strong>
+                            <p>
+                                برای ارسال پاسخ ابتدا باید وارد حساب کاربری خود شوید.
                             </p>
 
-                        {% elif submission.status == 'rejected' %}
+                            <a href="{% url 'accounts:login' %}" class="btn btn-primary">
+                                ورود به حساب کاربری
+                            </a>
 
-                            <div class="exercise-status status-rejected">
-                                پاسخ شما تأیید نشده است. می‌توانید آن را اصلاح کنید.
+                        </section>
+
+                    {% elif submission and submission.status == 'approved' %}
+
+                        <!-- نمایش کد و توضیحات پاسخ تأییدشده -->
+                        <section class="exercise-content-card">
+
+                            <h4>
+                                <i class="bi bi-code-slash"></i>
+                                پاسخ شما
+                            </h4>
+
+                            <div class="exercise-answer-wrapper">
+
+                                <div class="exercise-answer-header">
+
+                                    <span>
+                                        <i class="bi bi-code-slash"></i>
+                                        کد پاسخ شما
+                                    </span>
+
+                                    <button type="button" class="exercise-copy-btn">
+                                        <i class="bi bi-copy"></i>
+                                        کپی کد
+                                    </button>
+
+                                </div>
+
+                                <pre class="exercise-code exercise-answer-code"><code>{{ submission.code }}</code></pre>
+
                             </div>
 
-                            {% if submission.rejection_reason %}
-                                <div class="exercise-rejection-reason mt-3 mb-0">
+                            {% if submission.explanation %}
+                                <div class="exercise-answer-explanation mt-4">
 
-                                    <strong>
-                                        <i class="bi bi-exclamation-triangle"></i>
-                                        دلیل رد پاسخ:
-                                    </strong>
+                                    <h5>
+                                        <i class="bi bi-chat-left-text"></i>
+                                        توضیحات راه‌حل
+                                    </h5>
 
-                                    <div class="mt-2">
-                                        {{ submission.rejection_reason|linebreaksbr }}
+                                    <div>
+                                        {{ submission.explanation|linebreaksbr }}
                                     </div>
 
                                 </div>
                             {% endif %}
 
-                        {% endif %}
+                        </section>
 
-                    </section>
-
-                {% endif %}
-
-
-                <!-- فرم ارسال پاسخ -->
-                {% if not user.is_authenticated %}
-
-                    <section class="exercise-content-card">
-
-                        <h4>
-                            <i class="bi bi-code-slash"></i>
-                            ارسال پاسخ
-                        </h4>
-
-                        <p>
-                            برای ارسال پاسخ ابتدا باید وارد حساب کاربری خود شوید.
-                        </p>
-
-                        <a href="{% url 'accounts:login' %}" class="btn btn-primary">
-                            ورود به حساب کاربری
-                        </a>
-
-                    </section>
-
-                {% elif submission and submission.status == 'approved' %}
-
-                    <!-- نمایش کد و توضیحات پاسخ تأییدشده -->
-                    <section class="exercise-content-card">
-
-                        <h4>
-                            <i class="bi bi-code-slash"></i>
-                            پاسخ شما
-                        </h4>
-
-                        <div class="exercise-answer-wrapper">
-
-                            <div class="exercise-answer-header">
-
-                                <span>
-                                    <i class="bi bi-code-slash"></i>
-                                    کد پاسخ شما
-                                </span>
-
-                                <button type="button" class="exercise-copy-btn">
-                                    <i class="bi bi-copy"></i>
-                                    کپی کد
-                                </button>
-
-                            </div>
-
-                            <pre class="exercise-code exercise-answer-code"><code>{{ submission.code }}</code></pre>
-
-                        </div>
-
-                        {% if submission.explanation %}
-                            <div class="exercise-answer-explanation mt-4">
-
-                                <h5>
-                                    <i class="bi bi-chat-left-text"></i>
-                                    توضیحات راه‌حل
-                                </h5>
-
-                                <div>
-                                    {{ submission.explanation|linebreaksbr }}
-                                </div>
-
-                            </div>
-                        {% endif %}
-
-                    </section>
-
-                {% else %}
+                    {% else %}
 
                     <!-- فرم ثبت یا ویرایش پاسخ -->
                     <section class="exercise-content-card">
