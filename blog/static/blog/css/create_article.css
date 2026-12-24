@@ -1,3 +1,7 @@
+/* =====================================
+   Blog Create Article
+===================================== */
+
 .blog-create-wrapper {
     max-width: 900px;
     margin: auto;
@@ -6,6 +10,11 @@
     border: 1px solid #e5e7eb;
     border-radius: 16px;
 }
+
+
+/* =====================================
+   Page Header
+===================================== */
 
 .blog-create-header {
     margin-bottom: 30px;
@@ -23,44 +32,380 @@
     margin-top: 10px;
 }
 
+
+/* =====================================
+   Author Introduction
+===================================== */
+
+.blog-author-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    background: #f8f6f0;
+    border: 1px solid rgba(198, 160, 82, .3);
+    border-radius: 12px;
+}
+
+.blog-author-intro-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #172B45;
+    color: #E7BD62;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.blog-author-intro-content h2 {
+    color: #172B45;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 9px;
+}
+
+.blog-author-intro-content p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 12px;
+}
+
+.blog-author-intro-content span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #99752e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   Form Labels
+===================================== */
+
 .blog-create-wrapper .form-label {
     color: #172B45;
     font-weight: 600;
     margin-bottom: 10px;
 }
 
+
+/* =====================================
+   Form Controls
+===================================== */
+
 .blog-create-wrapper .form-control,
 .blog-create-wrapper .form-select {
+    border: 1px solid #dce1e8;
     border-radius: 9px;
     padding: 11px 14px;
+    transition: border-color .2s, box-shadow .2s;
 }
 
-.blog-editor-container {
-    border: 1px solid #dce1e8;
-    border-radius: 12px;
-    padding: 20px;
-    min-height: 350px;
-    direction: rtl;
+.blog-create-wrapper .form-control:focus,
+.blog-create-wrapper .form-select:focus {
+    border-color: #C6A052;
+    box-shadow: 0 0 0 3px rgba(198, 160, 82, .13);
 }
 
-.blog-create-wrapper #submit-article {
+.blog-create-wrapper .form-text {
+    display: block;
+    margin-top: 10px;
+    line-height: 2;
+    white-space: normal;
+}
+
+
+/* =====================================
+   Article Content
+===================================== */
+
+.blog-create-wrapper textarea[name="content"] {
+    min-height: 450px;
+    resize: vertical;
+    line-height: 2;
+    direction: auto;
+    text-align: start;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+
+/* =====================================
+   Form Errors
+===================================== */
+
+.blog-create-wrapper .errorlist {
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 7px;
+    padding-right: 18px;
+}
+
+
+/* =====================================
+   Markdown Guide Accordion
+===================================== */
+
+.blog-guide-accordion {
+    margin-bottom: 15px;
+    border: 1px solid #e1e6ed;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #fff;
+}
+
+/* Toggle Button */
+
+.blog-guide-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 17px;
+    border: none;
+    background: #f8fafc;
+    color: #172B45;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.blog-guide-toggle span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.blog-guide-toggle span i {
+    color: #C6A052;
+    font-size: 17px;
+}
+
+.blog-guide-toggle:hover {
+    background: #f1f3f6;
+}
+
+/* Arrow */
+
+.blog-guide-arrow {
+    flex-shrink: 0;
+    color: #64748b;
+    font-size: 13px;
+    transition: transform .25s ease;
+}
+
+.blog-guide-toggle[aria-expanded="true"] .blog-guide-arrow {
+    transform: rotate(180deg);
+}
+
+.blog-guide-toggle[aria-expanded="true"] {
+    background: #f4f1e9;
+    color: #172B45;
+}
+
+
+/* =====================================
+   Markdown Guide Content
+===================================== */
+
+.blog-markdown-guide {
+    padding: 22px;
+    background: #fff;
+    color: #526174;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.blog-markdown-guide .guide-intro {
+    margin: 0 0 20px;
+    color: #64748b;
+    line-height: 2.1;
+}
+
+/* Guide Headings */
+
+.blog-markdown-guide h6 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 22px 0 13px;
+    color: #172B45;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.blog-markdown-guide h6 i {
+    color: #C6A052;
+    font-size: 17px;
+}
+
+
+/* Guide List */
+
+.blog-markdown-guide ul {
+    padding-right: 22px;
+    margin: 0 0 20px;
+}
+
+.blog-markdown-guide li {
+    padding-right: 3px;
+    margin-bottom: 8px;
+    line-height: 2;
+}
+
+.blog-markdown-guide li strong {
+    color: #172B45;
+}
+
+
+/* Inline Code */
+
+.blog-markdown-guide code {
+    direction: ltr;
+    display: inline-block;
+    padding: 2px 7px;
+    background: #edf1f5;
+    color: #172B45;
+    border-radius: 5px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+}
+
+
+/* Code Example */
+
+.blog-markdown-guide .guide-code {
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+    overflow-x: auto;
+    padding: 18px;
+    margin: 0;
+    background: #172B45;
+    color: #f1f5f9;
+    border: 1px solid rgba(198, 160, 82, .25);
+    border-radius: 10px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.9;
+    scrollbar-width: thin;
+    scrollbar-color: #C6A052 #172B45;
+}
+
+.blog-markdown-guide .guide-code code {
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+
+/* Guide Note */
+
+.blog-markdown-guide .guide-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-top: 17px;
+    background: rgba(198, 160, 82, .10);
+    border: 1px solid rgba(198, 160, 82, .2);
+    border-radius: 9px;
+    color: #80652e;
+    line-height: 2;
+}
+
+.blog-markdown-guide .guide-note i {
+    flex-shrink: 0;
+    margin-top: 5px;
+    color: #C6A052;
+}
+
+
+/* Guide Footer */
+
+.blog-markdown-guide .guide-footer {
+    margin: 17px 0 0;
+    padding-top: 13px;
+    border-top: 1px solid #edf0f3;
+    color: #172B45;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 2;
+}
+
+
+/* =====================================
+   Submit Button
+===================================== */
+
+.blog-create-wrapper button[type="submit"] {
     background: #172B45;
     border-color: #172B45;
     padding: 11px 25px;
     border-radius: 9px;
+    transition: .2s;
 }
 
-.blog-create-wrapper #submit-article:hover {
+.blog-create-wrapper button[type="submit"]:hover {
     background: #C6A052;
     border-color: #C6A052;
 }
 
+
+/* =====================================
+   Responsive
+===================================== */
+
 @media (max-width: 576px) {
+
     .blog-create-wrapper {
         padding: 18px;
     }
 
-    .blog-editor-container {
-        padding: 12px;
+    .blog-create-wrapper textarea[name="content"] {
+        min-height: 350px;
+    }
+
+    .blog-author-intro {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .blog-author-intro-content h2 {
+        font-size: 15px;
+    }
+
+    .blog-guide-toggle {
+        padding: 13px;
+        font-size: 12px;
+    }
+
+    .blog-markdown-guide {
+        padding: 15px;
+        font-size: 12px;
+    }
+
+    .blog-markdown-guide .guide-code {
+        padding: 13px;
+        font-size: 11px;
+    }
+
+    .blog-markdown-guide h6 {
+        font-size: 13px;
     }
 }

@@ -1,8 +1,8 @@
 
 {% extends "base.html" %}
 {% load static %}
-{% load jformat %}
-{% block title %}نوشتن مقاله | پایتون، فراتر از کد{% endblock %}
+
+{% block title %}ثبت مقاله جدید | پایتون، فراتر از کد{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'blog/css/create_article.css' %}">
@@ -11,16 +11,45 @@
 {% block content %}
 
 <div class="container py-5">
+
     <div class="blog-create-wrapper">
 
+        <!-- Page Header -->
         <div class="blog-create-header">
-            <h1>نوشتن مقاله جدید</h1>
+            <h1>ثبت مقاله جدید</h1>
             <p>دانشت را با جامعه برنامه‌نویسان به اشتراک بگذار.</p>
         </div>
 
-        <form method="post"
-                enctype="multipart/form-data"
-                id="article-form">
+        <!-- Author Introduction -->
+        <div class="blog-author-intro">
+
+            <div class="blog-author-intro-icon">
+                <i class="bi bi-pencil-square"></i>
+            </div>
+
+            <div class="blog-author-intro-content">
+
+                <h2>دانشت را با نام خودت منتشر کن!</h2>
+
+                <p>
+                    در پایتون، فراتر از کد می‌توانی مقاله‌های آموزشی و
+                    تجربیات برنامه‌نویسی خودت را با نام نویسنده منتشر کنی.
+                    پس از بررسی و تأیید مدیر، مقاله‌ات در دسترس جامعه
+                    برنامه‌نویسان قرار می‌گیرد.
+                </p>
+
+                <span>
+                    <i class="bi bi-person-circle"></i>
+                    نویسنده:
+                    {{ user.full_name|default:user.phone }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Article Form -->
+        <form method="post" enctype="multipart/form-data">
 
             {% csrf_token %}
 
@@ -30,129 +59,217 @@
                 </div>
             {% endif %}
 
+            <!-- Persian Title -->
             <div class="mb-4">
-                <label class="form-label">عنوان مقاله</label>
+
+                <label for="{{ form.title.id_for_label }}" class="form-label">
+                    عنوان فارسی مقاله
+                </label>
+
                 {{ form.title }}
                 {{ form.title.errors }}
+
             </div>
 
+            <!-- English Title -->
             <div class="mb-4">
-                <label class="form-label">دسته‌بندی</label>
+
+                <label for="{{ form.title_en.id_for_label }}" class="form-label">
+                    عنوان انگلیسی مقاله
+                </label>
+
+                {{ form.title_en }}
+                {{ form.title_en.errors }}
+
+                <small class="form-text text-muted">
+                    عنوان انگلیسی را وارد کن؛ نامک مقاله به‌صورت خودکار
+                    از روی آن ساخته می‌شود.
+                </small>
+
+            </div>
+
+            <!-- Category -->
+            <div class="mb-4">
+
+                <label for="{{ form.category.id_for_label }}" class="form-label">
+                    دسته‌بندی
+                </label>
+
                 {{ form.category }}
                 {{ form.category.errors }}
+
             </div>
 
+            <!-- Excerpt -->
             <div class="mb-4">
-                <label class="form-label">خلاصه مقاله</label>
+
+                <label for="{{ form.excerpt.id_for_label }}" class="form-label">
+                    خلاصه مقاله
+                </label>
+
                 {{ form.excerpt }}
                 {{ form.excerpt.errors }}
+
             </div>
 
+            <!-- Content -->
             <div class="mb-4">
-                <label class="form-label">تصویر مقاله</label>
-                {{ form.cover }}
-                {{ form.cover.errors }}
-            </div>
 
-            <div class="mb-4">
-                <label class="form-label">متن مقاله</label>
+                <label for="{{ form.content.id_for_label }}" class="form-label">
+                    متن کامل مقاله
+                </label>
 
-                <div class="blog-editor-container">
-                    <div id="editorjs"></div>
+                <!-- Markdown Guide Accordion -->
+                <div class="blog-guide-accordion">
+
+                    <button type="button"
+                            class="blog-guide-toggle"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#markdownGuide"
+                            aria-expanded="false"
+                            aria-controls="markdownGuide">
+
+                        <span>
+                            <i class="bi bi-info-circle"></i>
+                            راهنمای قالب‌بندی و نوشتن مقاله
+                        </span>
+
+                        <i class="bi bi-chevron-down blog-guide-arrow"></i>
+
+                    </button>
+
+                    <div class="collapse" id="markdownGuide">
+
+                        <div class="blog-markdown-guide">
+
+                            <p class="guide-intro">
+                                متن مقاله را از نرم‌افزار موردنظرت کپی کن و در این قسمت قرار بده.
+                                برای مرتب‌سازی متن، ایجاد تیترها و نمایش صحیح کدهای برنامه‌نویسی
+                                می‌توانی از قالب Markdown استفاده کنی.
+                            </p>
+
+                            <h6>
+                                <i class="bi bi-journal-text"></i>
+                                راهنمای قالب‌بندی متن
+                            </h6>
+
+                            <ul>
+                                <li>
+                                    <strong>تیتر اصلی بخش:</strong>
+                                    ابتدای خط دو علامت <code>##</code> قرار بده.
+                                </li>
+
+                                <li>
+                                    <strong>زیرتیتر:</strong>
+                                    ابتدای خط سه علامت <code>###</code> قرار بده.
+                                </li>
+
+                                <li>
+                                    <strong>متن ضخیم:</strong>
+                                    عبارت را بین دو جفت <code>**</code> قرار بده.
+                                </li>
+
+                                <li>
+                                    <strong>متن مورب:</strong>
+                                    عبارت را بین دو علامت <code>*</code> قرار بده.
+                                </li>
+
+                                <li>
+                                    <strong>فهرست نقطه‌ای:</strong>
+                                    ابتدای هر مورد از علامت <code>-</code> استفاده کن.
+                                </li>
+
+                                <li>
+                                    <strong>فهرست شماره‌دار:</strong>
+                                    ابتدای هر مورد شماره و نقطه قرار بده.
+                                </li>
+
+                                <li>
+                                    <strong>نمایش کد:</strong>
+                                    کد را بین سه علامت بک‌تیک قرار بده و نام زبان برنامه‌نویسی
+                                    را بعد از آن بنویس.
+                                </li>
+                            </ul>
+
+                            <h6>
+                                <i class="bi bi-code-square"></i>
+                                نمونه قالب‌بندی مقاله
+                            </h6>
+
+                            <pre class="guide-code"><code>## متغیرها در پایتون
+
+متغیر برای ذخیره اطلاعات استفاده می‌شود.
+
+### تعریف متغیر
+
+برای تعریف یک متغیر کافی است بنویسیم:
+
+**مثال:**
+
+```python
+name = "Ali"
+age = 25
+
+print(name)
+```
+
+### انواع داده
+
+- رشته (String)
+- عدد صحیح (Integer)
+- عدد اعشاری (Float)
+- مقدار بولی (Boolean)</code></pre>
+
+                            <div class="guide-note">
+                                <i class="bi bi-info-circle"></i>
+                                <span>
+                                    برای جداکردن پاراگراف‌ها یک خط خالی قرار بده.
+                                    کدهای برنامه‌نویسی را حتماً داخل سه بک‌تیک قرار بده
+                                    تا به‌صورت بلوک کد نمایش داده شوند.
+                                </span>
+                            </div>
+
+                            <p class="guide-footer">
+                                مقاله پس از ارسال توسط مدیر بررسی می‌شود و در صورت تأیید منتشر خواهد شد.
+                            </p>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <input type="hidden" name="content" id="article-content">
-                <div id="editor-error" class="text-danger mt-2"></div>
+                {{ form.content }}
+                {{ form.content.errors }}
+
             </div>
 
-            <button type="submit"
-                    class="btn btn-primary"
-                    id="submit-article">
-                ارسال مقاله برای بررسی
-            </button>
+            <!-- Cover -->
+            <div class="mb-4">
+
+                <label for="{{ form.cover.id_for_label }}" class="form-label">
+                    تصویر شاخص مقاله
+                </label>
+
+                {{ form.cover }}
+                {{ form.cover.errors }}
+
+            </div>
+
+            <!-- Submit -->
+            <div class="blog-create-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-send me-1"></i>
+                    ارسال مقاله برای بررسی
+                </button>
+
+            </div>
 
         </form>
 
     </div>
+
 </div>
-
-{% endblock %}
-
-{% block extra_js %}
-
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/header@latest"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/list@latest"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/code@latest"></script>
-<script src="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest"></script>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const editor = new EditorJS({
-        holder: "editorjs",
-
-        placeholder: "مقاله خود را اینجا بنویسید...",
-
-        tools: {
-            header: {
-                class: Header,
-                inlineToolbar: true,
-                config: {
-                    levels: [2, 3, 4],
-                    defaultLevel: 2,
-                    placeholder: "عنوان بخش"
-                }
-            },
-
-            list: {
-                class: EditorjsList,
-                inlineToolbar: true
-            },
-
-            code: {
-                class: CodeTool,
-                config: {
-                    placeholder: "کد خود را وارد کنید..."
-                }
-            }
-        }
-    });
-
-    const form = document.getElementById("article-form");
-    const contentInput = document.getElementById("article-content");
-    const submitButton = document.getElementById("submit-article");
-    const errorBox = document.getElementById("editor-error");
-
-    form.addEventListener("submit", async function (event) {
-        event.preventDefault();
-
-        errorBox.textContent = "";
-        submitButton.disabled = true;
-        submitButton.textContent = "در حال ارسال...";
-
-        try {
-            await editor.isReady;
-
-            const data = await editor.save();
-
-            if (!data.blocks || data.blocks.length === 0) {
-                throw new Error("لطفاً متن مقاله را وارد کنید.");
-            }
-
-            contentInput.value = JSON.stringify(data);
-
-            form.submit();
-
-        } catch (error) {
-            errorBox.textContent =
-                error.message || "خطا در ذخیره محتوای مقاله.";
-
-            submitButton.disabled = false;
-            submitButton.textContent = "ارسال مقاله برای بررسی";
-        }
-    });
-
-});
-</script>
 
 {% endblock %}
