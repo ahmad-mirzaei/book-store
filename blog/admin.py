@@ -1,9 +1,36 @@
 
 from django.contrib import admin
+from django.urls import reverse
 from django.utils import timezone
 from unfold.admin import ModelAdmin
 
+from notifications.services import create_notification
+
 from .models import Article, BlogCategory
+
+
+def notify_author(article):
+    """اطلاع نتیجه‌ی بررسی به نویسنده"""
+    if article.status == Article.Status.PUBLISHED:
+        title = "مقاله‌ی شما منتشر شد"
+        message = f"مقاله‌ی «{article.title}» تأیید و منتشر شد."
+        kind = "article_approved"
+        url = reverse("blog:article_detail", args=[article.slug])
+    elif article.status == Article.Status.REJECTED:
+        title = "مقاله‌ی شما تأیید نشد"
+        message = f"مقاله‌ی «{article.title}» تأیید نشد. {article.rejection_reason}"
+        kind = "article_rejected"
+        url = reverse("blog:my_articles")
+    else:
+        return
+
+    create_notification(
+        recipient=article.author,
+        title=title,
+        message=message,
+        notification_type=kind,
+        target_url=url,
+    )
 
 
 @admin.register(BlogCategory)
@@ -11,6 +38,7 @@ class BlogCategoryAdmin(ModelAdmin):
     list_display = ("title", "slug", "is_active")
     list_filter = ("is_active",)
     search_fields = ("title", "description")
+    prepopulated_fields = {"slug": ("title",)}
     ordering = ("title",)
 
 
@@ -41,6 +69,7 @@ class ArticleAdmin(ModelAdmin):
     )
 
     date_hierarchy = "created_at"
+    prepopulated_fields = {"slug": ("title_en",)}
     ordering = ("-created_at",)
     list_per_page = 20
 
@@ -59,6 +88,7 @@ class ArticleAdmin(ModelAdmin):
         ("اطلاعات مقاله", {
             "fields": (
                 "title",
+                "title_en",
                 "slug",
                 "author",
                 "category",
@@ -116,6 +146,7 @@ class ArticleAdmin(ModelAdmin):
                 "updated_at",
             ])
 
+            notify_author(article)
             updated += 1
 
         self.message_user(
@@ -125,21 +156,27 @@ class ArticleAdmin(ModelAdmin):
 
     def save_model(self, request, obj, form, change):
         now = timezone.now()
+        old_status = None
 
         if change:
-            old_obj = Article.objects.get(pk=obj.pk)
+            old_status = Article.objects.values_list("status", flat=True).get(pk=obj.pk)
+        else:
+            # نویسنده در فرم فقط‌خواندنی است
+            obj.author = request.user
 
-            if obj.status != old_obj.status:
-                obj.reviewed_by = request.user
-                obj.reviewed_at = now
+        changed = obj.status != old_status
 
-                if obj.status == Article.Status.PUBLISHED:
-                    if not old_obj.published_at:
-                        obj.published_at = now
+        if changed:
+            obj.reviewed_by = request.user
+            obj.reviewed_at = now
 
-                    obj.rejection_reason = ""
-
-                elif old_obj.status == Article.Status.PUBLISHED:
-                    obj.published_at = None
+            if obj.status == Article.Status.PUBLISHED:
+                obj.published_at = obj.published_at or now
+                obj.rejection_reason = ""
+            elif old_status == Article.Status.PUBLISHED:
+                obj.published_at = None
 
         super().save_model(request, obj, form, change)
+
+        if changed and change and obj.author_id != request.user.pk:
+            notify_author(obj)

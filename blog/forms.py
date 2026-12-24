@@ -52,3 +52,13 @@ class ArticleForm(forms.ModelForm):
         self.fields["category"].queryset = (
             self.fields["category"].queryset.filter(is_active=True)
         )
+        self.fields["category"].empty_label = "انتخاب کنید"
+
+    def clean_cover(self):
+        cover = self.cleaned_data.get("cover")
+
+        # فقط فایل تازه بارگذاری‌شده بررسی می‌شود
+        if cover and hasattr(cover, "content_type") and cover.size > 2 * 1024 * 1024:
+            raise forms.ValidationError("حجم تصویر باید حداکثر ۲ مگابایت باشد.")
+
+        return cover

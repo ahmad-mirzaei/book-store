@@ -17,9 +17,15 @@
                     {{ forloop.counter }}
                 </div>
 
+                {% if author.profile_image %}
+                    <img class="blog-author-avatar" src="{{ author.profile_image.url }}" alt="">
+                {% else %}
+                    <span class="blog-author-avatar" aria-hidden="true">{{ author.full_name|default:"ن"|first }}</span>
+                {% endif %}
+
                 <div class="blog-author-info">
                     <strong>
-                        {{ author.full_name|default:author.phone }}
+                        {{ author.full_name|default:"نویسنده" }}
                     </strong>
 
                     <span>

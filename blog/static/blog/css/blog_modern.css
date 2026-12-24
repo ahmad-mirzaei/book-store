@@ -1,0 +1,51 @@
+/* ظاهر مقالات، هماهنگ با سایت */
+.blog-list-page .blog-list-header, .blog-mine-header, .blog-create-wrapper .blog-create-header {
+    padding: 30px; border-radius: 24px; color: #fff; text-align: center;
+    background: radial-gradient(circle at 10% 20%, rgba(231, 189, 98, .25), transparent 35%), linear-gradient(135deg, #10243d, #234566);
+}
+.blog-list-page .blog-list-header :is(h1, p), .blog-mine-header h1, .blog-create-wrapper .blog-create-header :is(h1, p) { color: #fff; }
+.blog-list-page .blog-write-btn, .blog-mine-new, .blog-search button, .blog-create-wrapper .btn-primary {
+    display: inline-block; border: 0; border-radius: 12px; padding: 10px 22px; font-weight: 800; text-decoration: none;
+    color: #172B45; background: linear-gradient(135deg, #C6A052, #E7BD62);
+}
+.blog-mine-link { display: inline-block; margin-inline-start: 12px; color: #E7BD62; font-weight: 700; text-decoration: none; }
+
+.blog-search { display: flex; gap: 8px; margin-bottom: 14px; }
+.blog-search input { flex: 1; min-width: 0; padding: 11px 16px; border: 1px solid #ded8c9; border-radius: 12px; background: #fff; }
+.blog-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.blog-filters a { padding: 6px 16px; border: 1px solid #e2dccd; border-radius: 30px; background: #fff; color: #172B45; font-size: 13px; font-weight: 700; text-decoration: none; }
+.blog-filters a.active { background: #172B45; border-color: #172B45; color: #E7BD62; }
+
+.blog-list-page .blog-article-card, .blog-detail-page .blog-detail-wrapper, .blog-sidebar .blog-sidebar-card,
+.blog-related, .blog-mine-item, .blog-create-wrapper form {
+    background: #fff; border: 1px solid #e8e3d7; border-radius: 20px; box-shadow: 0 8px 26px rgba(23, 43, 69, .06);
+}
+.blog-list-page .blog-article-card:hover { border-color: #C6A052; }
+.blog-create-wrapper form { padding: 26px; }
+.blog-create-wrapper :is(.form-control, .form-select):focus { border-color: #C6A052; box-shadow: 0 0 0 4px rgba(198, 160, 82, .2); }
+
+.blog-detail-content { line-height: 2.3; overflow-wrap: anywhere; }
+.blog-detail-content pre { direction: ltr; text-align: left; padding: 16px; border: 1px solid #cfdbe8; border-radius: 12px; background: #f5f8fc; color: #1f2d3d; overflow-x: auto; }
+.blog-detail-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.blog-detail-content :is(th, td) { padding: 8px 14px; border: 1px solid #e2dccd; }
+.blog-preview-note { margin-bottom: 14px; padding: 12px 16px; border-radius: 12px; background: #fff3d9; color: #8a5a00; font-weight: 700; }
+.blog-related { margin-top: 20px; padding: 22px; }
+.blog-related h2 { font-size: 18px; color: #172B45; }
+.blog-related li { margin-bottom: 8px; }
+.blog-related a, .blog-mine-item h2 a { color: #172B45; text-decoration: none; font-weight: 700; }
+
+.blog-mine-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+.blog-mine-header h1 { margin: 0; font-size: 25px; }
+.blog-mine-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 22px; margin-bottom: 12px; }
+.blog-mine-item h2 { font-size: 16px; margin: 0 0 6px; }
+.blog-mine-item span { color: #7a8593; font-size: 12px; }
+.blog-mine-actions { display: flex; align-items: center; gap: 12px; }
+.blog-mine-actions .blog-status { padding: 5px 12px; border-radius: 20px; font-weight: 700; background: #fff3d9; color: #8a5a00; }
+.blog-mine-actions .status-published { background: #e6f5ec; color: #1f7a47; }
+.blog-mine-actions .status-rejected { background: #fdecea; color: #b3362a; }
+.blog-reject-reason { margin: 8px 0 0; color: #b3362a; font-size: 13px; }
+.blog-pagination { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 22px; }
+.blog-pagination a { padding: 8px 16px; border-radius: 10px; background: #172B45; color: #E7BD62; text-decoration: none; }
+
+.blog-mine-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.blog-mine-back { padding: 10px 20px; border: 1px solid rgba(231, 189, 98, .6); border-radius: 12px; color: #E7BD62; font-weight: 700; text-decoration: none; }

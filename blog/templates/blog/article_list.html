@@ -8,6 +8,7 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'blog/css/article_list.css' %}">
 <link rel="stylesheet" href="{% static 'blog/css/blog_sidebar.css' %}">
+<link rel="stylesheet" href="{% static 'blog/css/blog_modern.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -16,8 +17,6 @@
 
     <!-- Header -->
     <div class="blog-list-header">
-        <span class="blog-eyebrow">PYTHON • BEYOND CODE</span>
-
         <h1>مقالات برنامه‌نویسی</h1>
 
         <p>
@@ -29,6 +28,7 @@
             <a href="{% url 'blog:create_article' %}" class="blog-write-btn">
                 نوشتن مقاله جدید
             </a>
+            <a href="{% url 'blog:my_articles' %}" class="blog-mine-link">مقاله‌های من</a>
         {% endif %}
     </div>
 
@@ -39,11 +39,24 @@
         <!-- Articles -->
         <div class="col-lg-8">
 
-            {% if articles %}
+            <form class="blog-search" method="get" action="{% url 'blog:article_list' %}" role="search">
+                <input type="search" name="q" value="{{ query }}" maxlength="100" placeholder="جست‌وجو در مقاله‌ها..." aria-label="جست‌وجو در مقاله‌ها">
+                {% if current_category %}<input type="hidden" name="category" value="{{ current_category }}">{% endif %}
+                <button type="submit">جست‌وجو</button>
+            </form>
+
+            <nav class="blog-filters" aria-label="دسته‌بندی‌ها">
+                <a href="{% url 'blog:article_list' %}" {% if not current_category %}class="active"{% endif %}>همه</a>
+                {% for category in categories %}
+                    <a href="?category={{ category.slug|urlencode }}" {% if category.slug == current_category %}class="active"{% endif %}>{{ category.title }}</a>
+                {% endfor %}
+            </nav>
+
+            {% if page_obj.object_list %}
 
                 <div class="row g-4">
 
-                    {% for article in articles %}
+                    {% for article in page_obj %}
 
                         <div class="col-md-6">
 
@@ -81,7 +94,7 @@
                                     </p>
 
                                     <div class="blog-card-meta">
-                                        <span>{{ article.author }}</span>
+                                        <span>{{ article.author.full_name|default:"نویسنده" }}</span>
 
                                         <span>
                                             {{ article.published_at|jformat:"%Y/%m/%d" }}
@@ -107,12 +120,24 @@
             {% else %}
 
                 <div class="blog-empty-state">
-                    <h3>هنوز مقاله‌ای منتشر نشده است.</h3>
+                    {% if query or current_category %}
+                        <h3>مقاله‌ای پیدا نشد.</h3>
+                        <p>عبارت یا دسته‌بندی دیگری را امتحان کنید.</p>
+                    {% else %}
+                        <h3>هنوز مقاله‌ای منتشر نشده است.</h3>
                     <p>به‌زودی مقالات جدیدی در این بخش منتشر خواهند شد.</p>
+                    {% endif %}
                 </div>
 
             {% endif %}
 
+        {% if page_obj.has_other_pages %}
+                <nav class="blog-pagination" aria-label="صفحه‌بندی">
+                    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}{% if extra_query %}&{{ extra_query }}{% endif %}">قبلی</a>{% endif %}
+                    <span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+                    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}{% if extra_query %}&{{ extra_query }}{% endif %}">بعدی</a>{% endif %}
+                </nav>
+            {% endif %}
         </div>
 
 

@@ -168,3 +168,7 @@
     }
 
 }
+
+/* تصویر برترین نویسندگان */
+.blog-sidebar .blog-author-avatar { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 46px; height: 46px; border: 2px solid #C6A052; border-radius: 50%; object-fit: cover; background: #172B45; color: #E7BD62; font-weight: 800; }
+.blog-sidebar .blog-top-author { gap: 10px; }

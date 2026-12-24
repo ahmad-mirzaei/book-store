@@ -1,411 +1,61 @@
-/* =====================================
-   Blog Create Article
-===================================== */
-
-.blog-create-wrapper {
-    max-width: 900px;
-    margin: auto;
-    padding: 30px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
+/* صفحه‌ی نوشتن و ویرایش مقاله */
+.article-editor .editor-hero {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 28px 32px; margin-bottom: 20px; border-radius: 24px;
+    background: radial-gradient(circle at 8% 20%, rgba(231, 189, 98, .28), transparent 35%), linear-gradient(135deg, #10243d, #234566);
 }
+.article-editor .editor-hero h1 { margin: 0 0 6px; color: #fff; font-size: 26px; font-weight: 900; }
+.article-editor .editor-hero p { margin: 0; color: #cbd7e6; font-size: 14px; }
+.article-editor .editor-hero a { padding: 9px 20px; border: 1px solid rgba(231, 189, 98, .6); border-radius: 30px; color: #E7BD62; font-weight: 700; text-decoration: none; }
 
+.article-editor .editor-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+.article-editor .editor-card { padding: 24px; margin-bottom: 20px; background: #fff; border: 1px solid #e8e3d7; border-radius: 20px; box-shadow: 0 8px 26px rgba(23, 43, 69, .05); }
+.article-editor .editor-card h2 { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #efebe0; color: #172B45; font-size: 17px; font-weight: 800; }
+.article-editor .editor-side { position: sticky; top: 100px; }
+.article-editor .editor-side .editor-card { border-top: 4px solid #C6A052; }
 
-/* =====================================
-   Page Header
-===================================== */
-
-.blog-create-header {
-    margin-bottom: 30px;
-    text-align: center;
+.article-editor .editor-field { margin-bottom: 18px; }
+.article-editor .editor-field label { display: block; margin-bottom: 8px; color: #172B45; font-size: 13px; font-weight: 800; }
+.article-editor .editor-field :is(input, select, textarea) {
+    width: 100%; padding: 11px 14px; border: 1px solid #ded8c9; border-radius: 12px; background-color: #fbfaf7; font-size: 14px;
 }
+.article-editor .editor-field :is(input, select, textarea):focus { outline: none; border-color: #C6A052; background-color: #fff; box-shadow: 0 0 0 4px rgba(198, 160, 82, .2); }
+.article-editor .editor-field [name="content"] { min-height: 420px; line-height: 2.1; resize: vertical; }
+.article-editor .editor-field small { display: block; margin-top: 6px; color: #8a94a1; font-size: 12px; }
+.article-editor .editor-field .errorlist { margin: 6px 0 0; padding: 0; list-style: none; color: #b3362a; font-size: 13px; font-weight: 700; }
+.article-editor .editor-alert { margin-bottom: 16px; padding: 13px 16px; border-radius: 12px; background: #fdecea; color: #b3362a; font-weight: 700; }
 
-.blog-create-header h1 {
-    color: #172B45;
-    font-size: 25px;
-    font-weight: 700;
+.article-editor .editor-guide-toggle { display: flex; justify-content: space-between; width: 100%; padding: 12px 16px; margin-bottom: 14px; border: 1px dashed #C6A052; border-radius: 12px; background: #fffaf0; color: #7d5f1c; font-weight: 700; }
+.article-editor .blog-markdown-guide { padding: 18px; margin-bottom: 16px; border-radius: 14px; background: #f8f6f0; font-size: 13px; line-height: 2.1; }
+.article-editor .blog-markdown-guide h6 { font-weight: 800; color: #172B45; }
+.article-editor .guide-code { direction: ltr; text-align: left; padding: 14px; border: 1px solid #cfdbe8; border-radius: 12px; background: #f5f8fc; color: #1f2d3d; white-space: pre-wrap; }
+
+.article-editor .editor-author { color: #6b7786; font-size: 13px; }
+.article-editor #cover-preview { width: 100%; margin-top: 10px; border-radius: 12px; object-fit: cover; max-height: 180px; }
+.article-editor #cover-preview[hidden] { display: none; }
+.article-editor .editor-submit { width: 100%; min-height: 50px; border: 0; border-radius: 14px; font-weight: 800; color: #172B45; background: linear-gradient(135deg, #C6A052, #E7BD62); }
+.article-editor .editor-submit:hover { background: #172B45; color: #E7BD62; }
+.article-editor .editor-note { display: block; margin-top: 10px; text-align: center; color: #8a94a1; font-size: 12px; }
+
+@media (max-width: 991px) {
+    .article-editor .editor-layout { grid-template-columns: 1fr; }
+    .article-editor .editor-side { position: static; }
 }
-
-.blog-create-header p {
-    color: #64748b;
-    margin-top: 10px;
-}
-
-
-/* =====================================
-   Author Introduction
-===================================== */
-
-.blog-author-intro {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 20px;
-    margin-bottom: 30px;
-    background: #f8f6f0;
-    border: 1px solid rgba(198, 160, 82, .3);
-    border-radius: 12px;
-}
-
-.blog-author-intro-icon {
-    width: 45px;
-    height: 45px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #172B45;
-    color: #E7BD62;
-    border-radius: 11px;
-    font-size: 20px;
-}
-
-.blog-author-intro-content h2 {
-    color: #172B45;
-    font-size: 17px;
-    font-weight: 800;
-    margin: 0 0 9px;
-}
-
-.blog-author-intro-content p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 2;
-    margin-bottom: 12px;
-}
-
-.blog-author-intro-content span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #99752e;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-
-/* =====================================
-   Form Labels
-===================================== */
-
-.blog-create-wrapper .form-label {
-    color: #172B45;
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-
-/* =====================================
-   Form Controls
-===================================== */
-
-.blog-create-wrapper .form-control,
-.blog-create-wrapper .form-select {
-    border: 1px solid #dce1e8;
-    border-radius: 9px;
-    padding: 11px 14px;
-    transition: border-color .2s, box-shadow .2s;
-}
-
-.blog-create-wrapper .form-control:focus,
-.blog-create-wrapper .form-select:focus {
-    border-color: #C6A052;
-    box-shadow: 0 0 0 3px rgba(198, 160, 82, .13);
-}
-
-.blog-create-wrapper .form-text {
-    display: block;
-    margin-top: 10px;
-    line-height: 2;
-    white-space: normal;
-}
-
-
-/* =====================================
-   Article Content
-===================================== */
-
-.blog-create-wrapper textarea[name="content"] {
-    min-height: 450px;
-    resize: vertical;
-    line-height: 2;
-    direction: auto;
-    text-align: start;
-    font-size: 14px;
-    white-space: pre-wrap;
-}
-
-
-/* =====================================
-   Form Errors
-===================================== */
-
-.blog-create-wrapper .errorlist {
-    color: #dc3545;
-    font-size: 13px;
-    margin-top: 7px;
-    padding-right: 18px;
-}
-
-
-/* =====================================
-   Markdown Guide Accordion
-===================================== */
-
-.blog-guide-accordion {
-    margin-bottom: 15px;
-    border: 1px solid #e1e6ed;
-    border-radius: 11px;
-    overflow: hidden;
-    background: #fff;
-}
-
-/* Toggle Button */
-
-.blog-guide-toggle {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 17px;
-    border: none;
-    background: #f8fafc;
-    color: #172B45;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: right;
-    cursor: pointer;
-    transition: background .2s, color .2s;
-}
-
-.blog-guide-toggle span {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.blog-guide-toggle span i {
-    color: #C6A052;
-    font-size: 17px;
-}
-
-.blog-guide-toggle:hover {
-    background: #f1f3f6;
-}
-
-/* Arrow */
-
-.blog-guide-arrow {
-    flex-shrink: 0;
-    color: #64748b;
-    font-size: 13px;
-    transition: transform .25s ease;
-}
-
-.blog-guide-toggle[aria-expanded="true"] .blog-guide-arrow {
-    transform: rotate(180deg);
-}
-
-.blog-guide-toggle[aria-expanded="true"] {
-    background: #f4f1e9;
-    color: #172B45;
-}
-
-
-/* =====================================
-   Markdown Guide Content
-===================================== */
-
-.blog-markdown-guide {
-    padding: 22px;
-    background: #fff;
-    color: #526174;
-    font-size: 13px;
-    line-height: 2;
-}
-
-.blog-markdown-guide .guide-intro {
-    margin: 0 0 20px;
-    color: #64748b;
-    line-height: 2.1;
-}
-
-/* Guide Headings */
-
-.blog-markdown-guide h6 {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 22px 0 13px;
-    color: #172B45;
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.blog-markdown-guide h6 i {
-    color: #C6A052;
-    font-size: 17px;
-}
-
-
-/* Guide List */
-
-.blog-markdown-guide ul {
-    padding-right: 22px;
-    margin: 0 0 20px;
-}
-
-.blog-markdown-guide li {
-    padding-right: 3px;
-    margin-bottom: 8px;
-    line-height: 2;
-}
-
-.blog-markdown-guide li strong {
-    color: #172B45;
-}
-
-
-/* Inline Code */
-
-.blog-markdown-guide code {
-    direction: ltr;
-    display: inline-block;
-    padding: 2px 7px;
-    background: #edf1f5;
-    color: #172B45;
-    border-radius: 5px;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-}
-
-
-/* Code Example */
-
-.blog-markdown-guide .guide-code {
-    direction: ltr;
-    text-align: left;
-    white-space: pre;
-    overflow-x: auto;
-    padding: 18px;
-    margin: 0;
-    background: #172B45;
-    color: #f1f5f9;
-    border: 1px solid rgba(198, 160, 82, .25);
-    border-radius: 10px;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    line-height: 1.9;
-    scrollbar-width: thin;
-    scrollbar-color: #C6A052 #172B45;
-}
-
-.blog-markdown-guide .guide-code code {
-    display: block;
-    padding: 0;
-    background: transparent;
-    color: inherit;
-    border-radius: 0;
-    font-family: inherit;
-    font-size: inherit;
-}
-
-
-/* Guide Note */
-
-.blog-markdown-guide .guide-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 13px 15px;
-    margin-top: 17px;
-    background: rgba(198, 160, 82, .10);
-    border: 1px solid rgba(198, 160, 82, .2);
-    border-radius: 9px;
-    color: #80652e;
-    line-height: 2;
-}
-
-.blog-markdown-guide .guide-note i {
-    flex-shrink: 0;
-    margin-top: 5px;
-    color: #C6A052;
-}
-
-
-/* Guide Footer */
-
-.blog-markdown-guide .guide-footer {
-    margin: 17px 0 0;
-    padding-top: 13px;
-    border-top: 1px solid #edf0f3;
-    color: #172B45;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 2;
-}
-
-
-/* =====================================
-   Submit Button
-===================================== */
-
-.blog-create-wrapper button[type="submit"] {
-    background: #172B45;
-    border-color: #172B45;
-    padding: 11px 25px;
-    border-radius: 9px;
-    transition: .2s;
-}
-
-.blog-create-wrapper button[type="submit"]:hover {
-    background: #C6A052;
-    border-color: #C6A052;
-}
-
-
-/* =====================================
-   Responsive
-===================================== */
-
 @media (max-width: 576px) {
-
-    .blog-create-wrapper {
-        padding: 18px;
-    }
-
-    .blog-create-wrapper textarea[name="content"] {
-        min-height: 350px;
-    }
-
-    .blog-author-intro {
-        padding: 15px;
-        gap: 12px;
-    }
-
-    .blog-author-intro-content h2 {
-        font-size: 15px;
-    }
-
-    .blog-guide-toggle {
-        padding: 13px;
-        font-size: 12px;
-    }
-
-    .blog-markdown-guide {
-        padding: 15px;
-        font-size: 12px;
-    }
-
-    .blog-markdown-guide .guide-code {
-        padding: 13px;
-        font-size: 11px;
-    }
-
-    .blog-markdown-guide h6 {
-        font-size: 13px;
-    }
+    .article-editor .editor-hero, .article-editor .editor-card { padding: 18px 14px; }
 }
+
+/* پیام بالای دکمه‌ی ارسال */
+.article-editor .editor-inline-message { margin-bottom: 12px; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center; }
+.article-editor .editor-inline-message[hidden] { display: none; }
+.article-editor .editor-inline-message[data-type="success"] { background: #e6f5ec; color: #1f7a47; }
+.article-editor .editor-inline-message[data-type="error"] { background: #fdecea; color: #b3362a; }
+.article-editor .editor-field .is-invalid { border-color: #d9534f; }
+.article-editor .editor-submit:disabled { opacity: .6; }
+
+.article-editor .editor-hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* هشدار نداشتن نام */
+.article-editor .editor-name-warning { margin-bottom: 16px; padding: 13px 14px; border: 1px solid #efd9a3; border-radius: 12px; background: #fff8e6; color: #7d5a0b; font-size: 13px; font-weight: 700; line-height: 2; }
+.article-editor .editor-name-warning a { display: block; color: #172B45; }
+.article-editor .editor-name-warning small { display: block; margin-top: 4px; font-weight: 400; }

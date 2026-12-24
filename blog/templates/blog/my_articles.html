@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static jformat %}
+
+{% block title %}مقاله‌های من{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'blog/css/blog_modern.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 blog-mine-page">
+    <div class="blog-mine-header">
+        <h1>مقاله‌های من</h1>
+        <div class="blog-mine-buttons">
+            <a href="{% url 'blog:article_list' %}" class="blog-mine-back">بازگشت به مقالات</a>
+            <a href="{% url 'blog:create_article' %}" class="blog-mine-new">نوشتن مقاله جدید</a>
+        </div>
+    </div>
+
+    {% for article in page_obj %}
+        <article class="blog-mine-item">
+            <div>
+                <h2><a href="{% url 'blog:article_detail' article.slug %}">{{ article.title }}</a></h2>
+                <span>{{ article.category.title }} · {{ article.created_at|jformat:"%Y/%m/%d" }} · {{ article.views }} بازدید</span>
+                {% if article.status == "rejected" and article.rejection_reason %}
+                    <p class="blog-reject-reason">دلیل رد: {{ article.rejection_reason }}</p>
+                {% endif %}
+            </div>
+            <div class="blog-mine-actions">
+                <span class="blog-status status-{{ article.status }}">{{ article.get_status_display }}</span>
+                {% if article.status != "published" or user.is_staff %}
+                    <a href="{% url 'blog:edit_article' article.pk %}">ویرایش</a>
+                {% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <div class="blog-mine-item">هنوز مقاله‌ای ننوشته‌اید.</div>
+    {% endfor %}
+
+    {% if page_obj.has_other_pages %}
+        <nav class="blog-pagination">
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">قبلی</a>{% endif %}
+            <span>صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">بعدی</a>{% endif %}
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}

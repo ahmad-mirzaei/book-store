@@ -8,6 +8,7 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'blog/css/article_detail.css' %}">
 <link rel="stylesheet" href="{% static 'blog/css/blog_sidebar.css' %}">
+<link rel="stylesheet" href="{% static 'blog/css/blog_modern.css' %}">
 
 {% endblock %}
 
@@ -19,6 +20,10 @@
 
         <!-- Article Content -->
         <div class="col-lg-8">
+
+            {% if article.status != "published" %}
+                <div class="blog-preview-note">پیش‌نمایش: این مقاله هنوز منتشر نشده است.</div>
+            {% endif %}
 
             <article class="blog-detail-wrapper">
 
@@ -40,7 +45,7 @@
                     </p>
 
                     <div class="blog-detail-meta">
-                        <span>نویسنده: {{ article.author }}</span>
+                        <span>نویسنده: {{ article.author.full_name|default:"نویسنده" }}</span>
 
                         <span>
                             {{ article.published_at|jformat:"%Y/%m/%d" }}
@@ -49,6 +54,7 @@
                         <span>
                             {{ article.views }} بازدید
                         </span>
+                        <span>{{ reading_minutes }} دقیقه مطالعه</span>
                     </div>
 
                 </header>
@@ -77,6 +83,17 @@
                 </footer>
 
             </article>
+
+            {% if related %}
+                <section class="blog-related">
+                    <h2>مقاله‌های مرتبط</h2>
+                    <ul>
+                        {% for item in related %}
+                            <li><a href="{% url 'blog:article_detail' item.slug %}">{{ item.title }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
 
         </div>
 

@@ -1,146 +1,68 @@
-
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}ثبت مقاله جدید | پایتون، فراتر از کد{% endblock %}
+{% block title %}{% if is_edit %}ویرایش مقاله{% else %}ثبت مقاله جدید{% endif %} | پایتون، فراتر از کد{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'blog/css/create_article.css' %}">
 {% endblock %}
 
 {% block content %}
+<div class="container py-4 article-editor">
 
-<div class="container py-5">
-
-    <div class="blog-create-wrapper">
-
-        <!-- Page Header -->
-        <div class="blog-create-header">
-            <h1>ثبت مقاله جدید</h1>
-            <p>دانشت را با جامعه برنامه‌نویسان به اشتراک بگذار.</p>
+    <header class="editor-hero">
+        <div>
+            <h1>{% if is_edit %}ویرایش مقاله{% else %}ثبت مقاله جدید{% endif %}</h1>
+            <p>دانشت را با جامعه‌ی برنامه‌نویسان به اشتراک بگذار.</p>
         </div>
-
-        <!-- Author Introduction -->
-        <div class="blog-author-intro">
-
-            <div class="blog-author-intro-icon">
-                <i class="bi bi-pencil-square"></i>
-            </div>
-
-            <div class="blog-author-intro-content">
-
-                <h2>دانشت را با نام خودت منتشر کن!</h2>
-
-                <p>
-                    در پایتون، فراتر از کد می‌توانی مقاله‌های آموزشی و
-                    تجربیات برنامه‌نویسی خودت را با نام نویسنده منتشر کنی.
-                    پس از بررسی و تأیید مدیر، مقاله‌ات در دسترس جامعه
-                    برنامه‌نویسان قرار می‌گیرد.
-                </p>
-
-                <span>
-                    <i class="bi bi-person-circle"></i>
-                    نویسنده:
-                    {{ user.full_name|default:user.phone }}
-                </span>
-
-            </div>
-
+        <div class="editor-hero-links">
+            <a href="{% url 'blog:my_articles' %}">مقاله‌های من</a>
+            <a href="{% url 'blog:article_list' %}">بازگشت به مقالات ←</a>
         </div>
+    </header>
 
-        <!-- Article Form -->
-        <form method="post" enctype="multipart/form-data">
+    <form method="post" enctype="multipart/form-data" class="editor-layout">
+        {% csrf_token %}
 
-            {% csrf_token %}
-
-            {% if form.non_field_errors %}
-                <div class="alert alert-danger">
+        <div class="editor-main">
+            {% if form.errors %}
+                <div class="editor-alert" role="alert">
+                    لطفاً خطاهای فرم را برطرف کنید.
                     {{ form.non_field_errors }}
                 </div>
             {% endif %}
 
-            <!-- Persian Title -->
-            <div class="mb-4">
+            <section class="editor-card">
+                <h2>عنوان و خلاصه</h2>
+                <div class="editor-field">
+                    <label for="{{ form.title.id_for_label }}">عنوان فارسی مقاله</label>
+                    {{ form.title }}
+                    
+                    {{ form.title.errors }}
+                </div>
+                <div class="editor-field">
+                    <label for="{{ form.title_en.id_for_label }}">عنوان انگلیسی مقاله</label>
+                    {{ form.title_en }}
+                    <small>آدرس مقاله از روی این عنوان ساخته می‌شود.</small>
+                    {{ form.title_en.errors }}
+                </div>
+                <div class="editor-field">
+                    <label for="{{ form.excerpt.id_for_label }}">خلاصه مقاله</label>
+                    {{ form.excerpt }}
+                    <small><span id="excerpt-count">0</span> از ۵۰۰ کاراکتر</small>
+                    {{ form.excerpt.errors }}
+                </div>
+            </section>
 
-                <label for="{{ form.title.id_for_label }}" class="form-label">
-                    عنوان فارسی مقاله
-                </label>
-
-                {{ form.title }}
-                {{ form.title.errors }}
-
-            </div>
-
-            <!-- English Title -->
-            <div class="mb-4">
-
-                <label for="{{ form.title_en.id_for_label }}" class="form-label">
-                    عنوان انگلیسی مقاله
-                </label>
-
-                {{ form.title_en }}
-                {{ form.title_en.errors }}
-
-                <small class="form-text text-muted">
-                    عنوان انگلیسی را وارد کن؛ نامک مقاله به‌صورت خودکار
-                    از روی آن ساخته می‌شود.
-                </small>
-
-            </div>
-
-            <!-- Category -->
-            <div class="mb-4">
-
-                <label for="{{ form.category.id_for_label }}" class="form-label">
-                    دسته‌بندی
-                </label>
-
-                {{ form.category }}
-                {{ form.category.errors }}
-
-            </div>
-
-            <!-- Excerpt -->
-            <div class="mb-4">
-
-                <label for="{{ form.excerpt.id_for_label }}" class="form-label">
-                    خلاصه مقاله
-                </label>
-
-                {{ form.excerpt }}
-                {{ form.excerpt.errors }}
-
-            </div>
-
-            <!-- Content -->
-            <div class="mb-4">
-
-                <label for="{{ form.content.id_for_label }}" class="form-label">
-                    متن کامل مقاله
-                </label>
-
-                <!-- Markdown Guide Accordion -->
-                <div class="blog-guide-accordion">
-
-                    <button type="button"
-                            class="blog-guide-toggle"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#markdownGuide"
-                            aria-expanded="false"
-                            aria-controls="markdownGuide">
-
-                        <span>
-                            <i class="bi bi-info-circle"></i>
-                            راهنمای قالب‌بندی و نوشتن مقاله
-                        </span>
-
-                        <i class="bi bi-chevron-down blog-guide-arrow"></i>
-
-                    </button>
-
-                    <div class="collapse" id="markdownGuide">
-
-                        <div class="blog-markdown-guide">
+            <section class="editor-card">
+                <h2>متن مقاله</h2>
+                <button type="button" class="editor-guide-toggle" data-bs-toggle="collapse"
+                        data-bs-target="#markdownGuide" aria-expanded="false" aria-controls="markdownGuide">
+                    راهنمای قالب‌بندی و نوشتن مقاله
+                    <span aria-hidden="true">▾</span>
+                </button>
+                <div class="collapse" id="markdownGuide">
+                    <div class="blog-markdown-guide">
 
                             <p class="guide-intro">
                                 متن مقاله را از نرم‌افزار موردنظرت کپی کن و در این قسمت قرار بده.
@@ -234,42 +156,65 @@ print(name)
                             </p>
 
                         </div>
-
-                    </div>
-
                 </div>
+                <div class="editor-field">
+                    {{ form.content }}
+                    {{ form.content.errors }}
+                </div>
+            </section>
+        </div>
 
-                {{ form.content }}
-                {{ form.content.errors }}
-
-            </div>
-
-            <!-- Cover -->
-            <div class="mb-4">
-
-                <label for="{{ form.cover.id_for_label }}" class="form-label">
-                    تصویر شاخص مقاله
-                </label>
-
-                {{ form.cover }}
-                {{ form.cover.errors }}
-
-            </div>
-
-            <!-- Submit -->
-            <div class="blog-create-actions">
-
-                <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-send me-1"></i>
-                    ارسال مقاله برای بررسی
+        <aside class="editor-side">
+            <section class="editor-card">
+                <h2>انتشار</h2>
+                {% if not user.full_name %}
+                    <div class="editor-name-warning">
+                        مقاله بدون نام نویسنده منتشر نمی‌شود.
+                        <a href="{% url 'accounts:edit_profile' %}" target="_blank" rel="noopener">ثبت نام و نام خانوادگی در پروفایل</a>
+                        <small>پروفایل در زبانه‌ی جدید باز می‌شود تا متن شما پاک نشود. پس از ذخیره، همین‌جا دوباره ارسال کنید.</small>
+                    </div>
+                {% endif %}
+                <p class="editor-author">نویسنده: <strong>{{ user.full_name|default:"نویسنده" }}</strong></p>
+                <div class="editor-field">
+                    <label for="{{ form.category.id_for_label }}">دسته‌بندی</label>
+                    {{ form.category }}
+                    
+                    {{ form.category.errors }}
+                </div>
+                <div class="editor-field">
+                    <label for="{{ form.cover.id_for_label }}">تصویر شاخص</label>
+                    {{ form.cover }}
+                    <small>حداکثر ۲ مگابایت</small>
+                    <img id="cover-preview" alt="پیش‌نمایش تصویر" hidden>
+                    {{ form.cover.errors }}
+                </div>
+                <button type="submit" class="editor-submit">
+                    {% if user.is_staff %}انتشار مقاله{% else %}ارسال برای بررسی{% endif %}
                 </button>
-
-            </div>
-
-        </form>
-
-    </div>
-
+                {% if not user.is_staff %}
+                    <small class="editor-note">مقاله پس از تأیید مدیر منتشر می‌شود.</small>
+                {% endif %}
+            </section>
+        </aside>
+    </form>
 </div>
 
+<script>
+(function () {
+    const excerpt = document.querySelector('.article-editor [name="excerpt"]');
+    const counter = document.getElementById("excerpt-count");
+    const update = () => { counter.textContent = excerpt.value.length; };
+    excerpt.addEventListener("input", update);
+    update();
+
+    const input = document.querySelector('.article-editor [name="cover"]');
+    const preview = document.getElementById("cover-preview");
+    input.addEventListener("change", function () {
+        const file = input.files[0];
+        preview.hidden = !file;
+        if (file) preview.src = URL.createObjectURL(file);
+    });
+})();
+</script>
+<script src="{% static 'blog/js/article_form.js' %}" defer></script>
 {% endblock %}
