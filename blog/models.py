@@ -55,6 +55,11 @@ class Article(models.Model):
         max_length=250,
         verbose_name="عنوان مقاله"
     )
+    
+    title_en = models.CharField(
+        max_length=250,
+        verbose_name="عنوان انگلیسی مقاله"
+    )
 
     slug = models.SlugField(
         max_length=250,
@@ -68,10 +73,7 @@ class Article(models.Model):
         verbose_name="خلاصه مقاله"
     )
 
-    content = models.JSONField(
-        default=dict,
-        verbose_name="محتوای مقاله"
-    )
+    content = models.TextField(verbose_name="متن مقاله")
 
     cover = models.ImageField(
         upload_to="blog/covers/",

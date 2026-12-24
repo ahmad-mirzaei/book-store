@@ -277,6 +277,7 @@ def create_topic(request):
         if form.is_valid():
             topic = form.save(commit=False)
             topic.author = request.user
+            topic.is_approved = is_admin(request.user)
             topic.save()
             
             if not is_admin(request.user):
@@ -300,6 +301,9 @@ def create_topic(request):
                 "در انجمن نمایش داده می‌شود."
             )
 
+            if topic.is_approved:
+                success_message = "سؤال شما منتشر شد."
+            
             # پاسخ AJAX
             if request.headers.get("X-Requested-With") == "XMLHttpRequest":
                 return JsonResponse({

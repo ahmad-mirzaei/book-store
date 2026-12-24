@@ -71,7 +71,6 @@ def build_review_tree(reviews):
 
 
 
-
 def book_detail(request, pk):
     book = get_object_or_404(
         Book,
@@ -131,8 +130,6 @@ def book_detail(request, pk):
 
 
 
-
-
 @login_required
 @require_POST
 def add_book_review(request, pk):
@@ -168,6 +165,7 @@ def add_book_review(request, pk):
             user=request.user,
             parent=parent,
             comment=content,
+            is_approved=request.user.is_staff or request.user.is_superuser,
         )
 
         try:
@@ -176,7 +174,9 @@ def add_book_review(request, pk):
 
             messages.success(
                 request,
-                "پاسخ شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
+                "پیام شما منتشر شد."
+                if review.is_approved else
+                "پیام شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
             )
 
         except ValidationError:
@@ -195,11 +195,14 @@ def add_book_review(request, pk):
         review.book = book
         review.user = request.user
         review.parent = None
+        review.is_approved = request.user.is_staff or request.user.is_superuser
         review.save()
 
         messages.success(
             request,
-            "پیام شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
+            "پاسخ شما منتشر شد."
+            if review.is_approved else
+            "پاسخ شما ثبت شد و پس از تأیید مدیر نمایش داده می‌شود."
         )
 
     else:
@@ -209,7 +212,6 @@ def add_book_review(request, pk):
         )
 
     return redirect("book_detail", pk=book.pk)
-
 
 
 

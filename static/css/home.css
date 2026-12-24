@@ -84,15 +84,23 @@
     .home-page .forum-intro-card { padding: 22px 16px; }
 }
 
-/* فاصله‌ی کارت‌های کتاب */
-.home-page .books-grid {
-    --bs-gutter-x: 5.5rem;
-    --bs-gutter-y: 3rem;
-}
+
+/* کارت‌های پهن‌تر کتاب */
+.home-page .home-books-section .row { --bs-gutter-x: 2rem !important; --bs-gutter-y: 2rem !important; }
+.home-page .home-books-section .row > [class*="col-sm-"] { flex: 1 1 320px; width: auto; max-width: 400px; }
+.home-page .home-book-card { display: flex; flex-direction: column; border-radius: 24px; box-shadow: 0 10px 30px rgba(23, 43, 69, .07); }
+.home-page .home-book-card:hover { transform: translateY(-6px); box-shadow: 0 22px 45px rgba(23, 43, 69, .15); }
+.home-page .home-book-image { height: 330px; padding: 24px; background: radial-gradient(circle at 50% 30%, #fff, #ece6d6); }
+.home-page .home-book-image img { transition: transform .3s ease; }
+.home-page .home-book-card:hover .home-book-image img { transform: scale(1.05); }
+.home-page .home-book-body { display: flex; flex-direction: column; flex: 1; align-items: center; padding: 22px 24px 24px; }
+.home-page .home-book-body h5 { min-height: 0; margin-bottom: 6px; color: #172B45; font-size: 18px; }
+.home-page .home-book-author { margin-bottom: 14px; }
+.home-page .home-book-price { font-size: 21px; color: #172B45; }
+.home-page .home-book-btn { align-self: stretch; margin-top: auto; padding: 13px; border-radius: 14px; background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; font-size: 14px; }
+.home-page .home-book-btn:hover { background: #172B45; color: #E7BD62; }
+.home-page .home-stock { margin-bottom: 18px; }
 
 @media (max-width: 576px) {
-    .home-page .books-grid {
-        --bs-gutter-x: 1.5rem;
-        --bs-gutter-y: 1.5rem;
-    }
+    .home-page .home-book-image { height: 290px; }
 }

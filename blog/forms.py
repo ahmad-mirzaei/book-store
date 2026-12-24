@@ -9,8 +9,10 @@ class ArticleForm(forms.ModelForm):
         model = Article
         fields = [
             "title",
+            "title_en",
             "category",
             "excerpt",
+            "content",
             "cover",
         ]
 
@@ -18,6 +20,11 @@ class ArticleForm(forms.ModelForm):
             "title": forms.TextInput(attrs={
                 "class": "form-control",
                 "placeholder": "عنوان مقاله",
+            }),
+            "title_en": forms.TextInput(attrs={
+                "class": "form-control",
+                "placeholder": "مثلاً Artificial Intelligence and Humans",
+                "dir": "ltr",
             }),
             "category": forms.Select(attrs={
                 "class": "form-select",
@@ -27,12 +34,17 @@ class ArticleForm(forms.ModelForm):
                 "rows": 4,
                 "placeholder": "خلاصه‌ای از مقاله بنویسید...",
             }),
+            "content": forms.Textarea(attrs={
+                "class": "form-control",
+                "rows": 20,
+                "placeholder": ("لطفاً قبل از اضافه کردن متن راهنما را بخوانید"),
+                "dir": "auto",
+            }),
             "cover": forms.ClearableFileInput(attrs={
                 "class": "form-control",
                 "accept": "image/*",
             }),
         }
-        
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

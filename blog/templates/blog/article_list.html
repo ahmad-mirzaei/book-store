@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+
+{% block title %}مقالات برنامه‌نویسی | پایتون، فراتر از کد{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'blog/css/article_list.css' %}">
+<link rel="stylesheet" href="{% static 'blog/css/blog_sidebar.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 blog-list-page">
+
+    <!-- Header -->
+    <div class="blog-list-header">
+        <span class="blog-eyebrow">PYTHON • BEYOND CODE</span>
+
+        <h1>مقالات برنامه‌نویسی</h1>
+
+        <p>
+            دانش و تجربه‌ات را گسترش بده؛
+            از تجربه دیگران یاد بگیر و آموخته‌هایت را به اشتراک بگذار.
+        </p>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'blog:create_article' %}" class="blog-write-btn">
+                نوشتن مقاله جدید
+            </a>
+        {% endif %}
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="row g-4">
+
+        <!-- Articles -->
+        <div class="col-lg-8">
+
+            {% if articles %}
+
+                <div class="row g-4">
+
+                    {% for article in articles %}
+
+                        <div class="col-md-6">
+
+                            <article class="blog-article-card">
+
+                                <a href="{% url 'blog:article_detail' article.slug %}"
+                                   class="blog-card-image">
+
+                                    {% if article.cover %}
+                                        <img src="{{ article.cover.url }}"
+                                             alt="{{ article.title }}">
+                                    {% else %}
+                                        <div class="blog-no-image">
+                                            <span>PYTHON</span>
+                                            <strong>BEYOND CODE</strong>
+                                        </div>
+                                    {% endif %}
+
+                                </a>
+
+                                <div class="blog-card-body">
+
+                                    <span class="blog-category">
+                                        {{ article.category.title }}
+                                    </span>
+
+                                    <h2>
+                                        <a href="{% url 'blog:article_detail' article.slug %}">
+                                            {{ article.title }}
+                                        </a>
+                                    </h2>
+
+                                    <p class="blog-excerpt">
+                                        {{ article.excerpt|truncatechars:140 }}
+                                    </p>
+
+                                    <div class="blog-card-meta">
+                                        <span>{{ article.author }}</span>
+
+                                        <span>
+                                            {{ article.published_at|jformat:"%Y/%m/%d" }}
+                                        </span>
+                                    </div>
+
+                                    <a href="{% url 'blog:article_detail' article.slug %}"
+                                       class="blog-read-more">
+                                        مطالعه مقاله
+                                        <span>←</span>
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="blog-empty-state">
+                    <h3>هنوز مقاله‌ای منتشر نشده است.</h3>
+                    <p>به‌زودی مقالات جدیدی در این بخش منتشر خواهند شد.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            {% include "blog/partials/sidebar.html" %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

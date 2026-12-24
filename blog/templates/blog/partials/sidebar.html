@@ -1,0 +1,70 @@
+{% load static %}
+
+<div class="blog-sidebar">
+
+    <!-- برترین نویسندگان -->
+    <div class="blog-sidebar-card">
+
+        <div class="blog-sidebar-title">
+            <i class="bi bi-trophy"></i>
+            <h3>برترین مقاله‌نویسان</h3>
+        </div>
+
+        {% for author in top_authors %}
+            <div class="blog-top-author">
+
+                <div class="blog-author-rank">
+                    {{ forloop.counter }}
+                </div>
+
+                <div class="blog-author-info">
+                    <strong>
+                        {{ author.full_name|default:author.phone }}
+                    </strong>
+
+                    <span>
+                        {{ author.published_article_count }} مقاله منتشرشده
+                    </span>
+                </div>
+
+            </div>
+        {% empty %}
+            <p class="blog-sidebar-empty">
+                هنوز مقاله‌ای منتشر نشده است.
+            </p>
+        {% endfor %}
+
+    </div>
+
+
+    <!-- راهنمای ثبت مقاله -->
+    <div class="blog-sidebar-card blog-guide-card">
+
+        <div class="blog-sidebar-title">
+            <i class="bi bi-lightbulb"></i>
+            <h3>راهنمای ثبت مقاله</h3>
+        </div>
+
+        <ul class="blog-guide-list">
+            <li>عنوانی واضح و مرتبط انتخاب کن.</li>
+            <li>محتوا را منظم و با تیترهای مناسب بنویس.</li>
+            <li>برای نمایش کد از قالب Markdown استفاده کن.</li>
+            <li>در صورت امکان تصویر شاخص مناسبی قرار بده.</li>
+            <li>مقاله پس از بررسی مدیر منتشر خواهد شد.</li>
+        </ul>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'blog:create_article' %}" class="blog-guide-link">
+                ثبت مقاله جدید
+                <i class="bi bi-arrow-left"></i>
+            </a>
+        {% else %}
+            <a href="{% url 'accounts:login' %}" class="blog-guide-link">
+                ورود برای ثبت مقاله
+                <i class="bi bi-arrow-left"></i>
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>

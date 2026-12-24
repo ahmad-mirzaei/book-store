@@ -1,0 +1,32 @@
+/* تأیید اطلاعات سفارش */
+.checkout-page .checkout-header { padding: 24px 28px; border-radius: 22px; background: linear-gradient(135deg, #10243d, #234566); }
+.checkout-page .checkout-header h3 { color: #fff; }
+.checkout-page .checkout-header p { color: #cbd7e6; }
+.checkout-page .checkout-steps { display: flex; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 12px; font-weight: 700; }
+.checkout-page .checkout-steps li { padding: 6px 14px; border-radius: 30px; background: rgba(255, 255, 255, .1); color: #cbd7e6; }
+.checkout-page .checkout-steps li[aria-current="step"] { background: #E7BD62; color: #172B45; }
+
+.checkout-page .checkout-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.checkout-page .checkout-card { padding: 26px; border-radius: 22px; border: 1px solid #e8e3d7; }
+.checkout-page .checkout-section-icon { background: #f7efdc; }
+.checkout-page .checkout-info-item { background: #fbfaf7; border-color: #ece7da; border-radius: 14px; }
+.checkout-page .checkout-edit-btn { border-color: #C6A052; border-radius: 30px; color: #7d5f1c; }
+
+.checkout-page .checkout-summary { position: sticky; top: 100px; border-top: 4px solid #C6A052; }
+.checkout-page .checkout-items { margin: 0 0 18px; padding: 0; list-style: none; }
+.checkout-page .checkout-items li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #ddd6c4; font-size: 13px; }
+.checkout-page .checkout-items small { display: block; margin-top: 4px; color: #8a94a1; }
+.checkout-page .checkout-items b { white-space: nowrap; color: #172B45; }
+.checkout-page .checkout-payment { background: #f8f6f0; }
+.checkout-page .checkout-pay-btn { border-radius: 14px; background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; font-weight: 800; }
+.checkout-page .checkout-pay-btn:hover { background: #172B45; color: #E7BD62; }
+
+@media (max-width: 991px) {
+    .checkout-page .checkout-layout { grid-template-columns: 1fr; }
+    .checkout-page .checkout-summary { position: static; }
+}
+@media (max-width: 576px) {
+    .checkout-page .checkout-info-grid { grid-template-columns: 1fr; }
+    .checkout-page .checkout-address { grid-column: auto; }
+    .checkout-page .checkout-card { padding: 18px 14px; }
+}

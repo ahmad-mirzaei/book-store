@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% load jformat %}
+
+{% block title %}{{ article.title }} | پایتون، فراتر از کد{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'blog/css/article_detail.css' %}">
+<link rel="stylesheet" href="{% static 'blog/css/blog_sidebar.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5 blog-detail-page">
+
+    <div class="row g-4">
+
+        <!-- Article Content -->
+        <div class="col-lg-8">
+
+            <article class="blog-detail-wrapper">
+
+                <!-- Article Header -->
+                <header class="blog-detail-header">
+
+                    <a href="{% url 'blog:article_list' %}" class="blog-back-link">
+                        بازگشت به مقالات
+                    </a>
+
+                    <span class="blog-detail-category">
+                        {{ article.category.title }}
+                    </span>
+
+                    <h1>{{ article.title }}</h1>
+
+                    <p class="blog-detail-excerpt">
+                        {{ article.excerpt }}
+                    </p>
+
+                    <div class="blog-detail-meta">
+                        <span>نویسنده: {{ article.author }}</span>
+
+                        <span>
+                            {{ article.published_at|jformat:"%Y/%m/%d" }}
+                        </span>
+
+                        <span>
+                            {{ article.views }} بازدید
+                        </span>
+                    </div>
+
+                </header>
+
+
+                <!-- Cover Image -->
+                {% if article.cover %}
+                    <div class="blog-detail-cover">
+                        <img src="{{ article.cover.url }}"
+                             alt="{{ article.title }}">
+                    </div>
+                {% endif %}
+
+
+                <!-- Article Content -->
+                <div class="blog-detail-content">
+                    {{ article.rendered_content }}
+                </div>
+
+
+                <!-- Footer -->
+                <footer class="blog-detail-footer">
+                    <a href="{% url 'blog:article_list' %}" class="blog-back-button">
+                        مشاهده سایر مقالات
+                    </a>
+                </footer>
+
+            </article>
+
+        </div>
+
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            {% include "blog/partials/sidebar.html" %}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

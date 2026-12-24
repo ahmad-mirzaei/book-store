@@ -1,61 +1,60 @@
-
 {% extends "base.html" %}
+{% load static humanize %}
 
 {% block title %}پرداخت موفق{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'payments/css/success.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="container py-5 payment-success-page">
-
     <div class="payment-success-card">
 
-        <div class="success-icon">
-            <span>✓</span>
+        <div class="success-top">
+            <div class="success-icon"><span>✓</span></div>
+            <h3>پرداخت با موفقیت انجام شد!</h3>
+            <p class="success-description">سفارش شما ثبت شده و در انتظار پردازش است.</p>
         </div>
 
-        <h3>پرداخت با موفقیت انجام شد!</h3>
+        <div class="success-body">
+            <div class="success-tracking">
+                <span>کد پیگیری سفارش</span>
+                <strong dir="ltr" id="tracking-code">{{ order.tracking_code }}</strong>
+                <button type="button" class="success-copy-btn" id="copy-code" aria-live="polite">کپی کد</button>
+                <small>این کد را برای پیگیری سفارش نزد خود نگه دارید.</small>
+            </div>
 
-        <p class="success-description">
-            سفارش شما با موفقیت ثبت شده و در انتظار پردازش است.
-        </p>
+            <div class="success-amount">
+                <span>مبلغ پرداخت‌شده</span>
+                <strong>{{ order.get_total_price|intcomma:False }} <small>تومان</small></strong>
+            </div>
 
-        <div class="success-divider"></div>
+            <div class="success-actions">
+                <a href="{% url 'my_orders' %}" class="success-orders-btn">مشاهده سفارش‌های من</a>
+                <a href="{% url 'home' %}" class="success-home-btn">بازگشت به فروشگاه</a>
+            </div>
 
-        <div class="success-tracking">
-            <span>کد پیگیری سفارش</span>
-
-            <strong dir="ltr">
-                {{ order.tracking_code }}
-            </strong>
-
-            <small>
-                این کد را برای پیگیری سفارش نزد خود نگه دارید.
-            </small>
+            <p class="success-footer">از خرید شما سپاسگزاریم 🌱</p>
         </div>
-
-        <div class="success-amount">
-            <span>مبلغ پرداخت‌شده</span>
-
-            <strong>
-                {{ order.get_total_price }}
-                <small>تومان</small>
-            </strong>
-        </div>
-
-        <div class="success-actions">
-            <a href="{% url 'my_orders' %}" class="success-orders-btn">
-                مشاهده سفارش‌های من
-            </a>
-
-            <a href="{% url 'home' %}" class="success-home-btn">
-                بازگشت به سایت
-            </a>
-        </div>
-
-        <p class="success-footer">
-            از خرید شما سپاسگزاریم 🌱
-        </p>
 
     </div>
-
 </div>
+
+<script>
+(function () {
+    const button = document.getElementById("copy-code");
+    const code = document.getElementById("tracking-code").textContent.trim();
+
+    button.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = "کپی شد ✓";
+        } catch (error) {
+            button.textContent = "کپی نشد؛ کد را دستی انتخاب کنید";
+        }
+        setTimeout(() => { button.textContent = "کپی کد"; }, 3000);
+    });
+})();
+</script>
 {% endblock %}

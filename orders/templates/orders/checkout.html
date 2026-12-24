@@ -1,88 +1,104 @@
-
 {% extends "base.html" %}
+{% load static humanize %}
 
 {% block title %}تأیید اطلاعات سفارش{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'orders/css/checkout.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="container py-5 checkout-page">
 
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-
-            <div class="checkout-header mb-4">
-                <h3>تأیید اطلاعات سفارش</h3>
-                <p>قبل از پرداخت، اطلاعات گیرنده و نشانی تحویل را بررسی کنید.</p>
-            </div>
-
-            <div class="checkout-card">
-
-                <div class="checkout-section-title">
-                    <span class="checkout-section-icon">👤</span>
-                    <div>
-                        <h5>اطلاعات گیرنده</h5>
-                        <p>مشخصات ثبت‌شده در حساب کاربری شما</p>
-                    </div>
-                </div>
-
-                <div class="checkout-info-grid">
-
-                    <div class="checkout-info-item">
-                        <span>نام و نام خانوادگی</span>
-                        <strong>{{ user.full_name }}</strong>
-                    </div>
-
-                    <div class="checkout-info-item">
-                        <span>شماره تماس</span>
-                        <strong dir="ltr">{{ user.phone }}</strong>
-                    </div>
-
-                    <div class="checkout-info-item checkout-address">
-                        <span>نشانی تحویل</span>
-                        <strong>{{ user.address }}</strong>
-                    </div>
-
-                    <div class="checkout-info-item">
-                        <span>کد پستی</span>
-                        <strong dir="ltr">{{ user.postal_code }}</strong>
-                    </div>
-
-                </div>
-
-                <a href="{% url 'accounts:edit_profile' %}" class="checkout-edit-btn">
-                    ویرایش اطلاعات پروفایل
-                </a>
-
-                <div class="checkout-divider"></div>
-
-                <div class="checkout-payment">
-                    <div>
-                        <span>مبلغ قابل پرداخت</span>
-                        <small>مجموع مبلغ کتاب‌های سبد خرید</small>
-                    </div>
-
-                    <strong>
-                        {{ cart.get_total_price }}
-                        <small>تومان</small>
-                    </strong>
-                </div>
-
-                <form method="POST" class="checkout-form">
-                    {% csrf_token %}
-
-                    <button type="submit" class="checkout-pay-btn">
-                        ادامه و پرداخت
-                        <span>←</span>
-                    </button>
-                </form>
-
-                <p class="checkout-note">
-                    با انتخاب ادامه و پرداخت، سفارش شما ثبت و به مرحله پرداخت هدایت می‌شوید.
-                </p>
-
-            </div>
-
-        </div>
+    <div class="checkout-header mb-4">
+        <h3>تأیید اطلاعات سفارش</h3>
+        <p>قبل از پرداخت، کتاب‌ها و نشانی تحویل را بررسی کنید.</p>
+        <ol class="checkout-steps">
+            <li>۱. سبد خرید</li>
+            <li aria-current="step">۲. تأیید اطلاعات</li>
+            <li>۳. پرداخت</li>
+        </ol>
     </div>
 
+    <div class="checkout-layout">
+
+        <div class="checkout-card">
+            <div class="checkout-section-title">
+                <span class="checkout-section-icon">👤</span>
+                <div>
+                    <h5>اطلاعات گیرنده</h5>
+                    <p>مشخصات ثبت‌شده در حساب کاربری شما</p>
+                </div>
+            </div>
+
+            <div class="checkout-info-grid">
+                <div class="checkout-info-item">
+                    <span>نام و نام خانوادگی</span>
+                    <strong>{{ user.full_name }}</strong>
+                </div>
+                <div class="checkout-info-item">
+                    <span>شماره تماس</span>
+                    <strong dir="ltr">{{ user.phone }}</strong>
+                </div>
+                <div class="checkout-info-item checkout-address">
+                    <span>نشانی تحویل</span>
+                    <strong>{{ user.address }}</strong>
+                </div>
+                <div class="checkout-info-item">
+                    <span>کد پستی</span>
+                    <strong dir="ltr">{{ user.postal_code }}</strong>
+                </div>
+            </div>
+
+            <a href="{% url 'accounts:edit_profile' %}" class="checkout-edit-btn">
+                ویرایش اطلاعات پروفایل
+            </a>
+        </div>
+
+        <div class="checkout-card checkout-summary">
+            <div class="checkout-section-title">
+                <span class="checkout-section-icon">📚</span>
+                <div>
+                    <h5>خلاصه‌ی سفارش</h5>
+                    <p><a href="{% url 'cart_detail' %}">ویرایش سبد خرید</a></p>
+                </div>
+            </div>
+
+            <ul class="checkout-items">
+                {% for item in cart %}
+                    <li>
+                        <span>
+                            {{ item.book.title }}
+                            <small>تعداد: {{ item.quantity }}</small>
+                        </span>
+                        <b>{{ item.total_price|intcomma:False }} تومان</b>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="checkout-payment">
+                <div>
+                    <span>مبلغ قابل پرداخت</span>
+                </div>
+                <strong>
+                    {{ cart.get_total_price|intcomma:False }}
+                    <small>تومان</small>
+                </strong>
+            </div>
+
+            <form method="POST" class="checkout-form">
+                {% csrf_token %}
+                <button type="submit" class="checkout-pay-btn">
+                    ادامه و پرداخت
+                    <span>←</span>
+                </button>
+            </form>
+
+            <p class="checkout-note">
+                با انتخاب ادامه و پرداخت، سفارش شما ثبت و به مرحله پرداخت هدایت می‌شوید.
+            </p>
+        </div>
+
+    </div>
 </div>
 {% endblock %}

@@ -40,3 +40,10 @@
     .cart-page .cart-table tr td:last-child { grid-column: 2; }
     .cart-page .cart-header { padding: 18px; }
 }
+
+
+/* پیام بروزرسانی سبد */
+.cart-page .cart-inline-message { padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; text-align: center; }
+.cart-page .cart-inline-message[data-type="success"] { background: #e6f5ec; color: #1f7a47; }
+.cart-page .cart-inline-message[data-type="error"] { background: #fdecea; color: #b3362a; }
+.cart-page[aria-busy="true"] { opacity: .6; pointer-events: none; }

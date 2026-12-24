@@ -88,7 +88,7 @@
 
                             <td>
                                 <form method="POST"
-                                      action="{% url 'cart_remove' item.book.id %}">
+                                        action="{% url 'cart_remove' item.book.id %}">
                                     {% csrf_token %}
 
                                     <button type="submit"
@@ -147,4 +147,6 @@
 {% endif %}
 
 </div>
+
+<script src="{% static 'orders/js/cart_ajax.js' %}" defer></script>
 {% endblock %}

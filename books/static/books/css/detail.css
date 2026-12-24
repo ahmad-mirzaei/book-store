@@ -76,3 +76,10 @@
     .reviews-list .review-item { padding: 16px 14px; }
     .reviews-list .discussion-replies { padding-inline-start: 8px; }
 }
+
+
+/* پیام کنار دکمه‌ی ثبت نظر */
+.review-inline-message { display: inline-block; margin-inline-start: 12px; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; vertical-align: middle; }
+.review-inline-message[hidden] { display: none; }
+.review-inline-message[data-type="success"] { background: #e6f5ec; color: #1f7a47; }
+.review-inline-message[data-type="error"] { background: #fdecea; color: #b3362a; }

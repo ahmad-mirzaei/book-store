@@ -1,0 +1,28 @@
+/* پرداخت موفق */
+.payment-success-page .payment-success-card {
+    max-width: 560px; padding: 0 0 24px; overflow: hidden; border: 1px solid #e8e3d7; border-radius: 26px;
+    box-shadow: 0 24px 55px rgba(23, 43, 69, .12);
+}
+.payment-success-page .success-top {
+    padding: 34px 24px 28px; color: #fff;
+    background: radial-gradient(circle at 50% 0, rgba(231, 189, 98, .3), transparent 55%), linear-gradient(135deg, #10243d, #234566);
+}
+.payment-success-page .success-icon { background: #2e9e5b; color: #fff; box-shadow: 0 0 0 10px rgba(46, 158, 91, .22); animation: success-pop .5s ease both; }
+.payment-success-page .success-top h3 { color: #fff; }
+.payment-success-page .success-top .success-description { margin: 0; color: #cbd7e6; }
+.payment-success-page .success-body { padding: 24px 28px 0; }
+.payment-success-page .success-tracking { align-items: center; border: 2px dashed #C6A052; border-radius: 18px; background: #fffaf0; }
+.payment-success-page .success-copy-btn {
+    padding: 7px 18px; border: 1px solid #C6A052; border-radius: 30px; background: #fff; color: #7d5f1c; font: 700 12px/1.8 inherit; font-family: inherit;
+}
+.payment-success-page .success-copy-btn:hover { background: #E7BD62; color: #172B45; }
+.payment-success-page .success-amount { padding: 16px 6px; border-bottom: 1px solid #eeeade; }
+.payment-success-page .success-orders-btn { border-radius: 14px; background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; }
+.payment-success-page .success-orders-btn:hover { background: #172B45; color: #E7BD62; }
+.payment-success-page .success-home-btn { border-radius: 14px; background: #fff; border: 1px solid #e2dccd; }
+
+@keyframes success-pop { from { transform: scale(.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .payment-success-page .success-icon { animation: none; } }
+@media (max-width: 576px) {
+    .payment-success-page .success-body { padding: 18px 16px 0; }
+}
