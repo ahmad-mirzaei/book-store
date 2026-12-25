@@ -104,3 +104,18 @@
 @media (max-width: 576px) {
     .home-page .home-book-image { height: 290px; }
 }
+/* دکمه‌های بنر: هم‌اندازه، با رنگ مخصوص هر بخش */
+.home-page .home-hero .hero-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.home-page .home-hero .hero-actions a.hero-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 52px;
+    border: 0; border-radius: 14px; font-size: 14px; font-weight: 800; white-space: nowrap; text-decoration: none; color: #fff;
+    transition: transform .2s ease, filter .2s ease;
+}
+.home-page .home-hero .hero-actions a.hero-btn:hover { transform: translateY(-4px); filter: brightness(1.1); }
+.home-page .home-hero .hero-actions a.hero-btn-forum { background: #2f6fa8; }
+.home-page .home-hero .hero-actions a.hero-btn-exercises { background: #23804a; }
+.home-page .home-hero .hero-actions a.hero-btn-articles { background: #b84a2b; }
+.home-page .home-hero .hero-actions a.hero-btn-books { background: #E7BD62; color: #172B45; }
+@media (max-width: 1199px) {
+    .home-page .home-hero .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; margin-inline: auto; }
+}
