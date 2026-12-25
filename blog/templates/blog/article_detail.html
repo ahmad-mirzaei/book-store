@@ -40,10 +40,6 @@
 
                     <h1>{{ article.title }}</h1>
 
-                    <p class="blog-detail-excerpt">
-                        {{ article.excerpt }}
-                    </p>
-
                     <div class="blog-detail-meta">
                         <span>نویسنده: {{ article.author.full_name|default:"نویسنده" }}</span>
 
@@ -74,6 +70,33 @@
                     {{ article.rendered_content }}
                 </div>
 
+
+                {% if article.status == "published" %}
+                    <section class="article-rating" aria-labelledby="rating-title">
+                        <h2 id="rating-title">امتیاز این مقاله</h2>
+
+                        <p class="article-rating-summary">
+                            <span class="article-stars-average" aria-hidden="true">★★★★★<i id="rating-fill" style="width: {{ rating.percent }}%">★★★★★</i></span>
+                            <strong id="rating-average">{{ rating.average }}</strong> از ۵
+                            (<span id="rating-count">{{ rating.count }}</span> رأی)
+                        </p>
+
+                        {% if not user.is_authenticated %}
+                            <p><a href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">برای امتیاز دادن وارد شوید</a></p>
+                        {% elif user.pk != article.author_id %}
+                            <form class="article-rating-form" method="post" action="{% url 'blog:rate_article' article.slug %}" data-my-rating="{{ my_rating }}">
+                                {% csrf_token %}
+                                <span>امتیاز شما:</span>
+                                <div class="article-rating-buttons" dir="ltr">
+                                    {% for number in "12345" %}
+                                        <button type="submit" name="value" value="{{ number }}" aria-label="امتیاز {{ number }} از ۵">★</button>
+                                    {% endfor %}
+                                </div>
+                                <span class="article-rating-message" role="status" hidden></span>
+                            </form>
+                        {% endif %}
+                    </section>
+                {% endif %}
 
                 <!-- Footer -->
                 <footer class="blog-detail-footer">
@@ -107,4 +130,5 @@
 
 </div>
 
+<script src="{% static 'blog/js/article_rating.js' %}" defer></script>
 {% endblock %}

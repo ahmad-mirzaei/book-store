@@ -49,3 +49,17 @@
 
 .blog-mine-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .blog-mine-back { padding: 10px 20px; border: 1px solid rgba(231, 189, 98, .6); border-radius: 12px; color: #E7BD62; font-weight: 700; text-decoration: none; }
+
+/* امتیاز مقاله */
+.article-rating { margin-top: 30px; padding: 22px; border: 1px solid #e8e3d7; border-radius: 18px; background: #fdfcf8; text-align: center; }
+.article-rating h2 { color: #172B45; font-size: 17px; font-weight: 800; }
+.article-rating-summary { color: #6b7786; font-size: 13px; }
+.article-stars-average { position: relative; display: inline-block; direction: ltr; margin-inline-end: 8px; color: #dcd8cc; font-size: 20px; }
+.article-stars-average i { position: absolute; top: 0; left: 0; overflow: hidden; white-space: nowrap; font-style: normal; color: #d6a83c; }
+.article-rating-form { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.article-rating-buttons button { padding: 0 3px; border: 0; background: none; color: #d5d0c2; font-size: 32px; line-height: 1; }
+.article-rating-buttons button.on { color: #d6a83c; }
+.article-rating-message { padding: 7px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; background: #e6f5ec; color: #1f7a47; }
+.article-rating-message[hidden] { display: none; }
+.article-rating-message[data-type="error"] { background: #fdecea; color: #b3362a; }
+.article-rating-message:not([hidden]) { flex-basis: 100%; }

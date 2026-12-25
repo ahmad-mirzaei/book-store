@@ -1,5 +1,3 @@
-
-import uuid
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -26,6 +24,7 @@ from .forms import TopicForm, PostForm, VoteForm, TopicSearchForm
 from .models import Topic, Post, Vote, Notification
 
 from django.contrib.auth import get_user_model
+from blog.models import Article
 from exercises.models import ExerciseSubmission
 from notifications.services import create_notification, notify_staff
 
@@ -135,6 +134,16 @@ def get_forum_sidebar_data():
         total=Sum("awarded_points")
     ).values("total")
 
+    # هر مقاله‌ی تأییدشده ۳ امتیاز دارد
+    article_points = Article.objects.filter(
+        author=OuterRef("pk"),
+        status=Article.Status.PUBLISHED,
+    ).order_by().values(
+        "author"
+    ).annotate(
+        total=Count("id") * 3
+    ).values("total")
+
     # -------------------------------------------------
     # جدول ۱۰ عضو برتر
     # -------------------------------------------------
@@ -168,6 +177,11 @@ def get_forum_sidebar_data():
             Value(0),
             output_field=IntegerField(),
         ),
+        article_points=Coalesce(
+            Subquery(article_points),
+            Value(0),
+            output_field=IntegerField(),
+        ),
         exercise_points=Coalesce(
             Subquery(exercise_points),
             Value(0),
@@ -180,7 +194,8 @@ def get_forum_sidebar_data():
             + F("accepted_points") * 3
             + F("topic_likes")
             + F("post_likes")
-            + F("exercise_points"),
+            + F("exercise_points")
+            + F("article_points"),
             output_field=IntegerField(),
         )
     ).filter(
@@ -279,7 +294,7 @@ def create_topic(request):
             topic.author = request.user
             topic.is_approved = is_admin(request.user)
             topic.save()
-            
+
             if not is_admin(request.user):
                 notify_staff(
                     title="سؤال جدید در انتظار تأیید",
@@ -303,7 +318,7 @@ def create_topic(request):
 
             if topic.is_approved:
                 success_message = "سؤال شما منتشر شد."
-            
+
             # پاسخ AJAX
             if request.headers.get("X-Requested-With") == "XMLHttpRequest":
                 return JsonResponse({
@@ -496,7 +511,7 @@ def create_post(request, slug):
     post.is_approved = is_admin(request.user)
 
     post.save()
-    
+
     if not post.is_approved:
         # پاسخ عضو عادی: مدیر باید تأیید کند
         notify_staff(
@@ -921,6 +936,7 @@ def search_topics(request):
     return render(request, "forum/topic_list.html", {
         "page_obj": page_obj,
         "search_form": form,
+        **get_forum_sidebar_data(),
     })
 
 

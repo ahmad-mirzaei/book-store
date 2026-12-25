@@ -44,6 +44,13 @@ class BlogTests(TestCase):
         self.assertContains(response, "نام و نام خانوادگی خود را در پروفایل")
         self.assertFalse(Article.objects.exists())
 
+    def test_phone_is_not_a_name(self):
+        User.objects.filter(pk=self.user.pk).update(full_name=self.user.phone)
+        self.user.refresh_from_db()
+        response = self.write(self.user)
+        self.assertContains(response, "editor-name-warning")
+        self.assertFalse(Article.objects.exists())
+
     def test_staff_article_is_published_and_safe(self):
         self.write(self.staff, "Hello")
         article = Article.objects.get()
@@ -75,3 +82,27 @@ class BlogTests(TestCase):
             "excerpt": "e", "content": "c", "status": "published",
         })
         self.assertIsNotNone(Article.objects.get().published_at)
+
+    def test_rating_and_author_points(self):
+        from forum.views import get_forum_sidebar_data
+
+        self.write(self.user, "Rated")
+        article = Article.objects.get()
+        self.assertFalse(list(get_forum_sidebar_data()["leaderboard"]))
+
+        article.status = "published"
+        article.save()
+        self.assertEqual(get_forum_sidebar_data()["leaderboard"][0].total_points, 3)
+
+        url = reverse("blog:rate_article", args=[article.slug])
+        self.client.force_login(self.user)
+        self.assertEqual(self.client.post(url, {"value": 5}).status_code, 403)
+
+        self.client.force_login(self.staff)
+        self.client.post(url, {"value": 2})
+        result = self.client.post(url, {"value": 4}).json()
+        self.assertEqual((result["average"], result["count"]), (4, 1))
+        self.assertEqual(self.client.post(url, {"value": 9}).status_code, 400)
+
+        page = self.client.get(reverse("blog:article_detail", args=[article.slug]))
+        self.assertNotContains(page, "blog-detail-excerpt")

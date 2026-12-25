@@ -3,19 +3,19 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, F, Q
-from django.http import Http404
+from django.db.models import Avg, Count, F, Q
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import mark_safe
 from django.utils.text import slugify
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 
 from notifications.services import notify_staff
 
 from .forms import ArticleForm
-from .models import Article, BlogCategory
+from .models import Article, ArticleRating, BlogCategory
 from .utils import render_markdown
 
 # این نامک‌ها با آدرس صفحه‌ها تداخل دارند
@@ -181,6 +181,46 @@ def article_list(request):
     })
 
 
+def rating_summary(article):
+    data = article.ratings.aggregate(average=Avg("value"), count=Count("id"))
+    average = round(data["average"] or 0, 1)
+    return {"average": average, "count": data["count"], "percent": round(average * 20)}
+
+
+@require_POST
+def rate_article(request, slug):
+    if not request.user.is_authenticated:
+        return JsonResponse(
+            {"success": False, "message": "برای امتیاز دادن وارد حساب خود شوید."},
+            status=403,
+        )
+
+    article = get_object_or_404(Article, slug=slug, status=Article.Status.PUBLISHED)
+
+    if article.author_id == request.user.pk:
+        return JsonResponse(
+            {"success": False, "message": "به مقاله‌ی خودتان نمی‌توانید امتیاز بدهید."},
+            status=403,
+        )
+
+    value = request.POST.get("value", "")
+    if value not in {"1", "2", "3", "4", "5"}:
+        return JsonResponse(
+            {"success": False, "message": "امتیاز معتبر نیست."}, status=400
+        )
+
+    ArticleRating.objects.update_or_create(
+        article=article, user=request.user, defaults={"value": int(value)}
+    )
+
+    return JsonResponse({
+        "success": True,
+        "message": "امتیاز شما ثبت شد.",
+        "value": int(value),
+        **rating_summary(article),
+    })
+
+
 def article_detail(request, slug):
     article = get_object_or_404(
         Article.objects.select_related("author", "category"), slug=slug
@@ -202,8 +242,16 @@ def article_detail(request, slug):
 
     article.rendered_content = mark_safe(render_markdown(article.content))
 
+    my_rating = 0
+    if request.user.is_authenticated:
+        my_rating = article.ratings.filter(user=request.user).values_list(
+            "value", flat=True
+        ).first() or 0
+
     return render(request, "blog/article_detail.html", {
         "article": article,
+        "rating": rating_summary(article),
+        "my_rating": my_rating,
         "reading_minutes": max(1, round(len(article.content.split()) / 200)),
         "related": Article.objects.filter(
             status=Article.Status.PUBLISHED, category=article.category

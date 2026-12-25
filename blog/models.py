@@ -1,3 +1,4 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 
 from django.conf import settings
 from django.db import models
@@ -147,3 +148,38 @@ class Article(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class ArticleRating(models.Model):
+    """امتیاز ۱ تا ۵ هر کاربر به هر مقاله"""
+
+    article = models.ForeignKey(
+        Article,
+        on_delete=models.CASCADE,
+        related_name="ratings",
+        verbose_name="مقاله"
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="article_ratings",
+        verbose_name="کاربر"
+    )
+
+    value = models.PositiveSmallIntegerField(
+        validators=[MinValueValidator(1), MaxValueValidator(5)],
+        verbose_name="امتیاز"
+    )
+
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "امتیاز مقاله"
+        verbose_name_plural = "امتیازهای مقاله"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["article", "user"],
+                name="unique_article_rating",
+            ),
+        ]
