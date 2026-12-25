@@ -51,7 +51,9 @@ NAME_REQUIRED = "برای انتشار مقاله، ابتدا نام و نام 
 
 
 def has_name(user):
-    return bool((user.full_name or "").strip())
+    """نام باید دست‌کم دو حرف داشته باشد؛ شماره موبایل نام حساب نمی‌شود."""
+    name = (user.full_name or "").strip()
+    return sum(char.isalpha() for char in name) >= 2
 
 
 def submit_article(request, article):
@@ -105,7 +107,10 @@ def create_article(request):
 
         form.add_error("title_en", "عنوان انگلیسی باید شامل حروف یا عدد انگلیسی باشد.")
 
-    return render(request, "blog/create_article.html", {"form": form})
+    return render(request, "blog/create_article.html", {
+        "form": form,
+        "needs_name": not has_name(request.user),
+    })
 
 
 @login_required
@@ -128,7 +133,11 @@ def edit_article(request, pk):
         submit_article(request, form.save(commit=False))
         return redirect("blog:my_articles")
 
-    return render(request, "blog/create_article.html", {"form": form, "is_edit": True})
+    return render(request, "blog/create_article.html", {
+        "form": form,
+        "is_edit": True,
+        "needs_name": not has_name(request.user),
+    })
 
 
 @login_required

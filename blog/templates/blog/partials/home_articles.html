@@ -1,0 +1,39 @@
+{% load static jformat %}
+<link rel="stylesheet" href="{% static 'blog/css/home_articles.css' %}">
+
+<section class="home-articles">
+    <div class="container">
+        <div class="home-articles-heading">
+            <span>از قلم برنامه‌نویسان</span>
+            <h2>تازه‌ترین مقالات</h2>
+            <p>تجربه‌ها و آموزش‌هایی که اعضای سایت نوشته‌اند.</p>
+        </div>
+
+        {% if articles %}
+            <div class="home-articles-grid">
+                {% for article in articles %}
+                    <article class="home-article-card">
+                        {% if article.cover %}
+                            <img src="{{ article.cover.url }}" alt="">
+                        {% else %}
+                            <div class="home-article-placeholder" aria-hidden="true">&lt;/&gt;</div>
+                        {% endif %}
+                        <div class="home-article-body">
+                            <span class="home-article-category">{{ article.category.title }}</span>
+                            <h3><a href="{% url 'blog:article_detail' article.slug %}">{{ article.title }}</a></h3>
+                            <p>{{ article.excerpt|truncatechars:110 }}</p>
+                            <small>{{ article.author.full_name|default:"نویسنده" }} · {{ article.published_at|jformat:"%Y/%m/%d" }}</small>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="home-articles-empty">هنوز مقاله‌ای منتشر نشده است. اولین مقاله را شما بنویسید.</p>
+        {% endif %}
+
+        <div class="home-articles-actions">
+            <a href="{% url 'blog:article_list' %}" class="home-articles-all">همه‌ی مقالات</a>
+            <a href="{% url 'blog:create_article' %}" class="home-articles-write">نوشتن مقاله</a>
+        </div>
+    </div>
+</section>

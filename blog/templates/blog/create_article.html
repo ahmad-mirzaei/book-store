@@ -167,7 +167,7 @@ print(name)
         <aside class="editor-side">
             <section class="editor-card">
                 <h2>انتشار</h2>
-                {% if not user.full_name %}
+                {% if needs_name %}
                     <div class="editor-name-warning">
                         مقاله بدون نام نویسنده منتشر نمی‌شود.
                         <a href="{% url 'accounts:edit_profile' %}" target="_blank" rel="noopener">ثبت نام و نام خانوادگی در پروفایل</a>

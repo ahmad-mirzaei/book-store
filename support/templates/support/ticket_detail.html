@@ -7,12 +7,21 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'support/css/ticket_detail.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/profile.css' %}">
 <link rel="stylesheet" href="{% static 'css/support-modern.css' %}">
 {% endblock %}
 
 {% block content %}
 
-<div class="container py-5 support-detail-page" dir="rtl">
+<div class="container py-5 profile-page" dir="rtl">
+<div class="row g-4">
+
+<div class="col-lg-3">
+    {% include "accounts/partials/profile_sidebar.html" %}
+</div>
+
+<div class="col-lg-9">
+<div class="support-detail-page">
 
     <div class="detail-header">
         <div>
@@ -151,6 +160,9 @@
 
     {% endif %}
 
+</div>
+</div>
+</div>
 </div>
 
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load blog_tags %}
 {% load humanize %}
 {% load static %}
 
@@ -30,19 +31,11 @@
                     و در مسیر برنامه‌نویسی پیشرفت کن.
                     اینجا فضایی برای یادگیری و ارتباط با علاقه‌مندان پایتون است.
                 </p>
-
                 <div class="hero-actions">
-                    <a href="{% url 'forum:topic_list' %}" class="hero-primary-btn">
-                        ورود به انجمن
-                    </a>
-
-                    <a href="#books" class="hero-secondary-btn">
-                        مشاهده کتاب‌ها
-                    </a>
-
-                    <a href="{% url 'exercises:exercise_list' %}" class="home-btn home-btn-rewards">
-                        تمرین‌ها
-                    </a>
+                    <a href="{% url 'forum:topic_list' %}" class="hero-btn hero-btn-forum">💬 انجمن</a>
+                    <a href="{% url 'exercises:exercise_list' %}" class="hero-btn hero-btn-exercises">🧩 تمرین‌ها</a>
+                    <a href="{% url 'blog:article_list' %}" class="hero-btn hero-btn-articles">✍️ مقالات</a>
+                    <a href="#books" class="hero-btn hero-btn-books">📚 کتاب‌ها</a>
                 </div>
 
             </div>
@@ -163,7 +156,7 @@ grow()</pre>
     </div>
 </section>
 
-
+{% latest_articles %}
     <!-- Books Section -->
     <section class="home-books-section" id="books">
         <div class="container">
@@ -219,7 +212,7 @@ grow()</pre>
                                 {% endif %}
 
                                 <a href="{% url 'book_detail' book.id %}"
-                                   class="home-book-btn">
+                                    class="home-book-btn">
                                     مشاهده کتاب
                                 </a>
 

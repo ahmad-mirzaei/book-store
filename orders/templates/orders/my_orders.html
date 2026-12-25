@@ -16,66 +16,7 @@
         <!-- کارت پروفایل -->
         <div class="col-lg-4">
 
-            <div class="profile-side-card">
-
-                <div class="profile-avatar">
-                    {% if request.user.profile_image %}
-                        <img src="{{ request.user.profile_image.url }}"
-                             alt="تصویر پروفایل">
-                    {% else %}
-                        {{ request.user.full_name|default:request.user.phone|slice:":1" }}
-                    {% endif %}
-                </div>
-
-                <h4>
-                    {{ request.user.full_name|default:"کاربر گرامی" }}
-                </h4>
-
-                <p class="profile-phone" dir="ltr">
-                    {{ request.user.phone }}
-                </p>
-
-                <div class="profile-side-divider"></div>
-
-                <div class="profile-side-links">
-
-                    <a href="{% url 'accounts:edit_profile' %}"
-                    class="profile-side-link">
-                        <span>⚙</span>
-                        اطلاعات حساب
-                    </a>
-
-                    <a href="{% url 'my_orders' %}"
-                    class="profile-side-link active">
-                        <span>▤</span>
-                        سفارش‌های من
-                    </a>
-
-                    
-                    <a href="{% url 'support:ticket_list' %}"
-                    class="profile-side-link">
-                    <span>🎫</span>
-                    تیکت‌های پشتیبانی
-                    </a>
-                
-                    <a href="{% url 'accounts:change_password' %}"
-                    class="profile-side-link">
-                        <span>🔒</span>
-                        تغییر رمز عبور
-                    </a>
-
-                    <form method="post" action="{% url 'accounts:logout' %}">
-                        {% csrf_token %}
-                        <button type="submit"
-                                class="profile-side-link profile-logout-link">
-                            <span>↪</span>
-                            خروج از حساب کاربری
-                        </button>
-                    </form>
-
-                </div>
-
-            </div>
+            {% include "accounts/partials/profile_sidebar.html" %}
 
         </div>
 

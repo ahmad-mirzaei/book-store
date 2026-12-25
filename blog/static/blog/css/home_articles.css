@@ -1,0 +1,24 @@
+/* مقالات در صفحه اصلی */
+.home-articles { padding: 56px 0 0; }
+.home-articles-heading { margin-bottom: 28px; text-align: center; }
+.home-articles-heading span { color: #3776AB; font-size: 12px; font-weight: 700; }
+.home-articles-heading h2 { margin: 8px 0; color: #172B45; font-size: 27px; font-weight: 900; }
+.home-articles-heading h2::after { content: ""; display: block; width: 64px; height: 4px; margin: 10px auto 0; border-radius: 4px; background: linear-gradient(90deg, #3776AB, #FFD343); }
+.home-articles-heading p { margin: 0; color: #7a8593; font-size: 13px; }
+.home-articles-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.home-article-card { position: relative; display: flex; flex-direction: column; flex: 1 1 300px; max-width: 390px; overflow: hidden; background: #fff; border: 1px solid #e8e3d7; border-radius: 22px; box-shadow: 0 10px 30px rgba(23, 43, 69, .06); transition: transform .25s ease, border-color .25s ease; }
+.home-article-card:hover { transform: translateY(-5px); border-color: #C6A052; }
+.home-article-card img, .home-article-placeholder { width: 100%; height: 180px; object-fit: cover; }
+.home-article-placeholder { display: flex; align-items: center; justify-content: center; direction: ltr; color: #E7BD62; font: 700 40px Consolas, monospace; background: linear-gradient(135deg, #10243d, #284b70); }
+.home-article-body { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: 20px 22px; }
+.home-article-category { padding: 4px 12px; border-radius: 30px; background: #f7efdc; color: #7d5f1c; font-size: 11px; font-weight: 800; }
+.home-article-body h3 { margin: 12px 0 8px; font-size: 17px; line-height: 1.8; }
+.home-article-body h3 a { color: #172B45; text-decoration: none; font-weight: 800; }
+.home-article-body h3 a::after { content: ""; position: absolute; inset: 0; }
+.home-article-body p { color: #6b7786; font-size: 13px; line-height: 2.1; }
+.home-article-body small { margin-top: auto; color: #8a94a1; }
+.home-articles-empty { text-align: center; color: #7a8593; }
+.home-articles-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+.home-articles-actions a { padding: 11px 26px; border-radius: 12px; font-weight: 800; text-decoration: none; }
+.home-articles-all { background: #172B45; color: #E7BD62; }
+.home-articles-write { background: linear-gradient(135deg, #C6A052, #E7BD62); color: #172B45; }
