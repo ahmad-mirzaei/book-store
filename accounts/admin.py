@@ -324,3 +324,80 @@ for model, base in (
     if django_admin.site.is_registered(model):
         django_admin.site.unregister(model)
         django_admin.site.register(model, type(base.__name__, (base, UnfoldModelAdmin), {}))
+
+
+# =========================================
+# دسترسی ساده با «نقش»
+# =========================================
+from django import forms
+from unfold.widgets import UnfoldAdminCheckboxSelectMultipleWidget
+
+ACCESS_FIELDS = ("is_staff", "is_superuser", "groups", "user_permissions")
+
+
+class RoleField(forms.ModelMultipleChoiceField):
+    def label_from_instance(self, group):
+        return "پشتیبانی تیکت‌ها" if group.name == "Support" else group.name
+
+
+class RoleUserAdmin(UserAdmin):
+    filter_horizontal = ("user_permissions",)
+    list_filter = ("groups", "is_active", "is_staff", "is_superuser", "date_joined")
+
+    fieldsets = tuple(
+        item for item in UserAdmin.fieldsets if item[0] != "وضعیت و دسترسی‌ها"
+    )[:3] + (
+        ("دسترسی ادمین", {
+            "description": "فقط نقش‌های این کاربر را تیک بزنید.",
+            "fields": ("is_active", "groups", "is_superuser"),
+        }),
+        ("تنظیمات پیشرفته", {
+            "classes": ("collapse",),
+            "fields": ("is_staff", "user_permissions"),
+        }),
+        UserAdmin.fieldsets[-1],
+    )
+    add_fieldsets = (
+        ("ایجاد حساب کاربری", {
+            "classes": ("wide",),
+            "fields": ("phone", "full_name", "password1", "password2", "groups", "is_superuser"),
+        }),
+    )
+
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
+        if db_field.name == "groups":
+            return RoleField(
+                queryset=db_field.related_model.objects.order_by("name"),
+                widget=UnfoldAdminCheckboxSelectMultipleWidget,
+                required=False,
+                label="نقش‌ها",
+            )
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
+
+    def save_related(self, request, form, formsets, change):
+        super().save_related(request, form, formsets, change)
+        user = form.instance
+        # داشتن نقش یعنی اجازه‌ی ورود به پنل
+        if not user.is_staff and (user.is_superuser or user.groups.exists()):
+            user.is_staff = True
+            user.save(update_fields=["is_staff"])
+
+    # فقط مدیر کل می‌تواند دسترسی‌ها را تغییر دهد
+    def get_readonly_fields(self, request, obj=None):
+        fields = tuple(super().get_readonly_fields(request, obj))
+        return fields if request.user.is_superuser else fields + ACCESS_FIELDS
+
+    def get_fieldsets(self, request, obj=None):
+        fieldsets = super().get_fieldsets(request, obj)
+        if obj is None and not request.user.is_superuser:
+            return ((fieldsets[0][0], {"fields": ("phone", "full_name", "password1", "password2")}),)
+        return fieldsets
+
+    def has_change_permission(self, request, obj=None):
+        if obj and obj.is_superuser and not request.user.is_superuser:
+            return False
+        return super().has_change_permission(request, obj)
+
+
+django_admin.site.unregister(User)
+django_admin.site.register(User, RoleUserAdmin)
