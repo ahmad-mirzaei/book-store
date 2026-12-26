@@ -19,7 +19,7 @@ from notifications.services import create_notification
 
 
 @admin.register(ExerciseCategory)
-class ExerciseCategoryAdmin(admin.ModelAdmin):
+class ExerciseCategoryAdmin(ModelAdmin):
 
     list_display = (
         'name',
@@ -153,7 +153,7 @@ class ExerciseSubmissionAdminForm(forms.ModelForm):
 
 
 @admin.register(ExerciseSubmission)
-class ExerciseSubmissionAdmin(admin.ModelAdmin):
+class ExerciseSubmissionAdmin(ModelAdmin):
 
     form = ExerciseSubmissionAdminForm
 

@@ -1,0 +1,27 @@
+.dash { --card: #fff; --line: #e3e8f0; --accent: #1f4e8c; --soft: #eef3fa;
+    display: flex; flex-direction: column; gap: 1rem; }
+.dark .dash { --card: #151b26; --line: #2a3344; --accent: #7aa7e0; --soft: #1d2635; }
+.dash-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; min-width: 0; }
+.dash-card h2 { display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 700; }
+.dash-card h2 a { color: var(--accent); }
+.dash-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+.dash-stats .dash-card { display: flex; flex-direction: column; gap: .4rem; }
+.dash-stats strong { font-size: 1.6rem; }
+.dash-main { border-top: 4px solid var(--accent); }
+.dash-tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .75rem; }
+.dash-task { display: flex; align-items: center; gap: .6rem; padding: .75rem; border: 1px solid var(--line); border-radius: 10px; }
+.dash-task b { margin-inline-start: auto; }
+.dash-task.is-waiting { background: var(--soft); border-color: var(--accent); }
+.dash-chart { display: flex; gap: .35rem; overflow-x: auto; }
+.dash-col { flex: 1; min-width: 2.2rem; text-align: center; }
+.dash-track { height: 160px; display: flex; align-items: flex-end; border-bottom: 1px solid var(--line); }
+.dash-track i { display: block; width: 100%; background: var(--accent); border-radius: 6px 6px 0 0; }
+.dash-scroll { overflow-x: auto; }
+.dash table { width: 100%; white-space: nowrap; }
+.dash th, .dash td { padding: .65rem; text-align: right; border-bottom: 1px solid var(--line); }
+.dash-status { padding: .15rem .6rem; border-radius: 99px; background: var(--soft); }
+.dash-status.paid { color: #15803d; }
+.dash-status.pending { color: #b45309; }
+.dash-status.cancelled { color: #b91c1c; }
+@font-face { font-family: "Estedad"; src: url("../../fonts/Estedad.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+.dash { font-family: "Estedad", sans-serif; }

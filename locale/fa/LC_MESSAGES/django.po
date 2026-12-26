@@ -1,0 +1,78 @@
+# Persian translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-26 14:07+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fa\n"
+"Language-Team: fa <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Type to search"
+msgstr "برای جستجو بنویسید"
+
+msgid "Filters"
+msgstr "فیلترها"
+
+msgid "Apply Filters"
+msgstr "اعمال فیلترها"
+
+msgid "Select action to run"
+msgstr "انتخاب عملیات"
+
+msgid "Run"
+msgstr "اجرا"
+
+msgid "Reset filters"
+msgstr "حذف فیلترها"
+
+msgid "All applications"
+msgstr "همه‌ی بخش‌ها"
+
+msgid "Return to site"
+msgstr "بازگشت به سایت"
+
+msgid "Search apps and models..."
+msgstr "جستجوی بخش‌ها..."
+
+msgid "Record"
+msgstr "مورد"
+
+msgid "General"
+msgstr "عمومی"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
+msgid "System"
+msgstr "سیستم"
+
+msgid "No results found"
+msgstr "نتیجه‌ای پیدا نشد"
+
+msgid "From"
+msgstr "از"
+
+msgid "To"
+msgstr "تا"
+
+msgid "Value"
+msgstr "مقدار"
+
+msgid "Select value"
+msgstr "انتخاب مقدار"
+

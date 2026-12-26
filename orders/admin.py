@@ -317,3 +317,58 @@ class OrderAdmin(ModelAdmin):
             "admin/orders/order/detail.html",
             context,
         )
+
+
+# =========================================
+# عملیات گروهی سفارش‌ها
+# =========================================
+import csv
+
+from django.contrib import admin, messages
+from django.http import HttpResponse
+from django.utils import timezone
+
+
+def _safe(value):
+    # جلوگیری از اجرای فرمول در Excel
+    text = str(value)
+    return "'" + text if text.startswith(("=", "+", "-", "@")) else text
+
+
+@admin.action(description="خروجی Excel (CSV)", permissions=["view"])
+def export_orders(modeladmin, request, queryset):
+    response = HttpResponse(content_type="text/csv; charset=utf-8")
+    response["Content-Disposition"] = f'attachment; filename="orders-{timezone.localdate()}.csv"'
+    response.write("\ufeff")
+    writer = csv.writer(response)
+    writer.writerow(["شماره", "مشتری", "تلفن", "آدرس", "کد پستی", "کتاب‌ها", "مبلغ (تومان)", "وضعیت", "کد پیگیری", "تاریخ"])
+    for order in queryset.prefetch_related("items__book"):
+        writer.writerow([
+            order.pk,
+            _safe(order.full_name),
+            "\t" + order.phone,  # تا صفر اول حذف نشود
+            _safe(order.address),
+            "\t" + order.postal_code,
+            _safe("، ".join(f"{i.book.title} × {i.quantity}" for i in order.items.all())),
+            order.get_total_price(),
+            order.get_status_display(),
+            order.tracking_code,
+            order.created_at_jalali,
+        ])
+    return response
+
+
+@admin.action(description="لغو سفارش‌های در انتظار پرداخت", permissions=["change"])
+def cancel_pending(modeladmin, request, queryset):
+    count = queryset.filter(status="pending").update(status="cancelled")
+    modeladmin.message_user(request, f"{count} سفارش لغو شد.", messages.SUCCESS)
+
+
+OrderAdmin.actions = (export_orders, cancel_pending)
+OrderAdmin.get_queryset = lambda self, request: (
+    super(OrderAdmin, self).get_queryset(request).prefetch_related("items")
+)
+
+
+# حذف نوار تاریخ میلادی بالای لیست سفارش‌ها
+OrderAdmin.date_hierarchy = None

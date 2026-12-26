@@ -155,3 +155,76 @@ def dashboard_callback(request, context):
     })
 
     return context
+
+
+# =========================================
+# داده‌های داشبورد جدید
+# =========================================
+from datetime import timedelta
+
+import jdatetime
+from django.urls import reverse
+
+from config import admin_badges
+
+_base_callback = dashboard_callback
+
+
+def _money(value):
+    return f"{value or 0:,.0f}"
+
+
+def dashboard_callback(request, context):
+    context = _base_callback(request, context)
+    user = request.user
+    can_orders = user.has_perm("orders.view_order")
+
+    # فروش ۱۴ روز اخیر (بر اساس تاریخ ثبت سفارش‌های پرداخت‌شده)
+    today = timezone.localdate()
+    days = [today - timedelta(days=i) for i in range(13, -1, -1)]
+    totals = dict.fromkeys(days, 0)
+    paid = Order.objects.filter(
+        status="paid", created_at__date__gte=days[0]
+    ).prefetch_related("items")
+    for order in paid:
+        day = timezone.localtime(order.created_at).date()
+        if day in totals:
+            totals[day] += order.get_total_price()
+    peak = max(totals.values()) or 1
+
+    # کارهای در انتظار: فقط بخش‌هایی که کاربر اجازه‌ی دیدنشان را دارد
+    tasks = []
+    for title, icon, perm, url, badge in (
+        ("نظرهای کتاب", "rate_review", "books.view_bookreview", "books_bookreview", admin_badges.pending_reviews),
+        ("پرسش‌های انجمن", "forum", "forum.view_topic", "forum_topic", admin_badges.pending_topics),
+        ("پاسخ‌های انجمن", "question_answer", "forum.view_post", "forum_post", admin_badges.pending_posts),
+        ("مقالات", "article", "blog.view_article", "blog_article", admin_badges.pending_articles),
+        ("پاسخ تمرین‌ها", "assignment", "exercises.view_exercisesubmission", "exercises_exercisesubmission", admin_badges.pending_submissions),
+        ("تیکت‌های جدید", "support_agent", "support.view_ticket", "support_ticket", admin_badges.new_tickets),
+    ):
+        if user.has_perm(perm):
+            tasks.append({
+                "title": title,
+                "icon": icon,
+                "url": reverse(f"admin:{url}_changelist"),
+                "count": badge(request) or 0,
+            })
+
+    for order in context["recent_orders"]:
+        order.amount_text = _money(order.total_amount)
+
+    context.update({
+        "can_orders": can_orders,
+        "sales_text": _money(context["total_sales"]),
+        "period_text": _money(sum(totals.values())),
+        "chart": [
+            {
+                "label": jdatetime.date.fromgregorian(date=day).strftime("%m/%d"),
+                "amount": _money(value),
+                "height": round(float(value) / float(peak) * 100),
+            }
+            for day, value in totals.items()
+        ],
+        "tasks": tasks,
+    })
+    return context

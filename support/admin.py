@@ -7,13 +7,15 @@ from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.html import format_html, format_html_join
 
+from unfold.admin import ModelAdmin
+
 from .models import Ticket, TicketMessage
 from .forms import TicketReplyForm
 from notifications.services import create_notification
 
 
 @admin.register(Ticket)
-class TicketAdmin(admin.ModelAdmin):
+class TicketAdmin(ModelAdmin):
 
     change_form_template = "admin/support/ticket/change_form.html"
     
@@ -287,7 +289,7 @@ class TicketAdmin(admin.ModelAdmin):
 
 
 @admin.register(TicketMessage)
-class TicketMessageAdmin(admin.ModelAdmin):
+class TicketMessageAdmin(ModelAdmin):
 
     list_display = (
         "ticket",

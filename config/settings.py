@@ -280,8 +280,6 @@ AXES_LOCKOUT_CALLABLE = "accounts.views.lockout_view"
 AXES_USERNAME_CALLABLE = "config.axes.get_axes_username"
 
 
-
-
 UNFOLD = {
     # هویت پنل
     "SITE_TITLE": "پنل مدیریت",
@@ -396,6 +394,7 @@ UNFOLD = {
             {
                 "title": "فروشگاه",
                 "separator": True,
+                "badge": "config.admin_badges.store_group",
                 "collapsible": True,
                 "items": [
                     {
@@ -412,6 +411,7 @@ UNFOLD = {
                     },
                     {
                         "title": "نظرات و پرسش‌های کتاب",
+                        "badge": "config.admin_badges.pending_reviews",
                         "icon": "rate_review",
                         "link": reverse_lazy("admin:books_bookreview_changelist"),
                         "permission": lambda request: request.user.has_perm("books.view_bookreview"),
@@ -438,6 +438,7 @@ UNFOLD = {
             {
                 "title": "انجمن برنامه‌نویسی",
                 "separator": True,
+                "badge": "config.admin_badges.forum_group",
                 "collapsible": True,
                 "items": [
                     {
@@ -448,12 +449,14 @@ UNFOLD = {
                     },
                     {
                         "title": "پرسش‌های کاربران",
+                        "badge": "config.admin_badges.pending_topics",
                         "icon": "forum",
                         "link": reverse_lazy("admin:forum_topic_changelist"),
                         "permission": lambda request: request.user.has_perm("forum.view_topic"),
                     },
                     {
                         "title": "پاسخ‌های کاربران",
+                        "badge": "config.admin_badges.pending_posts",
                         "icon": "question_answer",
                         "link": reverse_lazy("admin:forum_post_changelist"),
                         "permission": lambda request: request.user.has_perm("forum.view_post"),
@@ -467,7 +470,6 @@ UNFOLD = {
                 ],
             },
 
-            
             # =========================================
             # وبلاگ و مقالات
             # =========================================
@@ -475,6 +477,7 @@ UNFOLD = {
             {
                 "title": "وبلاگ و مقالات",
                 "separator": True,
+                "badge": "config.admin_badges.blog_group",
                 "collapsible": True,
                 "items": [
                     {
@@ -485,12 +488,14 @@ UNFOLD = {
                     },
                     {
                         "title": "مقالات",
+                        "badge": "config.admin_badges.pending_articles",
                         "icon": "article",
                         "link": reverse_lazy("admin:blog_article_changelist"),
                         "permission": lambda request: request.user.has_perm("blog.view_article"),
                     },
                 ],
             },
+
             # =========================================
             # آموزش و تمرین
             # =========================================
@@ -498,6 +503,7 @@ UNFOLD = {
             {
                 "title": "آموزش و تمرین",
                 "separator": True,
+                "badge": "config.admin_badges.exercises_group",
                 "collapsible": True,
                 "items": [
                     {
@@ -514,6 +520,7 @@ UNFOLD = {
                     },
                     {
                         "title": "پاسخ‌های کاربران",
+                        "badge": "config.admin_badges.pending_submissions",
                         "icon": "assignment",
                         "link": reverse_lazy("admin:exercises_exercisesubmission_changelist"),
                         "permission": lambda request: request.user.has_perm("exercises.view_exercisesubmission"),
@@ -528,6 +535,7 @@ UNFOLD = {
             {
                 "title": "ارتباط با کاربران",
                 "separator": True,
+                "badge": "config.admin_badges.support_group",
                 "collapsible": True,
                 "items": [
                     {
@@ -538,6 +546,7 @@ UNFOLD = {
                     },
                     {
                         "title": "تیکت‌های پشتیبانی",
+                        "badge": "config.admin_badges.new_tickets",
                         "icon": "support_agent",
                         "link": reverse_lazy("admin:support_ticket_changelist"),
                         "permission": lambda request: (
@@ -586,3 +595,6 @@ UNFOLD = {
     #     lambda request: static("js/admin_actions.js"),
     # ],
 }
+
+# ترجمه‌ی نوشته‌های انگلیسی پنل
+LOCALE_PATHS = [BASE_DIR / "locale"]

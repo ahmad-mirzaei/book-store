@@ -1,53 +1,35 @@
-
-{% extends "admin/base.html" %}
+{% extends "unfold/layouts/skeleton.html" %}
 {% load i18n static %}
 
 {% block extrastyle %}
     {{ block.super }}
-    <link rel="stylesheet" href="{% static 'css/admin/admin_login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/admin/admin_login_v2.css' %}">
 {% endblock %}
 
-{% block content %}
+{% block title %}ورود به پنل مدیریت{% endblock %}
 
-<div class="admin-auth-container">
-
-    <h2>ورود به پنل مدیریت</h2>
-
-    <div class="admin-auth-brand">
-        <img src="{% static 'images/community-logo.svg' %}" alt="Python">
+{% block base %}
+<main class="login" dir="rtl">
+    <div class="login-card">
+        <img src="{% static 'images/community-logo.svg' %}" alt="">
+        <h1>ورود به پنل مدیریت</h1>
         <p>پایتون، فراتر از کد</p>
-    </div>
 
-    {% if form.errors %}
-        <div class="admin-auth-error">
-            نام کاربری یا رمز عبور صحیح نیست.
-        </div>
-    {% endif %}
+        {% if form.errors %}
+            <div class="login-error" role="alert">{% for error in form.non_field_errors %}{{ error }}{% empty %}شماره موبایل و رمز عبور را بررسی کنید.{% endfor %}</div>
+        {% endif %}
 
-    <form action="{{ app_path }}" method="post" id="login-form">
-        {% csrf_token %}
-
-        <input type="hidden" name="next" value="{{ next }}">
-
-        <div class="admin-auth-field">
+        <form action="{{ app_path }}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
             <label for="{{ form.username.id_for_label }}">شماره موبایل</label>
             {{ form.username }}
-        </div>
-
-        <div class="admin-auth-field">
             <label for="{{ form.password.id_for_label }}">رمز عبور</label>
             {{ form.password }}
-        </div>
+            <button type="submit">ورود</button>
+        </form>
 
-        <button type="submit" class="admin-auth-button">
-            ورود
-        </button>
-    </form>
-
-    <p class="admin-auth-footer">
-        دسترسی محدود به مدیران و پشتیبانان سایت
-    </p>
-
-</div>
-
+        <p>دسترسی محدود به مدیران و پشتیبانان سایت</p>
+    </div>
+</main>
 {% endblock %}

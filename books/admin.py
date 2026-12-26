@@ -563,3 +563,43 @@ class BookRatingAdmin(ModelAdmin):
             '</span>',
             stars,
         )
+
+
+# =========================================
+# فیلتر موجودی و عملیات گروهی کتاب‌ها
+# =========================================
+from django.contrib import admin, messages
+from django.utils import timezone
+
+
+class StockFilter(admin.SimpleListFilter):
+    title = "وضعیت موجودی"
+    parameter_name = "stock_level"
+
+    def lookups(self, request, model_admin):
+        return (("out", "ناموجود"), ("low", "رو به اتمام (۵ یا کمتر)"), ("ok", "موجود"))
+
+    def queryset(self, request, queryset):
+        rules = {"out": {"stock": 0}, "low": {"stock__gt": 0, "stock__lte": 5}, "ok": {"stock__gt": 5}}
+        rule = rules.get(self.value())
+        return queryset.filter(**rule) if rule else queryset
+
+
+def _set_active(modeladmin, request, queryset, value):
+    count = queryset.update(is_active=value, updated_at=timezone.now())
+    modeladmin.message_user(request, f"{count} کتاب به‌روزرسانی شد.", messages.SUCCESS)
+
+
+@admin.action(description="فعال کردن کتاب‌ها", permissions=["change"])
+def activate_books(modeladmin, request, queryset):
+    _set_active(modeladmin, request, queryset, True)
+
+
+@admin.action(description="غیرفعال کردن کتاب‌ها", permissions=["change"])
+def deactivate_books(modeladmin, request, queryset):
+    _set_active(modeladmin, request, queryset, False)
+
+
+BookAdmin.actions = (activate_books, deactivate_books, "delete_selected")
+BookAdmin.list_filter = (StockFilter, "category", "is_active", "created_at")
+BookAdmin.search_fields = ("title", "author", "category__name")

@@ -303,3 +303,24 @@ class OTPRequestLockAdmin(ModelAdmin):
     )
 
     list_per_page = 30
+
+
+# =========================================
+# هماهنگ کردن صفحه‌های گروه‌ها و Axes با Unfold
+# =========================================
+from django.contrib import admin as django_admin
+from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin
+from django.contrib.auth.models import Group
+from axes.admin import AccessAttemptAdmin, AccessFailureLogAdmin, AccessLogAdmin
+from axes.models import AccessAttempt, AccessFailureLog, AccessLog
+from unfold.admin import ModelAdmin as UnfoldModelAdmin
+
+for model, base in (
+    (Group, BaseGroupAdmin),
+    (AccessAttempt, AccessAttemptAdmin),
+    (AccessLog, AccessLogAdmin),
+    (AccessFailureLog, AccessFailureLogAdmin),
+):
+    if django_admin.site.is_registered(model):
+        django_admin.site.unregister(model)
+        django_admin.site.register(model, type(base.__name__, (base, UnfoldModelAdmin), {}))
