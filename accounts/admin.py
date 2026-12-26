@@ -1,6 +1,7 @@
 
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+import jdatetime
 from django.utils import timezone
 from django.utils.html import format_html
 
@@ -401,3 +402,93 @@ class RoleUserAdmin(UserAdmin):
 
 django_admin.site.unregister(User)
 django_admin.site.register(User, RoleUserAdmin)
+
+
+# =========================================
+# دسترسی‌های جزئی با عنوان فارسی
+# =========================================
+SECTIONS = {
+    "accounts": "کاربران", "books": "کتاب‌ها", "orders": "سفارش‌ها",
+    "payments": "پرداخت‌ها", "forum": "انجمن", "blog": "وبلاگ",
+    "exercises": "تمرین‌ها", "support": "پشتیبانی",
+}
+ACTIONS = {"view": "دیدن", "add": "افزودن", "change": "ویرایش", "delete": "حذف"}
+
+
+class PermissionField(forms.ModelMultipleChoiceField):
+    def label_from_instance(self, perm):
+        section = SECTIONS.get(perm.content_type.app_label, perm.content_type.app_label)
+        model = perm.content_type.model_class()
+        name = model._meta.verbose_name if model else perm.content_type.model
+        action = ACTIONS.get(perm.codename.split("_")[0])
+        return f"{section} ← {name}: {action}" if action else f"{section} ← {perm.name}"
+
+
+class FriendlyUserAdmin(RoleUserAdmin):
+    filter_horizontal = ()
+
+    def formfield_for_manytomany(self, db_field, request, **kwargs):
+        if db_field.name == "user_permissions":
+            return PermissionField(
+                queryset=db_field.related_model.objects.filter(
+                    content_type__app_label__in=SECTIONS
+                ).select_related("content_type").order_by(
+                    "content_type__app_label", "content_type__model", "id"
+                ),
+                widget=UnfoldAdminCheckboxSelectMultipleWidget,
+                required=False,
+                label="دسترسی‌های جزئی",
+                help_text="فقط وقتی نقش‌ها کافی نیستند چیزی را اینجا تیک بزنید.",
+            )
+        return super().formfield_for_manytomany(db_field, request, **kwargs)
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name == "is_staff" and field:
+            field.label = "اجازه‌ی ورود به پنل"
+            field.help_text = "با انتخاب نقش خودکار روشن می‌شود."
+        return field
+
+    def save_related(self, request, form, formsets, change):
+        # دسترسی‌هایی که در فرم نمایش داده نمی‌شوند نباید هنگام ذخیره پاک شوند
+        hidden = list(
+            form.instance.user_permissions.exclude(content_type__app_label__in=SECTIONS)
+        )
+        super().save_related(request, form, formsets, change)
+        if hidden:
+            form.instance.user_permissions.add(*hidden)
+
+
+django_admin.site.unregister(User)
+django_admin.site.register(User, FriendlyUserAdmin)
+
+
+# =========================================
+# برچسب‌های فارسی صفحه‌ی کاربر
+# =========================================
+@admin.display(description="تاریخ عضویت")
+def joined_at(self, obj):
+    return jdatetime.datetime.fromgregorian(
+        datetime=timezone.localtime(obj.date_joined)
+    ).strftime("%Y/%m/%d - %H:%M")
+
+
+class UserPageAdmin(FriendlyUserAdmin):
+    readonly_fields = ("profile_preview", "joined_at", "last_login")
+    joined_at = joined_at
+    fieldsets = FriendlyUserAdmin.fieldsets[:-1] + (
+        ("اطلاعات زمانی", {"fields": ("last_login", "joined_at")}),
+    )
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field and db_field.name == "is_active":
+            field.label = "حساب فعال است"
+        if field and db_field.name == "groups":
+            # حذف دکمه‌ی سه‌نقطه‌ی کنار نقش‌ها
+            field.widget = getattr(field.widget, "widget", field.widget)
+        return field
+
+
+django_admin.site.unregister(User)
+django_admin.site.register(User, UserPageAdmin)
